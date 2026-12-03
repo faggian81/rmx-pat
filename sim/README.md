@@ -1,0 +1,17 @@
+# Simulatore del pannello
+
+Prototipo 0.1 dell'interfaccia e delle funzioni di RMX PaT, eseguito nel browser con la Web Audio API.
+
+- Versione online (artifact privato): https://claude.ai/artifact/GN2pUD7XabAhe1m2rp1nfC
+- `index.html`: pagina completa, si apre direttamente nel browser.
+- `rmx-pat-sim.html`: sorgente pubblicato come artifact (stesso contenuto, senza `<html>`/`<body>`).
+
+Il blocco `<script id="dsp">` contiene il motore audio (`RmxDsp`): elabora un campione alla volta come farà il firmware del Daisy, quindi è la base da portare in C++ (DaisySP).
+
+## Controlli simulati
+
+Seguono la mappa dei pin in [docs/02-breadboard-stadio-audio.md](../docs/02-breadboard-stadio-audio.md): OLED 128x64, encoder con pulsante (scelta Scene FX, push = ON/OFF), TAP, manopole DEPTH / BEAT / MIX / RELEASE, pad 1 = Roll, pad 2–4 = X-Pad, pulsante RELEASE FX.
+
+## Ipotesi aperte
+
+Elencate in fondo alla pagina: FX ON sull'encoder, significato di MIX, coda dell'eco allo spegnimento, 8 valori di BEAT condivisi, Roll non quantizzato, X-Pad dentro lo Scene FX, durata dei Release FX, BPM stimato.
