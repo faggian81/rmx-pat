@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "rmx")(type "KiCad")(uri "${KIPRJMOD}/kicad/rmx.pretty")(options "")(descr "Effettiera RMX PaT"))
+)
