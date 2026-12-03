@@ -121,6 +121,11 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 
 Totale circa **155–170 €**, esclusi scheda base e alimentatore.
 
+## Carrelli pronti
+
+- **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: case, encoder, connettore box 2x20 e componenti del MIDI IN. Conviene unirlo al carrello della scheda per una sola spedizione.
+- **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), un link di ricerca su amazon.it per ogni pezzo.
+
 ## Come forare
 
 1. Stampa le dime [`dima-superiore.pdf`](../fab/pannello/dima-superiore.pdf) e [`dima-posteriore.pdf`](../fab/pannello/dima-posteriore.pdf) al **100%** e controlla la riga da 100 mm con un righello.
