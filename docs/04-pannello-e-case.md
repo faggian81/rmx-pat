@@ -47,7 +47,7 @@ Note sui comandi:
 - **Spessore pannello.** Gli OBSF a scatto sono fatti per pannelli sottili: il coperchio da 1,6 mm va bene.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
 - **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano esattamente 5 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
-- **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Due attenzioni:
+- **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
   - Quasi tutti arrivano impostati in **SPI**: per l'I2C si spostano una o due resistenze da 0 Ω sul retro del modulo, come indicato dal venditore (le serigrafie cambiano da modello a modello). L'SPI non si può usare perché i suoi pin sono occupati dall'encoder.
   - Ha il pin **RES** da pilotare all'accensione: va su D13 (pin 25 di J101).
   - La scheda del modulo misura 61,5 × 39,5 mm (Waveshare) o fino a 71 × 43,5 mm (modelli generici): dietro al pannello c'è posto in entrambi i casi.
