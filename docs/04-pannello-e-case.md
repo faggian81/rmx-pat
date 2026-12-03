@@ -44,7 +44,7 @@ Le misure del coperchio inclinato (**233,4 × 166 mm**) sono ricavate dal disegn
 Note sui comandi:
 
 - **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre davanti c'è poco spazio: lo script stima circa **41 mm liberi sotto i pad**. Gli OBSF-30 stanno sui 30–33 mm, ma controlla quelli che compri.
-- **Spessore pannello.** Gli OBSF a scatto sono fatti per pannelli sottili: il coperchio da 1,6 mm va bene.
+- **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: sul coperchio da 1,6 mm entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
 - **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano esattamente 5 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
 - **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
@@ -59,7 +59,7 @@ Note sui comandi:
 
 | Presa | Parte | Foro | Q.tà |
 |---|---|---|---|
-| SEND IN L/R, RETURN OUT L/R | RCA femmina da pannello **isolata** (con rondelle in plastica), dorata | Ø 6,5 mm (controlla le tue) | 4 |
+| SEND IN L/R, RETURN OUT L/R | RCA femmina da pannello **isolata** (con rondelle in plastica), dorata, filetto 3/8" | Ø 10 mm | 4 |
 | MIDI IN | DIN 5 poli femmina da pannello | Ø 15,5 mm + 2 viti | 1 |
 | 12 V | è la presa J901 della scheda, che sporge dal bordo | Ø 8 mm | – |
 | USB | prolunga USB da pannello con spina adatta al modulo Daisy | 13 × 7 mm (dipende dal modello) | 1 |
@@ -124,7 +124,7 @@ Totale circa **155–170 €**, esclusi scheda base e alimentatore.
 ## Carrelli pronti
 
 - **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: case, encoder, connettore box 2x20 e componenti del MIDI IN. Conviene unirlo al carrello della scheda per una sola spedizione.
-- **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), un link di ricerca su amazon.it per ogni pezzo.
+- **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), i prodotti scelti con i prezzi. Il cavo flat femmina-femmina da 40 poli su Amazon si trova solo da 20 cm circa: va bene, ma se la microSD dà errori si abbassa il clock SD nel firmware.
 
 ## Come forare
 

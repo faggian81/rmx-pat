@@ -53,10 +53,10 @@ REAR = [
     ("USB",     28, 50, "usb",  (13.0, 7.0), "USB", "firmware"),
     ("DC",      60, 58, "dc",    8.0, "12 V", "DA SEGNARE CON LA SCHEDA"),
     ("MIDI",   100, 44, "din",  15.5, "MIDI IN", ""),
-    ("SENDL",  146, 44, "rca",   6.5, "L", ""),
-    ("SENDR",  168, 44, "rca",   6.5, "R", ""),
-    ("RETL",   203, 44, "rca",   6.5, "L", ""),
-    ("RETR",   225, 44, "rca",   6.5, "R", ""),
+    ("SENDL",  146, 44, "rca",   10.0, "L", ""),
+    ("SENDR",  168, 44, "rca",   10.0, "R", ""),
+    ("RETL",   203, 44, "rca",   10.0, "L", ""),
+    ("RETR",   225, 44, "rca",   10.0, "R", ""),
 ]
 REAR_GROUPS = [("SEND IN  (dal mixer)", 157, 22), ("RETURN OUT  (al mixer)", 214, 22)]
 
@@ -114,15 +114,15 @@ def render_top_view():
             else:
                 o.append(text(x - 6, y + 1, "BEAT", 2.6, "#ccc", "end", "bold"))
         elif t == "enc":
-            o.append(f'<circle cx="{x}" cy="{y}" r="19" fill="#2c2f33" stroke="#555" stroke-width="0.4"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="16" fill="#2c2f33" stroke="#555" stroke-width="0.4"/>')
             for i in range(24):
                 a = 2 * math.pi * i / 24
-                o.append(f'<line x1="{x+20.5*math.cos(a):.2f}" y1="{y+20.5*math.sin(a):.2f}" '
-                         f'x2="{x+22*math.cos(a):.2f}" y2="{y+22*math.sin(a):.2f}" stroke="#777" stroke-width="0.4"/>')
-            o.append(f'<circle cx="{x}" cy="{y}" r="15" fill="#3a3e43"/>')
-            o.append(f'<line x1="{x}" y1="{y-15}" x2="{x}" y2="{y-9}" stroke="#4fc3f7" stroke-width="1.2"/>')
-            o.append(text(x, y + 27, lab, 2.8, "#fff", weight="bold"))
-            o.append(text(x, y + 30.5, sub, 1.9, "#aaa"))
+                o.append(f'<line x1="{x+17.5*math.cos(a):.2f}" y1="{y+17.5*math.sin(a):.2f}" '
+                         f'x2="{x+19*math.cos(a):.2f}" y2="{y+19*math.sin(a):.2f}" stroke="#777" stroke-width="0.4"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="13" fill="#3a3e43"/>')
+            o.append(f'<line x1="{x}" y1="{y-13}" x2="{x}" y2="{y-8}" stroke="#4fc3f7" stroke-width="1.2"/>')
+            o.append(text(x, y + 25, lab, 2.8, "#fff", weight="bold"))
+            o.append(text(x, y + 28.5, sub, 1.9, "#aaa"))
         elif t == "pot":
             for i in range(11):
                 a = math.radians(135 + 27 * i)
@@ -160,7 +160,7 @@ def render_rear_view():
     for n, x, y, t, d, lab, sub in REAR:
         if t == "rca":
             col = "#ff453a" if lab == "R" else "#f2f2f2"
-            o.append(f'<circle cx="{x}" cy="{y}" r="6" fill="#c9a227"/><circle cx="{x}" cy="{y}" r="4" fill="{col}"/>'
+            o.append(f'<circle cx="{x}" cy="{y}" r="7" fill="#c9a227"/><circle cx="{x}" cy="{y}" r="5" fill="{col}"/>'
                      f'<circle cx="{x}" cy="{y}" r="1.6" fill="#333"/>')
             o.append(text(x, y + 11, lab, 2.8, "#fff", weight="bold"))
         elif t == "din":

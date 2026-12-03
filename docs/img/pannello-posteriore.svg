@@ -18,13 +18,13 @@
 <circle cx="87.5" cy="44" r="1.4" fill="#888"/>
 <circle cx="112.5" cy="44" r="1.4" fill="#888"/>
 <text x="100.00" y="60.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">MIDI IN</text>
-<circle cx="146" cy="44" r="6" fill="#c9a227"/><circle cx="146" cy="44" r="4" fill="#f2f2f2"/><circle cx="146" cy="44" r="1.6" fill="#333"/>
+<circle cx="146" cy="44" r="7" fill="#c9a227"/><circle cx="146" cy="44" r="5" fill="#f2f2f2"/><circle cx="146" cy="44" r="1.6" fill="#333"/>
 <text x="146.00" y="55.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">L</text>
-<circle cx="168" cy="44" r="6" fill="#c9a227"/><circle cx="168" cy="44" r="4" fill="#ff453a"/><circle cx="168" cy="44" r="1.6" fill="#333"/>
+<circle cx="168" cy="44" r="7" fill="#c9a227"/><circle cx="168" cy="44" r="5" fill="#ff453a"/><circle cx="168" cy="44" r="1.6" fill="#333"/>
 <text x="168.00" y="55.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">R</text>
-<circle cx="203" cy="44" r="6" fill="#c9a227"/><circle cx="203" cy="44" r="4" fill="#f2f2f2"/><circle cx="203" cy="44" r="1.6" fill="#333"/>
+<circle cx="203" cy="44" r="7" fill="#c9a227"/><circle cx="203" cy="44" r="5" fill="#f2f2f2"/><circle cx="203" cy="44" r="1.6" fill="#333"/>
 <text x="203.00" y="55.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">L</text>
-<circle cx="225" cy="44" r="6" fill="#c9a227"/><circle cx="225" cy="44" r="4" fill="#ff453a"/><circle cx="225" cy="44" r="1.6" fill="#333"/>
+<circle cx="225" cy="44" r="7" fill="#c9a227"/><circle cx="225" cy="44" r="5" fill="#ff453a"/><circle cx="225" cy="44" r="1.6" fill="#333"/>
 <text x="225.00" y="55.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">R</text>
 <text x="127.00" y="83.20" font-size="3.2" fill="#333" text-anchor="middle" font-weight="normal" letter-spacing="0">Retro visto da fuori 254 × 76 mm</text>
 </svg>

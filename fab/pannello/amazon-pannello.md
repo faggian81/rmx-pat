@@ -1,20 +1,19 @@
 # Carrello Amazon del pannello
 
-Link di ricerca su amazon.it, uno per riga della lista della spesa. Scegli un venditore con spedizione Prime e controlla misure e foro nella scheda prodotto.
+Prodotti messi nel carrello amazon.it il 3 dicembre 2026 (prezzi di quel giorno, totale 120,20 €).
 
-- [Sanwa OBSF-30 (1 arancione, 3 azzurri, 1 rosso)](https://www.amazon.it/s?k=Sanwa+OBSF-30)
-- [Sanwa OBSF-24 bianco (TAP)](https://www.amazon.it/s?k=Sanwa+OBSF-24+bianco)
-- [Potenziometri B10K lineari 16 mm, albero 6 mm (4)](https://www.amazon.it/s?k=potenziometro+B10K+lineare+16mm+albero+6mm)
-- [Manopola alluminio 38 mm per albero 6 mm (Scene FX)](https://www.amazon.it/s?k=manopola+alluminio+38mm+albero+6mm)
-- [Manopole 20 mm con indice per albero 6 mm (4)](https://www.amazon.it/s?k=manopola+20mm+albero+6mm+indice)
-- [OLED 2,42" SSD1309 128x64 bianco](https://www.amazon.it/s?k=OLED+2.42+SSD1309+128x64)
-- [LED 5 mm con portaLED cromato (rosso e verde)](https://www.amazon.it/s?k=portaled+5mm+cromato+led)
-- [RCA femmina da pannello isolate (4)](https://www.amazon.it/s?k=presa+RCA+femmina+da+pannello+isolata+dorata)
-- [DIN 5 poli femmina da pannello (MIDI)](https://www.amazon.it/s?k=connettore+DIN+5+pin+femmina+pannello+MIDI)
-- [Prolunga USB da pannello (verifica il connettore del Daisy)](https://www.amazon.it/s?k=prolunga+USB+da+pannello+vite)
-- [Kit T-Cobbler 40 pin con cavo flat](https://www.amazon.it/s?k=T-Cobbler+GPIO+40+pin+cavo+flat)
-- [Millefori 7x9 cm](https://www.amazon.it/s?k=basetta+millefori+7x9)
-- [Distanziali M3 in ottone (kit)](https://www.amazon.it/s?k=distanziali+M3+ottone+kit)
-- [Faston 4,8 mm femmina isolati (per i Sanwa)](https://www.amazon.it/s?k=faston+femmina+4.8mm+isolati)
-- [Cavo schermato 2 poli audio](https://www.amazon.it/s?k=cavo+schermato+audio+2+poli)
-- [Punta a gradini 4-32 mm](https://www.amazon.it/s?k=punta+a+gradini+4-32+mm)
+| Prodotto | Per | Prezzo |
+|---|---|---|
+| [Digitalkey set 6 Sanwa OBSF-30 blu](https://www.amazon.it/dp/B084KNFX4Z) | 5 pad + 1 di scorta | 25,95 € |
+| Sanwa OBSF-24 giallo (FabulousBOUTIK), 1 pezzo | TAP | 2,60 € |
+| GTIWUNG 10 potenziometri B10K WH148 con manopole | DEPTH, BEAT, MIX, RELEASE | 9,99 € |
+| Manopola alluminio nero 32 × 13 mm per albero 6 mm (Lyingcat) | Scene FX | 11,49 € |
+| Hosyond OLED 2,42" SSD1309 I2C (giallo) | Display | 15,99 € |
+| 10 portaLED cromati 5 mm | CLIP, BEAT | 5,72 € |
+| Greluma 10 RCA femmina da pannello isolate | SEND/RETURN | 9,19 € |
+| XMSJSIY 4 prese MIDI DIN 5 poli da pannello | MIDI IN | 11,80 € |
+| ZDE cavo flat 40 poli femmina-femmina (circa 20 cm) | J101 → smistamento | 8,99 € |
+| YIXISI kit 140 distanziali M3 in ottone | Scheda base e smistamento | 11,99 € |
+| AUPROTEC 50 faston femmina isolati 4,8 mm | Contatti dei Sanwa | 6,49 € |
+
+Non nel carrello, probabilmente li hai già: LED 5 mm rosso e verde, millefori, cavetto schermato, punta a gradini. La prolunga USB da pannello va scelta dopo aver visto il connettore del Daisy.

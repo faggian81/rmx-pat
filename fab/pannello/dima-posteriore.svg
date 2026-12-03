@@ -19,26 +19,26 @@
 <circle cx="112.50" cy="44.00" r="1.6" fill="none" stroke="#000" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>
 <text x="100.00" y="34.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">MIDI IN Ø15.5</text>
 <text x="100.00" y="55.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x100.0 y44.0</text>
-<circle cx="146.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
-<line x1="140.75" y1="44.00" x2="151.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="146.00" y1="38.75" x2="146.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<circle cx="146.00" cy="44.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="139.00" y1="44.00" x2="153.00" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="146.00" y1="37.00" x2="146.00" y2="51.00" stroke="#000" stroke-width="0.15"/>
 <circle cx="146.00" cy="44.00" r="0.5" fill="#000"/>
-<text x="146.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø6.5</text>
-<text x="146.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x146.0 y44.0</text>
-<circle cx="168.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
-<line x1="162.75" y1="44.00" x2="173.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="168.00" y1="38.75" x2="168.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<text x="146.00" y="36.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø10</text>
+<text x="146.00" y="53.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x146.0 y44.0</text>
+<circle cx="168.00" cy="44.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="161.00" y1="44.00" x2="175.00" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="168.00" y1="37.00" x2="168.00" y2="51.00" stroke="#000" stroke-width="0.15"/>
 <circle cx="168.00" cy="44.00" r="0.5" fill="#000"/>
-<text x="168.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø6.5</text>
-<text x="168.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x168.0 y44.0</text>
-<circle cx="203.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
-<line x1="197.75" y1="44.00" x2="208.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="203.00" y1="38.75" x2="203.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<text x="168.00" y="36.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø10</text>
+<text x="168.00" y="53.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x168.0 y44.0</text>
+<circle cx="203.00" cy="44.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="196.00" y1="44.00" x2="210.00" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="203.00" y1="37.00" x2="203.00" y2="51.00" stroke="#000" stroke-width="0.15"/>
 <circle cx="203.00" cy="44.00" r="0.5" fill="#000"/>
-<text x="203.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø6.5</text>
-<text x="203.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x203.0 y44.0</text>
-<circle cx="225.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
-<line x1="219.75" y1="44.00" x2="230.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="225.00" y1="38.75" x2="225.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<text x="203.00" y="36.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø10</text>
+<text x="203.00" y="53.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x203.0 y44.0</text>
+<circle cx="225.00" cy="44.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="218.00" y1="44.00" x2="232.00" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="225.00" y1="37.00" x2="225.00" y2="51.00" stroke="#000" stroke-width="0.15"/>
 <circle cx="225.00" cy="44.00" r="0.5" fill="#000"/>
-<text x="225.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø6.5</text>
-<text x="225.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x225.0 y44.0</text>
+<text x="225.00" y="36.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø10</text>
+<text x="225.00" y="53.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x225.0 y44.0</text>
 <line x1="0" y1="84.2" x2="100" y2="84.2" stroke="#000" stroke-width="0.3"/>
 <line x1="0" y1="82.2" x2="0" y2="84.2" stroke="#000" stroke-width="0.25"/>
 <line x1="10" y1="82.2" x2="10" y2="84.2" stroke="#000" stroke-width="0.25"/>
