@@ -29,8 +29,8 @@ REF_L = 166.0
 # (nome, x, y, tipo, foro_mm o (w, h), etichetta, sotto-etichetta)
 # tipo: pot, enc, pad, tap, led, oled
 TOP = [
-    ("OLED",    52, 34, "oled", (25.0, 14.0), "", ""),
-    ("CLIP",    80, 32, "led",  8.0, "CLIP", ""),
+    ("OLED",    54, 38, "oled", (57.0, 29.0), "", ""),
+    ("CLIP",    95, 28, "led",  8.0, "CLIP", ""),
     ("SCENE",  128, 38, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
     ("BEATLED",170, 21, "led",  8.0, "", ""),
     ("TAP",    190, 40, "tap", 24.0, "TAP", "TEMPO"),
@@ -102,9 +102,10 @@ def render_top_view():
         if t == "oled":
             w, h = d
             o.append(f'<rect x="{x-w/2-2:.2f}" y="{y-h/2-2:.2f}" width="{w+4}" height="{h+4}" rx="1.5" fill="#000" stroke="#444" stroke-width="0.4"/>')
-            o.append(f'<rect x="{x-w/2+1:.2f}" y="{y-h/2+1:.2f}" width="{w-2}" height="{h-2}" fill="#06121c"/>')
-            o.append(text(x, y - 1, "124 BPM", 3.4, "#4fc3f7", weight="bold"))
-            o.append(text(x, y + 3.6, "ECHO  1/2", 2.4, "#4fc3f7"))
+            o.append(f'<rect x="{x-w/2+1:.2f}" y="{y-h/2+1:.2f}" width="{w-2}" height="{h-2}" fill="#05080c"/>')
+            o.append(text(x, y - 3, "124.0 BPM", 6.5, "#e8f4ff", weight="bold"))
+            o.append(text(x, y + 4.5, "BUILD UP · ECHO", 3.0, "#e8f4ff"))
+            o.append(text(x, y + 10, "BEAT 1/2   MIX 60%", 2.6, "#9fb3c8"))
         elif t == "led":
             col = "#ff3b30" if n == "CLIP" else "#34c759"
             o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#9a9a9a"/><circle cx="{x}" cy="{y}" r="2.6" fill="{col}"/>')
@@ -205,7 +206,7 @@ def template(title, W, H, items, note_lines):
             w, h = d
             o.append(f'<rect x="{x-w/2:.2f}" y="{y-h/2:.2f}" width="{w}" height="{h}" fill="none" stroke="#000" stroke-width="0.25"/>')
             o.append(cross(x, y, 3))
-            r = max(w, h) / 2
+            r = h / 2
         else:
             r = d / 2
             o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="none" stroke="#000" stroke-width="0.25"/>')
@@ -300,7 +301,8 @@ def check(top):
             if dist < ra + rb + 1:
                 print(f"ATTENZIONE: {a[0]} e {b[0]} troppo vicini ({dist:.1f} mm)")
                 ok = False
-        m = min(a[1] - ra, PANEL_W - a[1] - ra, a[2] - ra, PANEL_L - a[2] - ra)
+        hx, hy = (a[4][0] / 2 + 2, a[4][1] / 2 + 2) if a[3] == "oled" else (ra, ra)
+        m = min(a[1] - hx, PANEL_W - a[1] - hx, a[2] - hy, PANEL_L - a[2] - hy)
         if m < 8:
             print(f"ATTENZIONE: {a[0]} a {m:.1f} mm dal bordo")
             ok = False

@@ -39,15 +39,19 @@ Le misure del coperchio inclinato (**233,4 × 166 mm**) sono ricavate dal disegn
 | Manopola Scene FX | Manopola alluminio Ø 35–40 mm per albero 6 mm | | 1 | Amazon |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
 | LED CLIP e BEAT | LED 5 mm rosso e verde con portaLED cromato | Ø 8 mm | 2 | Amazon ("portaled 5mm cromato") |
-| Display | OLED 0,96" SSD1306 I2C 128×64, 4 pin | finestra 25 × 14 mm | 1 | Amazon |
+| Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin, bianco | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
 
 Note sui comandi:
 
 - **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre davanti c'è poco spazio: lo script stima circa **41 mm liberi sotto i pad**. Gli OBSF-30 stanno sui 30–33 mm, ma controlla quelli che compri.
 - **Spessore pannello.** Gli OBSF a scatto sono fatti per pannelli sottili: il coperchio da 1,6 mm va bene.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
-- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano 6 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
-- **Display:** fai 4 fori da 3 mm negli angoli della finestra, unisci con il seghetto da traforo e rifinisci con la lima. Il modulo si fissa da dietro con biadesivo spesso e una goccia di colla a caldo sui bordi (non sul vetro), centrando la parte attiva nella finestra.
+- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano esattamente 5 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
+- **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Due attenzioni:
+  - Quasi tutti arrivano impostati in **SPI**: per l'I2C si spostano una o due resistenze da 0 Ω sul retro del modulo, come indicato dal venditore (le serigrafie cambiano da modello a modello). L'SPI non si può usare perché i suoi pin sono occupati dall'encoder.
+  - Ha il pin **RES** da pilotare all'accensione: va su D13 (pin 25 di J101).
+  - La scheda del modulo misura 61,5 × 39,5 mm (Waveshare) o fino a 71 × 43,5 mm (modelli generici): dietro al pannello c'è posto in entrambi i casi.
+- **Finestra del display:** fai 4 fori da 3 mm negli angoli, unisci con il seghetto da traforo e rifinisci con la lima. Il modulo si fissa da dietro con biadesivo spesso e una goccia di colla a caldo sui bordi (non sul vetro), centrando la parte attiva nella finestra.
 
 ## Retro
 
@@ -90,7 +94,8 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 | 23 · 24 | D11 · D12 | OLED SCL · SDA |
 | 26 | D14 | Uscita del 6N138 (MIDI IN) |
 | 11, 12, 21, 22, 31, 32, 40 | GND | Estremo sinistro dei potenziometri, comune di encoder e pulsanti, catodi dei LED, GND del display |
-| 16, 25, 27–30 | A11, D13, D0, D27, D31, D32 | Liberi: pad illuminati o comandi futuri |
+| 25 | D13 | RES del display OLED |
+| 16, 27–30 | A11, D0, D27, D31, D32 | Liberi: pad illuminati o comandi futuri |
 
 ## Lista della spesa
 
@@ -105,7 +110,7 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 | Potenziometri B10K lineari 16 mm (confezione) | 4 | 8 € |
 | Manopole (1 grande, 4 piccole) | 5 | 12 € |
 | LED 5 mm con portaLED cromati | 2 | 5 € |
-| OLED 0,96" SSD1306 I2C | 1 | 6 € |
+| OLED 2,42" SSD1309 | 1 | 10–15 € |
 | RCA da pannello isolate (confezione da 4) | 1 | 8 € |
 | DIN 5 poli da pannello | 1 | 3 € |
 | Prolunga USB da pannello | 1 | 8 € |
@@ -114,7 +119,7 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 | Cavetto schermato, capicorda faston 4,8 mm per i Sanwa, guaina | 1 set | 10 € |
 | Punta a gradini 4–32 mm (se non ce l'hai) | 1 | 15 € |
 
-Totale circa **150–160 €**, esclusi scheda base e alimentatore.
+Totale circa **155–170 €**, esclusi scheda base e alimentatore.
 
 ## Come forare
 
@@ -142,4 +147,5 @@ Le posizioni dei fori sono nella tabella `TOP` (pannello superiore) e `REAR` (re
 
 - Hammond serie 1456 (misure, spessori, colori): [hammfg.com](https://www.hammfg.com/electronics/small-case/general-purpose/1456), disegno [1456KH3](https://static.rapidonline.com/pdf/31-1603_v1.pdf)
 - Prezzi e codici: [Octopart](https://octopart.com/it/part/hammond/1456KH3WHBU), [edinventory](https://www.edinventory.com/parts/1456kh3bkbk_hammond-manufacturing)
+- OLED 2,42": [Waveshare](https://www.waveshare.com/2.42inch-oled-module.htm), [OpenELAB](https://openelab.io/it/products/openelab-2-42-inch-oled)
 - Sanwa OBSF-30: [Paradise Arcade](https://paradisearcadeshop.com/collections/sanwa/products/sanwa-obsf-30-snap-in-button-blue), [The Pi Hut](https://thepihut.com/collections/raspberry-pi-arcade/products/official-sanwa-arcade-button)
