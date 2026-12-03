@@ -5,8 +5,8 @@ Si collega in send/return al loop FX del mixer [rotary4-mixer](https://github.co
 
 ## Stato
 
-- Architettura approvata (3 dicembre 2026): modulo **Electrosmith Daisy Seed** su una scheda carrier progettata da zero.
-- Prossimo passo: breadboard con Daisy, controlli e stadio audio d'ingresso/uscita su millefori.
+- Architettura approvata (3 dicembre 2026): modulo **Electrosmith Daisy Seed2 DFM** su una scheda carrier progettata da zero.
+- Scheda base v0 in KiCad: Daisy, stadio audio, relè di bypass e alimentazione, con i controlli in breadboard su cavo flat. Gerber e carrello Mouser in [fab/](fab).
 
 ## Effetti previsti
 
@@ -24,3 +24,4 @@ Trans e Isolator sono esclusi.
 
 - [docs/01-architettura.md](docs/01-architettura.md): confronto tra Pi 3, Daisy Seed, Teensy 4.1 e ADAU1701, e scelta.
 - [docs/02-breadboard-stadio-audio.md](docs/02-breadboard-stadio-audio.md): piano dei livelli, stadio d'ingresso/uscita, relay di bypass, alimentazione, mappa dei pin e distinta.
+- [docs/03-scheda-base.md](docs/03-scheda-base.md): scheda base v0, connettore verso la breadboard, file di produzione e come rigenerarli.

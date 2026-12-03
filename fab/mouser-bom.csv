@@ -1,0 +1,29 @@
+Mouser Part Number,Manufacturer Part Number,Manufacturer,Quantity,Description,Customer Part Number
+,FG28X7R1H104KNT06,TDK,10,"Condensatore ceramico 100 nF 50 V X7R, passo 5 mm",C101 C102 C205 C206 C307 C308 C902
+,MKS2C042201K00KSSD,WIMA,6,"Condensatore film poliestere 2,2 uF 63 V 10%, passo 5 mm",C201 C203 C301 C302 C304 C305
+,FG28C0G1H101JNT06,TDK,4,"Condensatore ceramico 100 pF 50 V C0G, passo 5 mm",C202 C204
+,FG28C0G1H470JNT06,TDK,4,"Condensatore ceramico 47 pF 50 V C0G, passo 5 mm",C303 C306
+,EEU-FR1V101,Panasonic,1,"Elettrolitico 100 uF 35 V, 8x11,5 mm, passo 3,5 mm",C901
+,EEU-FR1V100,Panasonic,2,"Elettrolitico 10 uF 35 V, 5x11 mm, passo 2,0 mm",C903 C904
+,EEU-FR1V470,Panasonic,2,"Elettrolitico 47 uF 35 V, 6,3x11,2 mm, passo 2,5 mm",C905 C906
+,1N4148,onsemi,2,Diodo di segnale (ricircolo bobina relè),D401
+,1N5819RLG,onsemi,1,Diodo Schottky 1 A 40 V (protezione inversione),D901
+,WP710A10GD,Kingbright,1,LED verde 3 mm (alimentazione),D902
+,BL01RN1A1D2B,Murata,2,"Ferrite assiale 3,6x5 mm, 7 A",FB901 FB902
+,61204021621,Würth Elektronik,1,"Connettore box IDC 2x20 passo 2,54 mm diritto",J101
+,B3B-XH-A(LF)(SN),JST,2,Connettore XH 3 poli diritto,J201 J301
+,PJ-102AH,Same Sky,1,"Presa alimentazione 2,1 mm da circuito stampato",J901
+,G6K-2P DC12,Omron,1,Relè di segnale DPDT bobina 12 V (bypass),K401
+,2N7000,onsemi,2,MOSFET N TO-92 (pilota relè),Q401
+,MFR-25FBF52-47K,YAGEO,13,"Resistenza film metallico 47k 1% 0,25 W",R101 R102 R103 R104 R105 R202 R206 R302 R304 R308 R310
+,MFR-25FBF52-100K,YAGEO,7,"Resistenza film metallico 100k 1% 0,25 W",R201 R205 R306 R312 R402
+,MFR-25FBF52-10K,YAGEO,8,"Resistenza film metallico 10k 1% 0,25 W",R203 R207 R301 R303 R307 R309
+,MFR-25FBF52-1K,YAGEO,5,"Resistenza film metallico 1k 1% 0,25 W",R204 R208 R401
+,MFR-25FBF52-100R,YAGEO,4,"Resistenza film metallico 100 ohm 1% 0,25 W",R305 R311
+,MFR-25FBF52-4K7,YAGEO,2,"Resistenza film metallico 4,7k 1% 0,25 W",R901
+595-NE5532P,NE5532P,Texas Instruments,2,Doppio operazionale audio DIP-8,U201 U301
+,TMA 1212D,TRACO Power,1,Convertitore DC/DC isolato 12 V -> +/-12 V 1 W,U901
+,20021311-00010T4LF,Amphenol,5,"Femmina 2x5 passo 1,27 mm passante per il Daisy Seed2 DFM",U101
+,110-83-308-41-001101,Preci-Dip,2,Zoccolo DIP-8 a tulipano per NE5532,U201 U301
+,XHP-3,JST,2,Alloggiamento volante XH 3 poli (cavi send/return),J201 J301
+,SXH-001T-P0.6,JST,8,Contatto a crimpare XH 22-28 AWG,J201 J301

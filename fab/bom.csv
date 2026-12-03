@@ -1,0 +1,30 @@
+Riferimenti,Quantità sulla scheda,Da ordinare (con scorta),Produttore,Codice produttore,Codice Mouser,Descrizione,Footprint,Fornitore
+C101 C102 C205 C206 C307 C308 C902,7,10,TDK,FG28X7R1H104KNT06,,"Condensatore ceramico 100 nF 50 V X7R, passo 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Mouser
+C201 C203 C301 C302 C304 C305,6,6,WIMA,MKS2C042201K00KSSD,,"Condensatore film poliestere 2,2 uF 63 V 10%, passo 5 mm",Capacitor_THT:C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,Mouser
+C202 C204,2,4,TDK,FG28C0G1H101JNT06,,"Condensatore ceramico 100 pF 50 V C0G, passo 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Mouser
+C303 C306,2,4,TDK,FG28C0G1H470JNT06,,"Condensatore ceramico 47 pF 50 V C0G, passo 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Mouser
+C901,1,1,Panasonic,EEU-FR1V101,,"Elettrolitico 100 uF 35 V, 8x11,5 mm, passo 3,5 mm",Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,Mouser
+C903 C904,2,2,Panasonic,EEU-FR1V100,,"Elettrolitico 10 uF 35 V, 5x11 mm, passo 2,0 mm",Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Mouser
+C905 C906,2,2,Panasonic,EEU-FR1V470,,"Elettrolitico 47 uF 35 V, 6,3x11,2 mm, passo 2,5 mm",Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,Mouser
+D401,1,2,onsemi,1N4148,,Diodo di segnale (ricircolo bobina relè),Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Mouser
+D901,1,1,onsemi,1N5819RLG,,Diodo Schottky 1 A 40 V (protezione inversione),Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,Mouser
+D902,1,1,Kingbright,WP710A10GD,,LED verde 3 mm (alimentazione),LED_THT:LED_D3.0mm,Mouser
+FB901 FB902,2,2,Murata,BL01RN1A1D2B,,"Ferrite assiale 3,6x5 mm, 7 A",Inductor_THT:L_Axial_L5.0mm_D3.6mm_P10.00mm_Horizontal_Murata_BL01RN1A2A2,Mouser
+J101,1,1,Würth Elektronik,61204021621,,"Connettore box IDC 2x20 passo 2,54 mm diritto",Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical,Mouser
+J201 J301,2,2,JST,B3B-XH-A(LF)(SN),,Connettore XH 3 poli diritto,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Mouser
+J901,1,1,Same Sky,PJ-102AH,,"Presa alimentazione 2,1 mm da circuito stampato",Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal,Mouser
+K401,1,1,Omron,G6K-2P DC12,,Relè di segnale DPDT bobina 12 V (bypass),Relay_THT:Relay_DPDT_Omron_G6K-2P,Mouser
+Q401,1,2,onsemi,2N7000,,MOSFET N TO-92 (pilota relè),Package_TO_SOT_THT:TO-92_Inline_Wide,Mouser
+R101 R102 R103 R104 R105 R202 R206 R302 R304 R308 R310,11,13,YAGEO,MFR-25FBF52-47K,,"Resistenza film metallico 47k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+R201 R205 R306 R312 R402,5,7,YAGEO,MFR-25FBF52-100K,,"Resistenza film metallico 100k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+R203 R207 R301 R303 R307 R309,6,8,YAGEO,MFR-25FBF52-10K,,"Resistenza film metallico 10k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+R204 R208 R401,3,5,YAGEO,MFR-25FBF52-1K,,"Resistenza film metallico 1k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+R305 R311,2,4,YAGEO,MFR-25FBF52-100R,,"Resistenza film metallico 100 ohm 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+R901,1,2,YAGEO,MFR-25FBF52-4K7,,"Resistenza film metallico 4,7k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+U201 U301,2,2,Texas Instruments,NE5532P,595-NE5532P,Doppio operazionale audio DIP-8,Package_DIP:DIP-8_W7.62mm,Mouser
+U901,1,1,TRACO Power,TMA 1212D,,Convertitore DC/DC isolato 12 V -> +/-12 V 1 W,Converter_DCDC:Converter_DCDC_TRACO_TMA-05xxD_12xxD_Dual_THT,Mouser
+U101,5,5,Amphenol,20021311-00010T4LF,,"Femmina 2x5 passo 1,27 mm passante per il Daisy Seed2 DFM",,Mouser
+U201 U301,2,2,Preci-Dip,110-83-308-41-001101,,Zoccolo DIP-8 a tulipano per NE5532,,Mouser
+J201 J301,2,2,JST,XHP-3,,Alloggiamento volante XH 3 poli (cavi send/return),,Mouser
+J201 J301,8,8,JST,SXH-001T-P0.6,,Contatto a crimpare XH 22-28 AWG,,Mouser
+U101,1,1,Electrosmith,Daisy Seed2 DFM,,Modulo audio con STM32H7 e codec,rmx:DAISY_SEED2_DFM_PTH,daisy.audio
