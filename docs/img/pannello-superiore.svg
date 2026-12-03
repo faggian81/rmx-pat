@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="253.4mm" height="186.0mm" viewBox="-10 -10 253.4 186.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect x="-10" y="-10" width="253.4" height="186.0" fill="#ffffff"/>
+<rect x="0" y="0" width="233.4" height="166.0" rx="2" fill="#1d1f22" stroke="#000" stroke-width="0.6"/>
+<text x="12.00" y="9.00" font-size="6" fill="#fff" text-anchor="start" font-weight="bold" letter-spacing="0">RMX</text><text x="29.50" y="9.00" font-size="6" fill="#4fc3f7" text-anchor="start" font-weight="bold" letter-spacing="0">PaT</text>
+<text x="221.40" y="9.00" font-size="2.6" fill="#888" text-anchor="end" font-weight="normal" letter-spacing="0.4">REMIX STATION · DAISY</text>
+<rect x="37.50" y="25.00" width="29.0" height="18.0" rx="1.5" fill="#000" stroke="#444" stroke-width="0.4"/>
+<rect x="40.50" y="28.00" width="23.0" height="12.0" fill="#06121c"/>
+<text x="52.00" y="33.00" font-size="3.4" fill="#4fc3f7" text-anchor="middle" font-weight="bold" letter-spacing="0">124 BPM</text>
+<text x="52.00" y="37.60" font-size="2.4" fill="#4fc3f7" text-anchor="middle" font-weight="normal" letter-spacing="0">ECHO  1/2</text>
+<circle cx="80.0" cy="32.0" r="4" fill="#9a9a9a"/><circle cx="80.0" cy="32.0" r="2.6" fill="#ff3b30"/>
+<text x="80.00" y="40.00" font-size="2.6" fill="#ccc" text-anchor="middle" font-weight="bold" letter-spacing="0">CLIP</text>
+<circle cx="128.0" cy="38.0" r="19" fill="#2c2f33" stroke="#555" stroke-width="0.4"/>
+<line x1="148.50" y1="38.00" x2="150.00" y2="38.00" stroke="#777" stroke-width="0.4"/>
+<line x1="147.80" y1="43.31" x2="149.25" y2="43.69" stroke="#777" stroke-width="0.4"/>
+<line x1="145.75" y1="48.25" x2="147.05" y2="49.00" stroke="#777" stroke-width="0.4"/>
+<line x1="142.50" y1="52.50" x2="143.56" y2="53.56" stroke="#777" stroke-width="0.4"/>
+<line x1="138.25" y1="55.75" x2="139.00" y2="57.05" stroke="#777" stroke-width="0.4"/>
+<line x1="133.31" y1="57.80" x2="133.69" y2="59.25" stroke="#777" stroke-width="0.4"/>
+<line x1="128.00" y1="58.50" x2="128.00" y2="60.00" stroke="#777" stroke-width="0.4"/>
+<line x1="122.69" y1="57.80" x2="122.31" y2="59.25" stroke="#777" stroke-width="0.4"/>
+<line x1="117.75" y1="55.75" x2="117.00" y2="57.05" stroke="#777" stroke-width="0.4"/>
+<line x1="113.50" y1="52.50" x2="112.44" y2="53.56" stroke="#777" stroke-width="0.4"/>
+<line x1="110.25" y1="48.25" x2="108.95" y2="49.00" stroke="#777" stroke-width="0.4"/>
+<line x1="108.20" y1="43.31" x2="106.75" y2="43.69" stroke="#777" stroke-width="0.4"/>
+<line x1="107.50" y1="38.00" x2="106.00" y2="38.00" stroke="#777" stroke-width="0.4"/>
+<line x1="108.20" y1="32.69" x2="106.75" y2="32.31" stroke="#777" stroke-width="0.4"/>
+<line x1="110.25" y1="27.75" x2="108.95" y2="27.00" stroke="#777" stroke-width="0.4"/>
+<line x1="113.50" y1="23.50" x2="112.44" y2="22.44" stroke="#777" stroke-width="0.4"/>
+<line x1="117.75" y1="20.25" x2="117.00" y2="18.95" stroke="#777" stroke-width="0.4"/>
+<line x1="122.69" y1="18.20" x2="122.31" y2="16.75" stroke="#777" stroke-width="0.4"/>
+<line x1="128.00" y1="17.50" x2="128.00" y2="16.00" stroke="#777" stroke-width="0.4"/>
+<line x1="133.31" y1="18.20" x2="133.69" y2="16.75" stroke="#777" stroke-width="0.4"/>
+<line x1="138.25" y1="20.25" x2="139.00" y2="18.95" stroke="#777" stroke-width="0.4"/>
+<line x1="142.50" y1="23.50" x2="143.56" y2="22.44" stroke="#777" stroke-width="0.4"/>
+<line x1="145.75" y1="27.75" x2="147.05" y2="27.00" stroke="#777" stroke-width="0.4"/>
+<line x1="147.80" y1="32.69" x2="149.25" y2="32.31" stroke="#777" stroke-width="0.4"/>
+<circle cx="128.0" cy="38.0" r="15" fill="#3a3e43"/>
+<line x1="128.0" y1="23.0" x2="128.0" y2="29.0" stroke="#4fc3f7" stroke-width="1.2"/>
+<text x="128.00" y="65.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">SCENE FX</text>
+<text x="128.00" y="68.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">ruota · premi ON/OFF</text>
+<circle cx="170.0" cy="21.0" r="4" fill="#9a9a9a"/><circle cx="170.0" cy="21.0" r="2.6" fill="#34c759"/>
+<text x="164.00" y="22.00" font-size="2.6" fill="#ccc" text-anchor="end" font-weight="bold" letter-spacing="0">BEAT</text>
+<circle cx="190.0" cy="40.0" r="13.80" fill="#111" stroke="#555" stroke-width="0.4"/>
+<circle cx="190.0" cy="40.0" r="11.00" fill="#e5e5e5"/>
+<circle cx="190.0" cy="40.0" r="9.00" fill="#fff" fill-opacity="0.12"/>
+<text x="190.00" y="41.20" font-size="3.4" fill="#111" text-anchor="middle" font-weight="bold" letter-spacing="0">TAP</text>
+<text x="174.00" y="41.00" font-size="2.4" fill="#aaa" text-anchor="end" font-weight="normal" letter-spacing="0">TEMPO</text>
+<line x1="30.81" y1="96.19" x2="29.39" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<line x1="27.64" y1="91.02" x2="25.73" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="27.16" y1="84.97" x2="25.18" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="29.48" y1="79.36" x2="27.86" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="34.10" y1="75.42" x2="33.19" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="40.00" y1="74.00" x2="40.00" y2="72.00" stroke="#888" stroke-width="0.35"/>
+<line x1="45.90" y1="75.42" x2="46.81" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="50.52" y1="79.36" x2="52.14" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="52.84" y1="84.97" x2="54.82" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="52.36" y1="91.02" x2="54.27" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="49.19" y1="96.19" x2="50.61" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<circle cx="40.0" cy="87.0" r="10" fill="#3a3e43" stroke="#111" stroke-width="0.5"/>
+<line x1="40.0" y1="87.0" x2="34.0" y2="81.0" stroke="#fff" stroke-width="0.9"/>
+<text x="40.00" y="106.50" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">DEPTH</text>
+<line x1="81.81" y1="96.19" x2="80.39" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<line x1="78.64" y1="91.02" x2="76.73" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="78.16" y1="84.97" x2="76.18" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="80.48" y1="79.36" x2="78.86" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="85.10" y1="75.42" x2="84.19" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="91.00" y1="74.00" x2="91.00" y2="72.00" stroke="#888" stroke-width="0.35"/>
+<line x1="96.90" y1="75.42" x2="97.81" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="101.52" y1="79.36" x2="103.14" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="103.84" y1="84.97" x2="105.82" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="103.36" y1="91.02" x2="105.27" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="100.19" y1="96.19" x2="101.61" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<circle cx="91.0" cy="87.0" r="10" fill="#3a3e43" stroke="#111" stroke-width="0.5"/>
+<line x1="91.0" y1="87.0" x2="85.0" y2="81.0" stroke="#fff" stroke-width="0.9"/>
+<text x="91.00" y="106.50" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">BEAT</text>
+<line x1="132.81" y1="96.19" x2="131.39" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<line x1="129.64" y1="91.02" x2="127.73" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="129.16" y1="84.97" x2="127.18" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="131.48" y1="79.36" x2="129.86" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="136.10" y1="75.42" x2="135.19" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="142.00" y1="74.00" x2="142.00" y2="72.00" stroke="#888" stroke-width="0.35"/>
+<line x1="147.90" y1="75.42" x2="148.81" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="152.52" y1="79.36" x2="154.14" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="154.84" y1="84.97" x2="156.82" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="154.36" y1="91.02" x2="156.27" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="151.19" y1="96.19" x2="152.61" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<circle cx="142.0" cy="87.0" r="10" fill="#3a3e43" stroke="#111" stroke-width="0.5"/>
+<line x1="142.0" y1="87.0" x2="136.0" y2="81.0" stroke="#fff" stroke-width="0.9"/>
+<text x="142.00" y="106.50" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">MIX</text>
+<text x="142.00" y="110.00" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">DRY · WET</text>
+<line x1="183.81" y1="96.19" x2="182.39" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<line x1="180.64" y1="91.02" x2="178.73" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="180.16" y1="84.97" x2="178.18" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="182.48" y1="79.36" x2="180.86" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="187.10" y1="75.42" x2="186.19" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="193.00" y1="74.00" x2="193.00" y2="72.00" stroke="#888" stroke-width="0.35"/>
+<line x1="198.90" y1="75.42" x2="199.81" y2="73.63" stroke="#888" stroke-width="0.35"/>
+<line x1="203.52" y1="79.36" x2="205.14" y2="78.18" stroke="#888" stroke-width="0.35"/>
+<line x1="205.84" y1="84.97" x2="207.82" y2="84.65" stroke="#888" stroke-width="0.35"/>
+<line x1="205.36" y1="91.02" x2="207.27" y2="91.64" stroke="#888" stroke-width="0.35"/>
+<line x1="202.19" y1="96.19" x2="203.61" y2="97.61" stroke="#888" stroke-width="0.35"/>
+<circle cx="193.0" cy="87.0" r="10" fill="#3a3e43" stroke="#111" stroke-width="0.5"/>
+<line x1="193.0" y1="87.0" x2="187.0" y2="81.0" stroke="#fff" stroke-width="0.9"/>
+<text x="193.00" y="106.50" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">RELEASE</text>
+<text x="193.00" y="110.00" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">VINYL · ECHO · SPIN</text>
+<circle cx="32.0" cy="130.0" r="16.80" fill="#111" stroke="#555" stroke-width="0.4"/>
+<circle cx="32.0" cy="130.0" r="14.00" fill="#ff9f0a"/>
+<circle cx="32.0" cy="130.0" r="12.00" fill="#fff" fill-opacity="0.12"/>
+<text x="32.00" y="151.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">ROLL</text>
+<text x="32.00" y="154.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">TIENI PREMUTO</text>
+<circle cx="72.0" cy="130.0" r="16.80" fill="#111" stroke="#555" stroke-width="0.4"/>
+<circle cx="72.0" cy="130.0" r="14.00" fill="#4fc3f7"/>
+<circle cx="72.0" cy="130.0" r="12.00" fill="#fff" fill-opacity="0.12"/>
+<text x="72.00" y="151.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">KICK</text>
+<text x="72.00" y="154.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">X-PAD</text>
+<circle cx="112.0" cy="130.0" r="16.80" fill="#111" stroke="#555" stroke-width="0.4"/>
+<circle cx="112.0" cy="130.0" r="14.00" fill="#4fc3f7"/>
+<circle cx="112.0" cy="130.0" r="12.00" fill="#fff" fill-opacity="0.12"/>
+<text x="112.00" y="151.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">CLAP</text>
+<text x="112.00" y="154.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">X-PAD</text>
+<circle cx="152.0" cy="130.0" r="16.80" fill="#111" stroke="#555" stroke-width="0.4"/>
+<circle cx="152.0" cy="130.0" r="14.00" fill="#4fc3f7"/>
+<circle cx="152.0" cy="130.0" r="12.00" fill="#fff" fill-opacity="0.12"/>
+<text x="152.00" y="151.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">HAT</text>
+<text x="152.00" y="154.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">X-PAD</text>
+<circle cx="201.0" cy="130.0" r="16.80" fill="#111" stroke="#555" stroke-width="0.4"/>
+<circle cx="201.0" cy="130.0" r="14.00" fill="#ff375f"/>
+<circle cx="201.0" cy="130.0" r="12.00" fill="#fff" fill-opacity="0.12"/>
+<text x="201.00" y="151.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">RELEASE FX</text>
+<text x="116.70" y="173.00" font-size="3.2" fill="#333" text-anchor="middle" font-weight="normal" letter-spacing="0">Pannello superiore 233.4 × 166.0 mm (lato utente in basso)</text>
+</svg>

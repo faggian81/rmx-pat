@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Pannello comandi e pannello posteriore di RMX PaT per il case Hammond 1456KH3.
+
+Genera, da un'unica tabella di fori:
+  docs/img/pannello-superiore.svg   vista del pannello con manopole e scritte
+  docs/img/pannello-posteriore.svg  vista del retro, da fuori
+  fab/pannello/dima-*.svg           dime 1:1 da stampare (A4 orizzontale, scala 100%)
+  fab/pannello/*.dxf                fori e contorno per taglio laser/CNC
+
+Unità: mm. Origine in alto a sinistra guardando il pezzo da fuori.
+Pannello superiore: x verso destra, y dal bordo posteriore (alto) verso l'utente.
+
+Le misure del pannello sono STIMATE dal disegno Hammond 1456KH3 (larghezza
+233,4 mm, lunghezza lungo l'inclinazione circa 166 mm). Prima di forare,
+misura il coperchio vero e correggi PANEL_W e PANEL_L: tutto il resto è
+riferito al centro del pannello e si sposta da solo.
+"""
+import math
+import os
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+# ---------------------------------------------------------------- pannello superiore
+PANEL_W = 233.4   # larghezza del coperchio inclinato (da misurare)
+PANEL_L = 166.0   # lunghezza lungo l'inclinazione (da misurare)
+REF_W = 233.4     # il layout è disegnato su queste misure e poi centrato
+REF_L = 166.0
+
+# (nome, x, y, tipo, foro_mm o (w, h), etichetta, sotto-etichetta)
+# tipo: pot, enc, pad, tap, led, oled
+TOP = [
+    ("OLED",    52, 34, "oled", (25.0, 14.0), "", ""),
+    ("CLIP",    80, 32, "led",  8.0, "CLIP", ""),
+    ("SCENE",  128, 38, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
+    ("BEATLED",170, 21, "led",  8.0, "", ""),
+    ("TAP",    190, 40, "tap", 24.0, "TAP", "TEMPO"),
+    ("DEPTH",   40, 87, "pot",  7.5, "DEPTH", ""),
+    ("BEAT",    91, 87, "pot",  7.5, "BEAT", ""),
+    ("MIX",    142, 87, "pot",  7.5, "MIX", "DRY · WET"),
+    ("RELEASE",193, 87, "pot",  7.5, "RELEASE", "VINYL · ECHO · SPIN"),
+    ("PAD1",    32, 130, "pad", 30.0, "ROLL", "TIENI PREMUTO"),
+    ("PAD2",    72, 130, "pad", 30.0, "KICK", "X-PAD"),
+    ("PAD3",   112, 130, "pad", 30.0, "CLAP", "X-PAD"),
+    ("PAD4",   152, 130, "pad", 30.0, "HAT", "X-PAD"),
+    ("RELFX",  201, 130, "pad", 30.0, "RELEASE FX", ""),
+]
+
+# ---------------------------------------------------------------- pannello posteriore
+REAR_W = 254.0    # larghezza esterna del case
+REAR_H = 76.2     # altezza esterna sul retro
+# visto da fuori; y dal bordo superiore
+REAR = [
+    ("USB",     28, 50, "usb",  (13.0, 7.0), "USB", "firmware"),
+    ("DC",      60, 58, "dc",    8.0, "12 V", "DA SEGNARE CON LA SCHEDA"),
+    ("MIDI",   100, 44, "din",  15.5, "MIDI IN", ""),
+    ("SENDL",  146, 44, "rca",   6.5, "L", ""),
+    ("SENDR",  168, 44, "rca",   6.5, "R", ""),
+    ("RETL",   203, 44, "rca",   6.5, "L", ""),
+    ("RETR",   225, 44, "rca",   6.5, "R", ""),
+]
+REAR_GROUPS = [("SEND IN  (dal mixer)", 157, 22), ("RETURN OUT  (al mixer)", 214, 22)]
+
+FONT = "DejaVu Sans, Arial, Helvetica, sans-serif"
+
+
+def shift_top():
+    dx = (PANEL_W - REF_W) / 2
+    dy = (PANEL_L - REF_L) / 2
+    return [(n, x + dx, y + dy, t, d, l, s) for n, x, y, t, d, l, s in TOP]
+
+
+# ---------------------------------------------------------------- SVG helpers
+def svg_open(w, h, page_w=None, page_h=None, ox=0, oy=0, bg=None):
+    pw, ph = page_w or w, page_h or h
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{pw}mm" height="{ph}mm" '
+           f'viewBox="{-ox} {-oy} {pw} {ph}" font-family="{FONT}">']
+    if bg:
+        out.append(f'<rect x="{-ox}" y="{-oy}" width="{pw}" height="{ph}" fill="{bg}"/>')
+    return out
+
+
+def text(x, y, s, size=3.2, fill="#000", anchor="middle", weight="normal", ls=0):
+    s = s.replace("&", "&amp;")
+    return (f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" '
+            f'font-weight="{weight}" letter-spacing="{ls}">{s}</text>')
+
+
+def cross(x, y, r, stroke="#000", w=0.15):
+    return (f'<line x1="{x-r:.2f}" y1="{y:.2f}" x2="{x+r:.2f}" y2="{y:.2f}" stroke="{stroke}" stroke-width="{w}"/>'
+            f'<line x1="{x:.2f}" y1="{y-r:.2f}" x2="{x:.2f}" y2="{y+r:.2f}" stroke="{stroke}" stroke-width="{w}"/>')
+
+
+# ---------------------------------------------------------------- vista illustrata
+def render_top_view():
+    items = shift_top()
+    W, L = PANEL_W, PANEL_L
+    o = svg_open(W, L, W + 20, L + 20, 10, 10, bg="#ffffff")
+    o.append(f'<rect x="0" y="0" width="{W}" height="{L}" rx="2" fill="#1d1f22" stroke="#000" stroke-width="0.6"/>')
+    o.append(text(12, 9, "RMX", 6, "#fff", "start", "bold") + text(29.5, 9, "PaT", 6, "#4fc3f7", "start", "bold"))
+    o.append(text(W - 12, 9, "REMIX STATION · DAISY", 2.6, "#888", "end", ls=0.4))
+    for n, x, y, t, d, lab, sub in items:
+        if t == "oled":
+            w, h = d
+            o.append(f'<rect x="{x-w/2-2:.2f}" y="{y-h/2-2:.2f}" width="{w+4}" height="{h+4}" rx="1.5" fill="#000" stroke="#444" stroke-width="0.4"/>')
+            o.append(f'<rect x="{x-w/2+1:.2f}" y="{y-h/2+1:.2f}" width="{w-2}" height="{h-2}" fill="#06121c"/>')
+            o.append(text(x, y - 1, "124 BPM", 3.4, "#4fc3f7", weight="bold"))
+            o.append(text(x, y + 3.6, "ECHO  1/2", 2.4, "#4fc3f7"))
+        elif t == "led":
+            col = "#ff3b30" if n == "CLIP" else "#34c759"
+            o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#9a9a9a"/><circle cx="{x}" cy="{y}" r="2.6" fill="{col}"/>')
+            if lab:
+                o.append(text(x, y + 8, lab, 2.6, "#ccc", weight="bold"))
+            else:
+                o.append(text(x - 6, y + 1, "BEAT", 2.6, "#ccc", "end", "bold"))
+        elif t == "enc":
+            o.append(f'<circle cx="{x}" cy="{y}" r="19" fill="#2c2f33" stroke="#555" stroke-width="0.4"/>')
+            for i in range(24):
+                a = 2 * math.pi * i / 24
+                o.append(f'<line x1="{x+20.5*math.cos(a):.2f}" y1="{y+20.5*math.sin(a):.2f}" '
+                         f'x2="{x+22*math.cos(a):.2f}" y2="{y+22*math.sin(a):.2f}" stroke="#777" stroke-width="0.4"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="15" fill="#3a3e43"/>')
+            o.append(f'<line x1="{x}" y1="{y-15}" x2="{x}" y2="{y-9}" stroke="#4fc3f7" stroke-width="1.2"/>')
+            o.append(text(x, y + 27, lab, 2.8, "#fff", weight="bold"))
+            o.append(text(x, y + 30.5, sub, 1.9, "#aaa"))
+        elif t == "pot":
+            for i in range(11):
+                a = math.radians(135 + 27 * i)
+                o.append(f'<line x1="{x+13*math.cos(a):.2f}" y1="{y+13*math.sin(a):.2f}" '
+                         f'x2="{x+15*math.cos(a):.2f}" y2="{y+15*math.sin(a):.2f}" stroke="#888" stroke-width="0.35"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="10" fill="#3a3e43" stroke="#111" stroke-width="0.5"/>')
+            o.append(f'<line x1="{x}" y1="{y}" x2="{x-6}" y2="{y-6}" stroke="#fff" stroke-width="0.9"/>')
+            o.append(text(x, y + 19.5, lab, 2.8, "#fff", weight="bold"))
+            if sub:
+                o.append(text(x, y + 23, sub, 1.9, "#aaa"))
+        elif t in ("pad", "tap"):
+            r = d / 2
+            fill = {"PAD1": "#ff9f0a", "RELFX": "#ff375f", "TAP": "#e5e5e5"}.get(n, "#4fc3f7")
+            o.append(f'<circle cx="{x}" cy="{y}" r="{r+1.8:.2f}" fill="#111" stroke="#555" stroke-width="0.4"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="{r-1:.2f}" fill="{fill}"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="{r-3:.2f}" fill="#fff" fill-opacity="0.12"/>')
+            if t == "tap":
+                o.append(text(x, y + 1.2, lab, 3.4, "#111", weight="bold"))
+                o.append(text(x - r - 4, y + 1, sub, 2.4, "#aaa", "end"))
+            else:
+                o.append(text(x, y + r + 6, lab, 2.8, "#fff", weight="bold"))
+                if sub:
+                    o.append(text(x, y + r + 9.5, sub, 1.9, "#aaa"))
+    o.append(text(W / 2, L + 7, f"Pannello superiore {W:.1f} × {L:.1f} mm (lato utente in basso)", 3.2, "#333"))
+    o.append("</svg>")
+    return "\n".join(o)
+
+
+def render_rear_view():
+    W, H = REAR_W, REAR_H
+    o = svg_open(W, H, W + 20, H + 20, 10, 10, bg="#ffffff")
+    o.append(f'<rect x="0" y="0" width="{W}" height="{H}" rx="1.5" fill="#1d1f22" stroke="#000" stroke-width="0.6"/>')
+    for lab, x, y in REAR_GROUPS:
+        o.append(text(x, y, lab, 2.8, "#fff", weight="bold"))
+    for n, x, y, t, d, lab, sub in REAR:
+        if t == "rca":
+            col = "#ff453a" if lab == "R" else "#f2f2f2"
+            o.append(f'<circle cx="{x}" cy="{y}" r="6" fill="#c9a227"/><circle cx="{x}" cy="{y}" r="4" fill="{col}"/>'
+                     f'<circle cx="{x}" cy="{y}" r="1.6" fill="#333"/>')
+            o.append(text(x, y + 11, lab, 2.8, "#fff", weight="bold"))
+        elif t == "din":
+            o.append(f'<circle cx="{x}" cy="{y}" r="10" fill="#aaa"/><circle cx="{x}" cy="{y}" r="7.5" fill="#222"/>')
+            for a in (-90, -45, 0, -135, -180):
+                ar = math.radians(a)
+                o.append(f'<circle cx="{x+4.5*math.cos(ar):.2f}" cy="{y+4.5*math.sin(ar):.2f}" r="0.7" fill="#ccc"/>')
+            for sx in (-12.5, 12.5):
+                o.append(f'<circle cx="{x+sx}" cy="{y}" r="1.4" fill="#888"/>')
+            o.append(text(x, y + 16, lab, 2.8, "#fff", weight="bold"))
+        elif t == "dc":
+            o.append(f'<circle cx="{x}" cy="{y}" r="{d/2}" fill="#000" stroke="#888" stroke-width="0.5"/><circle cx="{x}" cy="{y}" r="1" fill="#888"/>')
+            o.append(text(x, y - 7, lab, 2.8, "#fff", weight="bold"))
+            o.append(text(x, y + 9, "centrale +", 1.9, "#aaa"))
+        elif t == "usb":
+            w, h = d
+            o.append(f'<rect x="{x-w/2}" y="{y-h/2}" width="{w}" height="{h}" rx="1" fill="#000" stroke="#888" stroke-width="0.5"/>')
+            o.append(text(x, y - 7, lab, 2.8, "#fff", weight="bold"))
+            o.append(text(x, y + 9, sub, 1.9, "#aaa"))
+    o.append(text(W / 2, H + 7, f"Retro visto da fuori {W:.0f} × {H:.0f} mm", 3.2, "#333"))
+    o.append("</svg>")
+    return "\n".join(o)
+
+
+# ---------------------------------------------------------------- dime 1:1
+A4W, A4H = 297.0, 210.0
+
+
+def hole_desc(t, d):
+    if isinstance(d, tuple):
+        return f"{d[0]:g}×{d[1]:g}"
+    return f"Ø{d:g}"
+
+
+def template(title, W, H, items, note_lines):
+    ox, oy = (A4W - W) / 2, 22.0
+    o = svg_open(W, H, A4W, A4H, ox, oy, bg="#ffffff")
+    o.append(text(W / 2, -14, title, 4.2, weight="bold"))
+    o.append(text(W / 2, -8.5, "Stampa al 100% (scala reale, NON \"adatta alla pagina\"). Controlla la riga da 100 mm prima di usarla.", 2.8))
+    o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" stroke="#000" stroke-width="0.25" stroke-dasharray="3 1.5"/>')
+    for n, x, y, t, d, lab, sub in items:
+        if isinstance(d, tuple):
+            w, h = d
+            o.append(f'<rect x="{x-w/2:.2f}" y="{y-h/2:.2f}" width="{w}" height="{h}" fill="none" stroke="#000" stroke-width="0.25"/>')
+            o.append(cross(x, y, 3))
+            r = max(w, h) / 2
+        else:
+            r = d / 2
+            o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}" fill="none" stroke="#000" stroke-width="0.25"/>')
+            o.append(cross(x, y, r + 2))
+            o.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="0.5" fill="#000"/>')
+            if t == "din":
+                for sx in (-12.5, 12.5):
+                    o.append(f'<circle cx="{x+sx:.2f}" cy="{y:.2f}" r="1.6" fill="none" stroke="#000" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>')
+        name = lab or n
+        o.append(text(x, y - r - 2.2, f"{name} {hole_desc(t, d)}", 2.3, "#c00"))
+        o.append(text(x, y + r + 4.2, f"x{x:.1f} y{y:.1f}", 1.9, "#555"))
+    # riga di controllo 100 mm
+    by = H + 8
+    o.append(f'<line x1="0" y1="{by}" x2="100" y2="{by}" stroke="#000" stroke-width="0.3"/>')
+    for i in range(0, 101, 10):
+        o.append(f'<line x1="{i}" y1="{by-2}" x2="{i}" y2="{by}" stroke="#000" stroke-width="0.25"/>')
+    o.append(text(50, by + 4, "100 mm", 2.6))
+    for i, line in enumerate(note_lines):
+        o.append(text(W, by + i * 4, line, 2.4, "#333", "end"))
+    o.append("</svg>")
+    return "\n".join(o)
+
+
+# ---------------------------------------------------------------- DXF R12
+def dxf(W, H, items):
+    e = []
+
+    def line(x1, y1, x2, y2, layer):
+        e.extend(["0", "LINE", "8", layer, "10", f"{x1:.3f}", "20", f"{y1:.3f}", "11", f"{x2:.3f}", "21", f"{y2:.3f}"])
+
+    def circle(x, y, r, layer):
+        e.extend(["0", "CIRCLE", "8", layer, "10", f"{x:.3f}", "20", f"{y:.3f}", "40", f"{r:.3f}"])
+
+    # DXF ha y verso l'alto: ribalto
+    for (x1, y1, x2, y2) in ((0, 0, W, 0), (W, 0, W, H), (W, H, 0, H), (0, H, 0, 0)):
+        line(x1, H - y1, x2, H - y2, "CONTORNO")
+    for n, x, y, t, d, lab, sub in items:
+        yy = H - y
+        if isinstance(d, tuple):
+            w, h = d
+            pts = [(x - w/2, yy - h/2), (x + w/2, yy - h/2), (x + w/2, yy + h/2), (x - w/2, yy + h/2)]
+            for i in range(4):
+                line(*pts[i], *pts[(i + 1) % 4], "FORI")
+        else:
+            circle(x, yy, d / 2, "FORI")
+            if t == "din":
+                circle(x - 12.5, yy, 1.6, "FORI_DA_VERIFICARE")
+                circle(x + 12.5, yy, 1.6, "FORI_DA_VERIFICARE")
+    return "\n".join(["0", "SECTION", "2", "ENTITIES"] + e + ["0", "ENDSEC", "0", "EOF"]) + "\n"
+
+
+def main():
+    img = os.path.join(ROOT, "docs", "img")
+    fab = os.path.join(ROOT, "fab", "pannello")
+    os.makedirs(img, exist_ok=True)
+    os.makedirs(fab, exist_ok=True)
+    top = shift_top()
+    files = {
+        os.path.join(img, "pannello-superiore.svg"): render_top_view(),
+        os.path.join(img, "pannello-posteriore.svg"): render_rear_view(),
+        os.path.join(fab, "dima-superiore.svg"): template(
+            "RMX PaT · dima pannello superiore (Hammond 1456KH3, coperchio inclinato)",
+            PANEL_W, PANEL_L, top,
+            ["Rettangolo tratteggiato = bordo del coperchio: allinealo al coperchio vero.",
+             "Pulsanti 24/30 mm: fresa a tazza o punta a gradini, poi lima.",
+             "Finestra OLED: 4 fori Ø3 negli angoli, poi traforo e lima."]),
+        os.path.join(fab, "dima-posteriore.svg"): template(
+            "RMX PaT · dima retro (visto da FUORI)",
+            REAR_W, REAR_H, REAR,
+            ["Bordo superiore tratteggiato = spigolo alto del retro.",
+             "Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.",
+             "MIDI: fori viti tratteggiati, controllali sulla presa comprata."]),
+        os.path.join(fab, "pannello-superiore.dxf"): dxf(PANEL_W, PANEL_L, top),
+        os.path.join(fab, "pannello-posteriore.dxf"): dxf(REAR_W, REAR_H, REAR),
+    }
+    for path, content in files.items():
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        print("scritto", os.path.relpath(path, ROOT))
+    check(top)
+
+
+def check(top):
+    """Controlli: distanza tra i fori, margini dal bordo, profondità sotto il pannello."""
+    ext = {"pot": 11, "enc": 22, "pad": 17, "tap": 14, "led": 4.5, "oled": 0}
+    ok = True
+    for i, a in enumerate(top):
+        ra = ext[a[3]] if a[3] != "oled" else max(a[4]) / 2 + 2
+        for b in top[i + 1:]:
+            rb = ext[b[3]] if b[3] != "oled" else max(b[4]) / 2 + 2
+            dist = math.hypot(a[1] - b[1], a[2] - b[2])
+            if dist < ra + rb + 1:
+                print(f"ATTENZIONE: {a[0]} e {b[0]} troppo vicini ({dist:.1f} mm)")
+                ok = False
+        m = min(a[1] - ra, PANEL_W - a[1] - ra, a[2] - ra, PANEL_L - a[2] - ra)
+        if m < 8:
+            print(f"ATTENZIONE: {a[0]} a {m:.1f} mm dal bordo")
+            ok = False
+    # altezza interna sotto il pannello: 33 mm davanti, sale con 15 gradi
+    for n, x, y, t, d, lab, sub in top:
+        if t in ("pad", "tap"):
+            h = 33.0 - 1.6 + (PANEL_L - y) * math.sin(math.radians(15))
+            print(f"{n}: spazio sotto il pannello circa {h:.0f} mm")
+    print("controlli superati" if ok else "CONTROLLI NON SUPERATI")
+
+
+if __name__ == "__main__":
+    main()

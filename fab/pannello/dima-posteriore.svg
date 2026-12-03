@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297.0mm" height="210.0mm" viewBox="-21.5 -22.0 297.0 210.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect x="-21.5" y="-22.0" width="297.0" height="210.0" fill="#ffffff"/>
+<text x="127.00" y="-14.00" font-size="4.2" fill="#000" text-anchor="middle" font-weight="bold" letter-spacing="0">RMX PaT · dima retro (visto da FUORI)</text>
+<text x="127.00" y="-8.50" font-size="2.8" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">Stampa al 100% (scala reale, NON "adatta alla pagina"). Controlla la riga da 100 mm prima di usarla.</text>
+<rect x="0" y="0" width="254.0" height="76.2" fill="none" stroke="#000" stroke-width="0.25" stroke-dasharray="3 1.5"/>
+<rect x="21.50" y="46.50" width="13.0" height="7.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="25.00" y1="50.00" x2="31.00" y2="50.00" stroke="#000" stroke-width="0.15"/><line x1="28.00" y1="47.00" x2="28.00" y2="53.00" stroke="#000" stroke-width="0.15"/>
+<text x="28.00" y="41.30" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">USB 13×7</text>
+<text x="28.00" y="60.70" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x28.0 y50.0</text>
+<circle cx="60.00" cy="58.00" r="4.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="54.00" y1="58.00" x2="66.00" y2="58.00" stroke="#000" stroke-width="0.15"/><line x1="60.00" y1="52.00" x2="60.00" y2="64.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="60.00" cy="58.00" r="0.5" fill="#000"/>
+<text x="60.00" y="51.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">12 V Ø8</text>
+<text x="60.00" y="66.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x60.0 y58.0</text>
+<circle cx="100.00" cy="44.00" r="7.75" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="90.25" y1="44.00" x2="109.75" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="100.00" y1="34.25" x2="100.00" y2="53.75" stroke="#000" stroke-width="0.15"/>
+<circle cx="100.00" cy="44.00" r="0.5" fill="#000"/>
+<circle cx="87.50" cy="44.00" r="1.6" fill="none" stroke="#000" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>
+<circle cx="112.50" cy="44.00" r="1.6" fill="none" stroke="#000" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>
+<text x="100.00" y="34.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">MIDI IN Ø15.5</text>
+<text x="100.00" y="55.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x100.0 y44.0</text>
+<circle cx="146.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="140.75" y1="44.00" x2="151.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="146.00" y1="38.75" x2="146.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<circle cx="146.00" cy="44.00" r="0.5" fill="#000"/>
+<text x="146.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø6.5</text>
+<text x="146.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x146.0 y44.0</text>
+<circle cx="168.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="162.75" y1="44.00" x2="173.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="168.00" y1="38.75" x2="168.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<circle cx="168.00" cy="44.00" r="0.5" fill="#000"/>
+<text x="168.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø6.5</text>
+<text x="168.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x168.0 y44.0</text>
+<circle cx="203.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="197.75" y1="44.00" x2="208.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="203.00" y1="38.75" x2="203.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<circle cx="203.00" cy="44.00" r="0.5" fill="#000"/>
+<text x="203.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø6.5</text>
+<text x="203.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x203.0 y44.0</text>
+<circle cx="225.00" cy="44.00" r="3.25" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="219.75" y1="44.00" x2="230.25" y2="44.00" stroke="#000" stroke-width="0.15"/><line x1="225.00" y1="38.75" x2="225.00" y2="49.25" stroke="#000" stroke-width="0.15"/>
+<circle cx="225.00" cy="44.00" r="0.5" fill="#000"/>
+<text x="225.00" y="38.55" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø6.5</text>
+<text x="225.00" y="51.45" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x225.0 y44.0</text>
+<line x1="0" y1="84.2" x2="100" y2="84.2" stroke="#000" stroke-width="0.3"/>
+<line x1="0" y1="82.2" x2="0" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="10" y1="82.2" x2="10" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="20" y1="82.2" x2="20" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="30" y1="82.2" x2="30" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="40" y1="82.2" x2="40" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="50" y1="82.2" x2="50" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="60" y1="82.2" x2="60" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="70" y1="82.2" x2="70" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="80" y1="82.2" x2="80" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="90" y1="82.2" x2="90" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<line x1="100" y1="82.2" x2="100" y2="84.2" stroke="#000" stroke-width="0.25"/>
+<text x="50.00" y="88.20" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">100 mm</text>
+<text x="254.00" y="84.20" font-size="2.4" fill="#333" text-anchor="end" font-weight="normal" letter-spacing="0">Bordo superiore tratteggiato = spigolo alto del retro.</text>
+<text x="254.00" y="88.20" font-size="2.4" fill="#333" text-anchor="end" font-weight="normal" letter-spacing="0">Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.</text>
+<text x="254.00" y="92.20" font-size="2.4" fill="#333" text-anchor="end" font-weight="normal" letter-spacing="0">MIDI: fori viti tratteggiati, controllali sulla presa comprata.</text>
+</svg>
