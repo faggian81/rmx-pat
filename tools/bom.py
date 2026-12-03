@@ -24,7 +24,7 @@ CATALOG = [
     (("100nF", "C_Disc"), ("TDK", "FG28X7R1H104KNT06", "", "Condensatore ceramico 100 nF 50 V X7R, passo 5 mm", 3)),
     (("100pF", "C_Disc"), ("TDK", "FG28C0G1H101JNT06", "", "Condensatore ceramico 100 pF 50 V C0G, passo 5 mm", 2)),
     (("47pF", "C_Disc"), ("TDK", "FG28C0G1H470JNT06", "", "Condensatore ceramico 47 pF 50 V C0G, passo 5 mm", 2)),
-    (("2.2uF", "MKS2"), ("WIMA", "MKS2C042201K00KSSD", "", "Condensatore film poliestere 2,2 uF 63 V 10%, passo 5 mm", 0)),
+    (("2.2uF", "C_Rect"), ("TDK", "B32529D0225J000", "", "Condensatore film poliestere 2,2 uF 63 V 5%, passo 5 mm, 7,8x7,8x13 mm", 0)),
     (("100uF", "CP_Radial"), ("Panasonic", "EEU-FR1V101", "", "Elettrolitico 100 uF 35 V, 8x11,5 mm, passo 3,5 mm", 0)),
     (("47uF", "CP_Radial"), ("Panasonic", "EEU-FR1V470", "", "Elettrolitico 47 uF 35 V, 6,3x11,2 mm, passo 2,5 mm", 0)),
     (("10uF", "CP_Radial"), ("Panasonic", "EEU-FR1V100", "", "Elettrolitico 10 uF 35 V, 5x11 mm, passo 2,0 mm", 0)),
@@ -62,7 +62,7 @@ def lookup(value, fp):
 def main():
     groups = defaultdict(list)
     for ref, p in PARTS.items():
-        if ref.startswith("H") or p["lib"].startswith("rmx:"):
+        if ref.startswith("H") or ref == "U101":          # fori di montaggio; il Daisy non è su Mouser
             continue
         groups[(p["value"], p["fp"])].append(ref)
     rows = []

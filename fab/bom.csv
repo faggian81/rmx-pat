@@ -1,6 +1,6 @@
 Riferimenti,Quantità sulla scheda,Da ordinare (con scorta),Produttore,Codice produttore,Codice Mouser,Descrizione,Footprint,Fornitore
 C101 C102 C205 C206 C307 C308 C902,7,10,TDK,FG28X7R1H104KNT06,,"Condensatore ceramico 100 nF 50 V X7R, passo 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Mouser
-C201 C203 C301 C302 C304 C305,6,6,WIMA,MKS2C042201K00KSSD,,"Condensatore film poliestere 2,2 uF 63 V 10%, passo 5 mm",Capacitor_THT:C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2,Mouser
+C201 C203 C301 C302 C304 C305,6,6,TDK,B32529D0225J000,,"Condensatore film poliestere 2,2 uF 63 V 5%, passo 5 mm, 7,8x7,8x13 mm",Capacitor_THT:C_Rect_L7.2mm_W8.5mm_P5.00mm_FKP2_FKP2_MKS2_MKP2,Mouser
 C202 C204,2,4,TDK,FG28C0G1H101JNT06,,"Condensatore ceramico 100 pF 50 V C0G, passo 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Mouser
 C303 C306,2,4,TDK,FG28C0G1H470JNT06,,"Condensatore ceramico 47 pF 50 V C0G, passo 5 mm",Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Mouser
 C901,1,1,Panasonic,EEU-FR1V101,,"Elettrolitico 100 uF 35 V, 8x11,5 mm, passo 3,5 mm",Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,Mouser

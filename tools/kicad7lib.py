@@ -80,13 +80,29 @@ def pin_table():
     return pins
 
 
+# Simboli presi dalle librerie di KiCad 7 e copiati nella libreria del progetto: in KiCad 10
+# non ci sono più (TMA-1212D in Converter_DCDC, G6K-2 in Relay) e l'ERC li segnalerebbe mancanti.
+COPIED = [("Converter_DCDC", "TMA-1212D"), ("Relay", "G6K-2")]
+KICAD_SYMDIR = os.environ.get("KICAD_SYMBOL_DIR", "/usr/share/kicad/symbols")
+
+
+def copied_symbols():
+    from sexpr import SymbolLib
+    out = []
+    for lib, name in COPIED:
+        out.append(SymbolLib(os.path.join(KICAD_SYMDIR, f"{lib}.kicad_sym")).flat(name))
+    return out
+
+
 def symbol(pins):
     left, right = [], []
     for num, name in sorted(pins.items(), key=lambda kv: (kv[0][0], int(kv[0][1:]))):
         if name == "VIN":
             left.append((num, name, "power_in"))
         elif name in ("3V3_D", "3V3_A"):
-            left.append((num, name, "power_out"))
+            # un solo pin power_out per rete: i doppioni sono passivi, se no l'ERC segnala due uscite unite
+            kind = "passive" if any(n == name for _, n, _ in left) else "power_out"
+            left.append((num, name, kind))
         elif name == "GND":
             left.append((num, name, "power_in"))
         elif name.startswith("AUDIO_IN"):
@@ -120,7 +136,7 @@ def symbol(pins):
            ["property", Q("Datasheet"), Q("https://daisy.nyc3.cdn.digitaloceanspaces.com/products/seed2-dfm/Daisy_Seed2_DFM_v1-0-12.pdf"),
             ["at", 0, top - h - 5.08, 0], ["effects", ["font", ["size", 1.27, 1.27]], "hide"]],
            body, unit]
-    lib = ["kicad_symbol_lib", ["version", 20220914], ["generator", "rmx_gen"], sym]
+    lib = ["kicad_symbol_lib", ["version", 20220914], ["generator", "rmx_gen"], sym] + copied_symbols()
     with open(OUT_SYM, "w", encoding="utf-8") as f:
         f.write(dump(lib) + "\n")
     return len(left) + len(right)

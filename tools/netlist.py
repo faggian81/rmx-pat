@@ -17,7 +17,7 @@ import math
 
 FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 FP_CC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-FP_F72 = "Capacitor_THT:C_Rect_L7.2mm_W7.2mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"   # WIMA MKS2 2,2 µF 63 V
+FP_F72 = "Capacitor_THT:C_Rect_L7.2mm_W8.5mm_P5.00mm_FKP2_FKP2_MKS2_MKP2"   # TDK B32529 2,2 µF 63 V (7,8x7,8 mm); va bene anche WIMA MKS2 (7,2x7,2)
 FP_CP5 = "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"     # Panasonic FR 5x11: passo 2,0 mm
 FP_CP63 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 FP_CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
@@ -38,7 +38,7 @@ FP_IDC = "Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical"
 
 VDC, VP, VN, GND, V3D, V3A = "VDC", "+12V", "-12V", "GND", "+3V3", "+3.3VA"
 POWER_NETS = (VDC, VP, VN, GND, V3D, V3A)
-FLAGGED = (VDC, VP, VN, GND)      # reti alimentate da componenti passivi: servono i PWR_FLAG
+FLAGGED = (VDC, VP, VN)      # reti alimentate da componenti passivi: servono i PWR_FLAG (GND la dà il pin Com del TMA)
 SIDES = ("L", "R")
 
 # Valori dello stadio audio (docs/02-breadboard-stadio-audio.md)
@@ -175,7 +175,7 @@ part("J301", "Connector_Generic:Conn_01x03", "FX RETURN OUT", FP_XH3, {"1": "RET
 # --- 4: relay di bypass --------------------------------------------------------------------
 block("Relay di bypass")
 # G6K-2 (simbolo KiCad): bobina 1-8; contatto 1: COM 3, NC 2, NO 4; contatto 2: COM 6, NC 7, NO 5
-part("K401", "Relay:G6K-2", "G6K-2P DC12", FP_RELAY,
+part("K401", "rmx:G6K-2", "G6K-2P DC12", FP_RELAY,
      {"1": VDC, "8": "RLY_D", "3": "RET_L", "2": "SEND_L", "4": "WET_L",
       "6": "RET_R", "7": "SEND_R", "5": "WET_R"})
 part("D401", "Device:D", "1N4148", FP_D35, {"1": VDC, "2": "RLY_D"})
@@ -189,7 +189,7 @@ part("J901", "Connector:Barrel_Jack", "12V DC", FP_JACK, {"1": "VJACK", "2": GND
 part("D901", "Device:D_Schottky", "1N5819", FP_D41, {"1": VDC, "2": "VJACK"})
 CP(9, 100e-6, VDC, GND, FP_CP8)
 C(9, 100e-9, VDC, GND)
-part("U901", "Converter_DCDC:TMA-1212D", "TMA 1212D", FP_DCDC,
+part("U901", "rmx:TMA-1212D", "TMA 1212D", FP_DCDC,
      {"1": VDC, "2": GND, "4": "VN_RAW", "5": GND, "6": "VP_RAW"})
 CP(9, 10e-6, "VP_RAW", GND, FP_CP5)
 CP(9, 10e-6, GND, "VN_RAW", FP_CP5)

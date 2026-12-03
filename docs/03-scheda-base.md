@@ -66,8 +66,8 @@ Attenzione: i pad C4, C5, C6, C8 e C9 del DFM (D18, D17, D21, D23, D22) reggono 
 
 - Netlist: guadagno dell'anello 0,00 dB con fase −0,7° (`tools/netlist.py`).
 - Schema e netlist coincidono: 69 componenti, 240 pin (`tools/verify_net.py`).
-- DRC di KiCad: 0 errori, 0 collegamenti mancanti. Restano solo avvisi: 68 "libreria non configurata" (succede solo nel container senza le librerie globali di KiCad, da te non compariranno) e 2 "serigrafia oltre il bordo" per la presa J901, che sporge apposta di 1,5 mm dal bordo.
-- **ERC da fare**: il `kicad-cli` di KiCad 7 usato qui non ha l'ERC. Aprilo in KiCad 10, *Ispeziona > Controllo regole elettriche*.
+- DRC (KiCad 7 e KiCad 10.0.8): 0 errori, 0 collegamenti mancanti. Restano solo avvisi: in KiCad 10 "l'impronta non corrisponde alla libreria" per i footprint passanti, perché la scheda è generata con le librerie di KiCad 7 (le piazzole sono le stesse, si possono ignorare), e 2 "serigrafia oltre il bordo" per la presa J901, che sporge apposta di 1,5 mm dal bordo.
+- ERC in KiCad 10.0.8 (`kicad-cli sch erc`): la prima prova ha trovato due errori, entrambi corretti. I due pin 3V3_D del Daisy erano due uscite di alimentazione unite (ora il secondo è passivo). Il PWR_FLAG sulla massa era di troppo, perché la massa la fornisce già il pin Com del TMA 1212D. I simboli del TMA 1212D e del relè G6K-2, che in KiCad 10 non ci sono più, sono copiati in `kicad/rmx.kicad_sym`.
 
 ## File di produzione
 
@@ -81,7 +81,7 @@ Tutto in [`fab/`](../fab):
 | `rmx-pat-schema.pdf` | Schema elettrico |
 | `rmx-pat-pcb-top.pdf`, `rmx-pat-pcb-bottom.pdf` | Lati della PCB in scala 1:1, utili per controllare gli ingombri dei componenti stampando |
 
-Nel carrello Mouser ci sono le quantità per una scheda più qualche scorta sui passivi. I codici sono codici produttore: il BOM Tool di Mouser ti segnala eventuali righe non disponibili e propone alternative. Due cose da controllare lì: il condensatore WIMA MKS2 da 2,2 µF deve avere passo 5 mm e larghezza fino a 7,2 mm, e i ceramici TDK FG28 devono avere passo 5 mm.
+Nel carrello Mouser ci sono le quantità per una scheda più qualche scorta sui passivi. I codici sono codici produttore: il BOM Tool di Mouser ti segnala eventuali righe non disponibili e propone alternative. Il passo dei condensatori è controllato sui datasheet: i ceramici TDK FG28 hanno passo 5 mm e corpo 4,0 × 2,5 mm. Il film da 2,2 µF è il TDK B32529D0225J000 (passo 5 mm, 7,8 × 7,8 × 13 mm, in produzione): il WIMA MKS2C042201K00KSSD della prima versione è fuori produzione. Il footprint è largo 8,5 mm, quindi va bene anche un WIMA MKS2 da 2,2 µF 63 V (7,2 × 7,2 mm) se lo trovi.
 
 Fuori dal carrello: il Daisy Seed2 DFM (daisy.audio), l'alimentatore 12 V, il cavo flat a 40 poli con due connettori IDC e un adattatore da breadboard a 40 poli.
 
