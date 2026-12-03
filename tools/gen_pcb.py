@@ -5,6 +5,7 @@
            toglie gli spezzoni lasciati dall'autorouter
   finish : sistema i riferimenti, aggiunge i piani di massa e li riempie
   silk   : serigrafia pulita per il DFM del produttore
+  models : modelli 3D del progetto (kicad/3d) per i componenti che la libreria di KiCad non ha
   drc    : DRC di KiCad, rapporto in build/drc.rpt
 
 Disposizione (scheda 100 x 100 mm, origine in alto a sinistra):
@@ -699,6 +700,15 @@ def silk():
     print(f"serigrafia: {widened} linee a 0,15 mm, {moved} riferimenti su F.Fab, {removed} tratti tolti")
 
 
+def models():
+    """Modelli 3D del progetto per i componenti senza modello nella libreria di KiCad 10."""
+    import models3d
+    board = pcbnew.LoadBoard(PCB)
+    n = models3d.attach(board)
+    pcbnew.SaveBoard(PCB, board)
+    print(f"modelli 3D del progetto collegati a {n} componenti")
+
+
 def drc():
     board = pcbnew.LoadBoard(PCB)
     ok = pcbnew.WriteDRCReport(board, DRC, pcbnew.EDA_UNITS_MILLIMETRES, True)
@@ -709,4 +719,4 @@ def drc():
 
 if __name__ == "__main__":
     gc.disable()
-    {"place": place, "route": route, "finish": finish, "silk": silk, "drc": drc}[sys.argv[1]]()
+    {"place": place, "route": route, "finish": finish, "silk": silk, "models": models, "drc": drc}[sys.argv[1]]()

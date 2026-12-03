@@ -1491,7 +1491,7 @@
       (net 28 "VN_RAW") (tstamp 87c10b7c-a0b8-41f5-bc5b-8e0d55d26a2f))
     (pad "2" thru_hole oval (at 10 0) (size 1.6 1.6) (drill 0.85) (layers "*.Cu" "*.Mask")
       (net 13 "-12V") (tstamp 634127d6-5e35-49e2-891d-b8634bc88aec))
-    (model "${KICAD6_3DMODEL_DIR}/Inductor_THT.3dshapes/L_Axial_L5.0mm_D3.6mm_P10.00mm_Horizontal_Murata_BL01RN1A2A2.wrl"
+    (model "${KIPRJMOD}/kicad/3d/Murata_BL01.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -1699,6 +1699,11 @@
       (net 34 "D2") (tstamp 956875c8-4365-4a96-ba68-6e01e2d19271))
     (pad "E10" thru_hole roundrect (at 53.54 -24.635) (size 1.0668 1.0668) (drill 0.6096) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.25)
       (net 33 "D1") (tstamp 290e9b1e-e158-4791-b9e1-d43077fcb725))
+    (model "${KIPRJMOD}/kicad/3d/Daisy_Seed2_DFM.wrl"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (layer "F.Cu")
@@ -2066,7 +2071,7 @@
       (net 2 "GND") (tstamp 88b8a4a3-548f-4171-8585-94ec24eb3b80))
     (pad "6" thru_hole circle (at 0 12.7 270) (size 1.5 1.5) (drill 1) (layers "*.Cu" "*.Mask")
       (net 27 "VP_RAW") (tstamp dad67512-d32a-4671-be66-a12fa70982bf))
-    (model "${KICAD7_3DMODEL_DIR}/Converter_DCDC.3dshapes/Converter_DCDC_TRACO_TMA-05xxD_12xxD_Dual_THT.wrl"
+    (model "${KIPRJMOD}/kicad/3d/TRACO_TMA.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -2211,7 +2216,7 @@
     (pad "2" thru_hole circle (at 0 6 90) (size 2.6 2.6) (drill 1.6) (layers "*.Cu" "*.Mask")
       (net 2 "GND") (tstamp 8b866e4a-d886-4072-82ad-4557612cbabe))
     (pad "3" thru_hole circle (at 4.7 3 90) (size 2.6 2.6) (drill 1.6) (layers "*.Cu" "*.Mask") (tstamp 2c217a0b-cd2c-4588-a686-750d85c88614))
-    (model "${KICAD6_3DMODEL_DIR}/Connector_BarrelJack.3dshapes/BarrelJack_CUI_PJ-102AH_Horizontal.wrl"
+    (model "${KIPRJMOD}/kicad/3d/BarrelJack_CUI_PJ-102AH.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))
@@ -5703,7 +5708,7 @@
       (net 27 "VP_RAW") (tstamp ce92b567-f16e-455c-9874-4dd721dbd2e6))
     (pad "2" thru_hole oval (at 10 0 270) (size 1.6 1.6) (drill 0.85) (layers "*.Cu" "*.Mask")
       (net 12 "+12V") (tstamp f72a65e2-a2cb-4369-8112-128fd0c59fac))
-    (model "${KICAD6_3DMODEL_DIR}/Inductor_THT.3dshapes/L_Axial_L5.0mm_D3.6mm_P10.00mm_Horizontal_Murata_BL01RN1A2A2.wrl"
+    (model "${KIPRJMOD}/kicad/3d/Murata_BL01.wrl"
       (offset (xyz 0 0 0))
       (scale (xyz 1 1 1))
       (rotate (xyz 0 0 0))

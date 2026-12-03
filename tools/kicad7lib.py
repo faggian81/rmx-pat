@@ -63,6 +63,8 @@ def footprint():
                    ["at", float(at[1]), float(at[2])],
                    ["size", float(size[1]), float(size[2])], ["drill", float(first(p, "drill")[1])],
                    ["layers", Q("*.Cu"), Q("*.Mask")], ["roundrect_rratio", 0.25]])
+    fp.append(["model", Q("${KIPRJMOD}/kicad/3d/Daisy_Seed2_DFM.wrl"),   # creato da tools/models3d.py
+               ["offset", ["xyz", 0, 0, 0]], ["scale", ["xyz", 1, 1, 1]], ["rotate", ["xyz", 0, 0, 0]]])
     os.makedirs(os.path.dirname(OUT_FP), exist_ok=True)
     with open(OUT_FP, "w", encoding="utf-8") as f:
         f.write(dump(fp) + "\n")

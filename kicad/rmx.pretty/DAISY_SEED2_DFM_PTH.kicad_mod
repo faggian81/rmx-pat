@@ -478,4 +478,15 @@
 		(layers "*.Cu" "*.Mask")
 		(roundrect_rratio 0.25)
 	)
+	(model "${KIPRJMOD}/kicad/3d/Daisy_Seed2_DFM.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

@@ -20,6 +20,8 @@ python3 tools/gen_pcb.py place
 python3 tools/gen_pcb.py route
 python3 tools/gen_pcb.py finish
 python3 tools/gen_pcb.py silk
+python3 tools/models3d.py
+python3 tools/gen_pcb.py models
 python3 tools/gen_pcb.py drc
 
 L=F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts
