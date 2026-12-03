@@ -12,6 +12,11 @@ Il blocco `<script id="dsp">` contiene il motore audio (`RmxDsp`): elabora un ca
 
 Seguono la mappa dei pin in [docs/02-breadboard-stadio-audio.md](../docs/02-breadboard-stadio-audio.md): OLED 128x64, encoder con pulsante (scelta Scene FX, push = ON/OFF), TAP, manopole DEPTH / BEAT / MIX / RELEASE, pad 1 = Roll, pad 2–4 = X-Pad, pulsante RELEASE FX.
 
+## Decisioni
+
+- Scene FX acceso premendo l'encoder, senza tasto FX ON separato (confermato da Enrico).
+- Roll a tempo: parte dall'ultimo punto di griglia (BEAT, max 1 battito) recuperato dal buffer (richiesto da Enrico).
+
 ## Ipotesi aperte
 
-Elencate in fondo alla pagina: FX ON sull'encoder, significato di MIX, coda dell'eco allo spegnimento, 8 valori di BEAT condivisi, Roll non quantizzato, X-Pad dentro lo Scene FX, durata dei Release FX, BPM stimato.
+Elencate in fondo alla pagina: significato di MIX, coda dell'eco allo spegnimento, 8 valori di BEAT condivisi, X-Pad dentro lo Scene FX, durata dei Release FX, BPM stimato.

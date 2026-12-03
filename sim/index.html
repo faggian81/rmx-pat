@@ -246,7 +246,7 @@ kbd { font-family: var(--f-legend); font-size: 12px; background: #222830; border
         <li>DEPTH regola l'intensità dello Scene FX (feedback, filtro, quantità di rumore o riverbero). MIX a 100% fa uscire solo il segnale elaborato, a 0% solo il dry.</li>
         <li>Spegnendo lo Scene FX la coda dell'eco o del riverbero continua a sfumare invece di tagliarsi.</li>
         <li>BEAT ha 8 posizioni (da 1/16 a 4 battiti) e vale insieme per eco, Roll e ripetizione degli X-Pad.</li>
-        <li>Il Roll parte nell'istante in cui premi, senza agganciarsi alla griglia (il quantize è previsto in v2).</li>
+        <li>Il Roll è a tempo: il loop parte dall'ultimo punto della griglia (valore BEAT, al massimo 1 battito), recuperato dal buffer, quindi risponde subito e resta in battuta. Sui brani caricati la griglia dipende dal BPM stimato: se sbanda, ribattila con TAP sul primo tempo.</li>
         <li>I suoni X-Pad passano anch'essi dentro lo Scene FX. Qui sono sintetizzati; sul dispositivo arriverebbero dalla microSD.</li>
         <li>RELEASE ha 3 posizioni (Vinyl Brake, Echo, Back Spin). Il pulsante spegne lo Scene FX, suona il Release per una durata legata a BEAT e poi riporta il brano.</li>
         <li>Il BPM del brano caricato è stimato in automatico; sul dispositivo arriverebbe da TAP o dal MIDI clock del mixer.</li>
@@ -344,7 +344,8 @@ class RmxDsp {
   set(o) { Object.assign(this.p, o); }
   cmd(c) {
     if (c.name === "roll") {
-      if (c.on) { this.roll.on = true; this.roll.start = this.hw; this.roll.pos = 0; }
+      // quantize: il loop parte dall'ultima battuta della griglia (già nella storia), così suona a tempo senza ritardo
+      if (c.on) { const back = Math.max(0, Math.round((c.back || 0) * this.sr)); this.roll.on = true; this.roll.start = (this.hw - back) & this.hm; this.roll.pos = back; }
       else this.roll.on = false;
     } else if (c.name === "release") {
       const b = Math.min(4, Math.max(0.25, this.p.beatSec));
@@ -716,7 +717,11 @@ class RmxDsp {
   async function padDown(i) {
     await ensureEngine();
     if (i === 0) {
-      if (padHeld[0]) return; padHeld[0] = true; st.rolling = true; sendCmd({ name: "roll", on: true });
+      if (padHeld[0]) return; padHeld[0] = true; st.rolling = true;
+      // griglia: il valore BEAT, al massimo 1 battito; il loop parte dall'ultimo punto di griglia già suonato
+      const q = Math.min(beatSec(), 60 / st.bpm);
+      const back = st.playing ? (((ctx.currentTime - anchor) % q) + q) % q : 0;
+      sendCmd({ name: "roll", on: true, back });
       showOverlay("ROLL", BEAT_LBL[st.beatIdx] + " BEAT", 1e9, true);
     } else {
       if (padHeld[i]) return; padHeld[i] = true;
