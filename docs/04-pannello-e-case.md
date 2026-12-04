@@ -6,23 +6,19 @@ Pannello comandi fatto solo con parti da catalogo (Amazon, Mouser) e un case in 
 
 La disposizione è quella del simulatore: display, encoder Scene FX e TAP in alto, le quattro manopole al centro, i pad X-Pad e Release FX davanti a te.
 
-## Case: chassis Hammond 1444-24 con fondo 1434-22
+## Case: scatola in alluminio da Amazon, 25 × 19 × 11 cm
 
-Scatola piatta in alluminio naturale, **305 × 203 mm, alta 76 mm**. Il piano superiore e i quattro fianchi sono un pezzo unico (lamiera piegata e saldata a punti), il fondo è aperto e si chiude con la piastra **1434-22** avvitata da sotto. Si lavora comodi: il piano si fora da fuori con lo chassis capovolto sul tavolo e tutto si monta dal fondo.
+Scatola per elettronica blu **"Scatola Elettrica Blu in Alluminio 25x19x11 CM"** ([Amazon B0HJWBLZPZ](https://www.amazon.it/dp/B0HJWBLZPZ)), **36,49 € IVA inclusa con spedizione gratuita** (prezzo del 4 dicembre 2026). È il modello più economico trovato con un piano largo abbastanza per i comandi: costa circa 30 € meno dello chassis Hammond 1444-24 con il suo fondo, comprati su Mouser.
 
-| Pezzo | Codice | Prezzo indicativo (dicembre 2026) |
-|---|---|---|
-| Chassis 305 × 203 × 76 mm, alluminio 1,3 mm | Hammond **1444-24** (Mouser 546-1444-24) | 39,69 € + IVA |
-| Piastra di fondo in alluminio | Hammond **1434-22** (Mouser 546-1434-22) | 16,66 € + IVA |
-| 4 viti autofilettanti per la piastra (non incluse) | n. 6 o 3,5 mm, lunghe 6–10 mm, da ferramenta | 1–2 € |
+Com'è fatta, secondo la scheda prodotto: coperchio superiore a U in lamiera di ferro verniciata con fessure di aerazione sui fianchi, frontale e retro in alluminio, fondo separato, tutto avvitato. Si apre togliendo le viti del coperchio, che diventa il pannello comandi; il retro in alluminio porta le prese.
 
-Costa circa 8 € più del case inclinato (56,35 € contro 48,06 €, prezzi Mouser senza IVA del 4 dicembre 2026), ma è più largo (305 mm, quasi come i 32 cm della RMX-1000) e alto ovunque 76 mm, quindi sotto il pannello c'è posto per tutto. È di alluminio grezzo: si può lasciare così, verniciare a spruzzo prima di forare, oppure coprire con il pannello in PCB nera descritto in fondo.
-
-Esiste anche in versione più bassa, **1444-22** (alta 51 mm, stessa piastra 1434-22): entra lo stesso, ma la scheda base va messa sotto la fila alta dei comandi e non sotto i pad.
+- **Piano comandi 250 × 190 mm**, un po' più stretto dei 32 cm della RMX-1000 ma con la stessa disposizione. **Altezza 110 mm**: sotto il pannello restano circa 106 mm, quindi c'è posto per pulsanti, display e scheda senza problemi.
+- **Ferro, non alluminio**, sul coperchio: si fora lo stesso con la punta a gradini, ma va piano, con poche gocce d'olio e senza premere troppo. Si può verniciare o coprire con il pannello in PCB descritto in fondo.
+- **Fessure laterali**: tienile libere da cavi audio e dal cavo flat, non servono altro.
 
 ### Misure da controllare prima di forare
 
-Le misure vengono dal catalogo Hammond (12 × 8 × 3 pollici). Quando arriva lo chassis, misura il piano con il calibro e, se serve, correggi `PANEL_W` e `PANEL_L` in [`tools/panel.py`](../tools/panel.py) e rigenera (vedi in fondo): i fori restano centrati. Lo script tiene tutti i fori ad almeno 12 mm dai bordi, perché sotto il bordo ci sono i fianchi piegati.
+Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 cm. Lo script assume che il piano sia **250 mm di larghezza per 190 mm di profondità** e che il retro sia **250 × 110 mm**. Quando arriva la scatola, misura con il calibro il piano del coperchio, il retro e lo spessore della lamiera; poi correggi `PANEL_W`, `PANEL_L`, `REAR_W` e `REAR_H` in [`tools/panel.py`](../tools/panel.py) e rigenera (vedi in fondo). I fori restano centrati. Lo script tiene tutti i fori ad almeno 12 mm dai bordi, perché sotto il bordo ci sono le pieghe del coperchio e le viti. Se le fessure di aerazione o le viti cadono vicino a un foro, dimmelo e sposto la tabella.
 
 ## Comandi
 
@@ -39,8 +35,8 @@ Le misure vengono dal catalogo Hammond (12 × 8 × 3 pollici). Quando arriva lo 
 
 Note sui comandi:
 
-- **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre gli OBSF-30 stanno sui 30–33 mm. Nello chassis alto 76 mm lo spazio non è un problema.
-- **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: sul piano da 1,3 mm entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
+- **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre gli OBSF-30 stanno sui 30–33 mm. Nella scatola alta 110 mm lo spazio non è un problema.
+- **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: se il coperchio è più sottile (da misurare) entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
 - **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano esattamente 5 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
 - **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
@@ -62,12 +58,12 @@ Note sui comandi:
 
 - **RCA isolate**: la massa audio non deve toccare il case in quattro punti diversi, altrimenti rischi un anello di massa con il mixer. Il case va a massa **in un solo punto**: un capocorda sotto il distanziale della scheda più vicino alla presa 12 V.
 - **Foro 12 V**: dipende da dove monti la scheda e dai distanziali, quindi la dima ne indica solo la posizione di massima. Monta la scheda, appoggiala al retro e segna il centro della presa.
-- **USB**: controlla che connettore ha il tuo modulo prima di comprare la prolunga. Se preferisci, si può anche lasciare dentro e togliere il fondo per caricare il firmware.
+- **USB**: controlla che connettore ha il tuo modulo prima di comprare la prolunga. Se preferisci, si può anche lasciare dentro e aprire il coperchio per caricare il firmware.
 
 ## Dentro il case
 
-- **Scheda base** fissata alla piastra di fondo nell'angolo dietro a destra, su 4 distanziali M3 da 10 mm, con il lato della presa 12 V (bordo destro della scheda) contro il retro. Tra scheda e pannello restano circa 40 mm, sotto il TAP e la manopola RELEASE.
-- **Comandi sul piano, elettronica sul fondo.** Pulsanti, manopole e display restano fissati al piano; la scheda base e quella di smistamento stanno sulla piastra di fondo. Lascia i fili lunghi abbastanza (15–20 cm) da poter appoggiare il fondo di fianco allo chassis quando lo apri.
+- **Scheda base** fissata al fondo nell'angolo dietro a destra, su 4 distanziali M3 da 10 mm, con il lato della presa 12 V (bordo destro della scheda) contro il retro. Tra scheda e pannello restano circa 70 mm, sotto il TAP e la manopola RELEASE.
+- **Comandi sul coperchio, elettronica sul fondo.** Pulsanti, manopole e display restano fissati al coperchio; la scheda base e quella di smistamento stanno sul fondo. Lascia i fili lunghi abbastanza (15–20 cm) da poter appoggiare il coperchio di fianco alla scatola quando la apri.
 - **Scheda di smistamento comandi** su millefori, fissata alla base sul lato sinistro: un connettore box IDC 2x20 (lo stesso della scheda) collegato a J101 con il cavo flat, le due resistenze dei LED, il circuito MIDI IN con il 6N138 e i fili verso i comandi. Il modo più comodo è un **kit "T-Cobbler" GPIO 40 pin con cavo flat** (Amazon, per Raspberry Pi) saldato su una millefori 7 × 9 cm: la numerazione dei pin del Pi è la stessa di J101, ignora solo le scritte GPIO stampate.
 - **Cavo flat**: sotto i 15 cm, come detto in [03-scheda-base.md](03-scheda-base.md), perché ci passano anche le linee della microSD.
 - **Cavi audio** dai connettori JST XH J201/J301 della scheda alle RCA: cavetto schermato, schermo collegato solo dal lato scheda.
@@ -100,7 +96,7 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 
 | Cosa | Q.tà | Circa |
 |---|---|---|
-| Chassis Hammond 1444-24 + fondo 1434-22 (Mouser, IVA inclusa) | 1 | 69 € |
+| Scatola in alluminio 25 × 19 × 11 cm (Amazon) | 1 | 36,49 € |
 | Sanwa OBSF-30 (1 arancione, 3 azzurri, 1 rosso) | 5 | 15–20 € |
 | Sanwa OBSF-24 bianco | 1 | 3 € |
 | Encoder con pulsante PEC11R o EC11 | 1 | 3 € |
@@ -116,17 +112,17 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 | Cavetto schermato, capicorda faston 4,8 mm per i Sanwa, guaina | 1 set | 10 € |
 | Punta a gradini 4–32 mm (se non ce l'hai) | 1 | 15 € |
 
-Totale circa **200 €** IVA inclusa (Amazon 120 €, Mouser 77 €), esclusi scheda base e alimentatore. Ordinando Mouser insieme alla scheda base la spedizione è gratuita.
+Totale circa **165 €** IVA inclusa (Amazon 156,69 €, Mouser circa 8,60 €, cioè 7,03 € + IVA), esclusi scheda base e alimentatore. Il carrello Mouser del pannello va ordinato **insieme alla scheda base**: da solo non arriva ai 75 € della spedizione gratuita e pagheresti circa 25 € di spedizione.
 
 ## Carrelli pronti
 
-- **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: case, encoder, connettore box 2x20 e componenti del MIDI IN. Conviene unirlo al carrello della scheda per una sola spedizione.
-- **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), i prodotti scelti con i prezzi. Il cavo flat femmina-femmina da 40 poli su Amazon si trova solo da 20 cm circa: va bene, ma se la microSD dà errori si abbassa il clock SD nel firmware.
+- **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: encoder, connettore box 2x20 e componenti del MIDI IN. Conviene unirlo al carrello della scheda per una sola spedizione.
+- **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), i prodotti scelti con i prezzi, scatola compresa. Il cavo flat femmina-femmina da 40 poli su Amazon si trova solo da 20 cm circa: va bene, ma se la microSD dà errori si abbassa il clock SD nel firmware.
 
 ## Come forare
 
 1. Stampa le dime [`dima-superiore.pdf`](../fab/pannello/dima-superiore.pdf) e [`dima-posteriore.pdf`](../fab/pannello/dima-posteriore.pdf) al **100%** e controlla la riga da 100 mm con un righello.
-2. Ogni dima è su **due fogli A4**: ritagliali e sovrapponili lungo la riga azzurra tratteggiata, controllando che i fori nella striscia comune coincidano. Proteggi il piano con nastro di carta e incolla la dima allineando il rettangolo tratteggiato agli spigoli.
+2. La dima superiore è su **due fogli A4**: ritagliali e sovrapponili lungo la riga azzurra tratteggiata, controllando che i fori nella striscia comune coincidano. Quella del retro sta su un solo A4 orizzontale. Proteggi il piano con nastro di carta e incolla la dima allineando il rettangolo tratteggiato agli spigoli.
 3. Segna i centri con il bulino, fai un foro pilota da 3 mm, poi allarga con la punta a gradini. Per i 30 mm la punta a gradini di solito si ferma a 32: va benissimo, oppure usa una fresa a tazza da 30.
 4. Sbava con una punta più grande girata a mano o una lima tonda.
 
@@ -134,7 +130,7 @@ Se preferisci non forare: i file DXF in [`fab/pannello/`](../fab/pannello) (fori
 
 ## Prossimo passo possibile: pannello in PCB
 
-Le scritte si possono avere senza stampa né serigrafia fatta in casa ordinando il pannello come **PCB nera da 1,6 mm con scritte bianche** (JLCPCB, PCBWay): costa pochi euro, ha i fori precisi e si appoggia sul piano dello chassis, fissato dagli stessi dadi di manopole e prese. Il pannello da 305 × 203 mm sta sotto i limiti di JLCPCB e PCBWay. Copre anche l'alluminio grezzo.
+Le scritte si possono avere senza stampa né serigrafia fatta in casa ordinando il pannello come **PCB nera da 1,6 mm con scritte bianche** (JLCPCB, PCBWay): costa pochi euro, ha i fori precisi e si appoggia sul coperchio, fissato dagli stessi dadi di manopole e prese. Il pannello da 250 × 190 mm sta sotto i limiti di JLCPCB e PCBWay. Copre anche la vernice blu.
 
 ## Rigenerare i file
 
@@ -147,7 +143,7 @@ Le posizioni dei fori sono nella tabella `TOP` (pannello superiore) e `REAR` (re
 
 ## Fonti
 
-- Hammond serie 1444 e piastre 1434 (misure, spessori; le viti Hammond 1421J6 costano 7,53 € su Mouser, meglio quelle da ferramenta): [hammfg.com](https://www.hammfg.com/electronics/small-case/chassis/1444)
-- Prezzi: [Octopart 1444-24](https://octopart.com/part/hammond/1444-24), [Octopart 1434-22](https://octopart.com/part/hammond/1434-22)
+- Scatola 25 × 19 × 11 cm: [Amazon B0HJWBLZPZ](https://www.amazon.it/dp/B0HJWBLZPZ) (scheda prodotto, prezzo del 4 dicembre 2026)
+- Alternativa scartata per il prezzo, chassis Hammond 1444-24 con fondo 1434-22 (56,35 € + IVA su Mouser): [hammfg.com](https://www.hammfg.com/electronics/small-case/chassis/1444)
 - OLED 2,42": [Waveshare](https://www.waveshare.com/2.42inch-oled-module.htm), [OpenELAB](https://openelab.io/it/products/openelab-2-42-inch-oled)
 - Sanwa OBSF-30: [Paradise Arcade](https://paradisearcadeshop.com/collections/sanwa/products/sanwa-obsf-30-snap-in-button-blue), [The Pi Hut](https://thepihut.com/collections/raspberry-pi-arcade/products/official-sanwa-arcade-button)

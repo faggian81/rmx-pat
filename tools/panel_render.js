@@ -9,7 +9,7 @@ const png = ['docs/img/pannello-superiore.svg', 'docs/img/pannello-posteriore.sv
 // ogni dima è fatta di più fogli: dima-xxx-1.svg, dima-xxx-2.svg -> dima-xxx.pdf
 const pdf = {
   'fab/pannello/dima-superiore.pdf': { files: ['fab/pannello/dima-superiore-1.svg', 'fab/pannello/dima-superiore-2.svg'], w: 210, h: 297 },
-  'fab/pannello/dima-posteriore.pdf': { files: ['fab/pannello/dima-posteriore-1.svg', 'fab/pannello/dima-posteriore-2.svg'], w: 297, h: 210 },
+  'fab/pannello/dima-posteriore.pdf': { files: ['fab/pannello/dima-posteriore-1.svg'], w: 297, h: 210 },
 };
 
 (async () => {

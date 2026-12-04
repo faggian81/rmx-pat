@@ -7,7 +7,7 @@ Si collega in send/return al loop FX del mixer [rotary4-mixer](https://github.co
 
 - Architettura approvata (3 dicembre 2026): modulo **Electrosmith Daisy Seed2 DFM** su una scheda carrier progettata da zero.
 - Scheda base v0 in KiCad: Daisy, stadio audio, relè di bypass e alimentazione, con i controlli in breadboard su cavo flat. Gerber e carrello Mouser in [fab/](fab).
-- Pannello comandi e case: chassis Hammond 1444-24 in alluminio (305 × 203 × 76 mm), comandi da catalogo, dime di foratura 1:1 in [fab/pannello/](fab/pannello).
+- Pannello comandi e case: scatola in alluminio da Amazon (250 × 190 × 110 mm), comandi da catalogo, dime di foratura 1:1 in [fab/pannello/](fab/pannello).
 
 ## Effetti previsti
 
