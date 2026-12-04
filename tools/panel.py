@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pannello comandi e pannello posteriore di RMX PaT per il case Hammond 1456KH3.
+"""Pannello comandi e pannello posteriore di RMX PaT per lo chassis Hammond 1444-24.
 
 Genera, da un'unica tabella di fori:
   docs/img/pannello-superiore.svg   vista del pannello con manopole e scritte
@@ -10,10 +10,10 @@ Genera, da un'unica tabella di fori:
 Unità: mm. Origine in alto a sinistra guardando il pezzo da fuori.
 Pannello superiore: x verso destra, y dal bordo posteriore (alto) verso l'utente.
 
-Le misure del pannello sono STIMATE dal disegno Hammond 1456KH3 (larghezza
-233,4 mm, lunghezza lungo l'inclinazione circa 166 mm). Prima di forare,
-misura il coperchio vero e correggi PANEL_W e PANEL_L: tutto il resto è
-riferito al centro del pannello e si sposta da solo.
+Chassis Hammond 1444-24: alluminio, piano superiore piatto 304,8 x 203,2 mm,
+fianchi alti 76,2 mm, fondo aperto chiuso dalla piastra 1434-22. Misure da
+catalogo: controllale sul pezzo vero prima di forare. Se cambiano, correggi
+PANEL_W e PANEL_L: il layout resta centrato.
 """
 import math
 import os
@@ -21,44 +21,46 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 # ---------------------------------------------------------------- pannello superiore
-PANEL_W = 233.4   # larghezza del coperchio inclinato (da misurare)
-PANEL_L = 166.0   # lunghezza lungo l'inclinazione (da misurare)
-REF_W = 233.4     # il layout è disegnato su queste misure e poi centrato
-REF_L = 166.0
+PANEL_W = 304.8   # piano superiore dello chassis (12 pollici)
+PANEL_L = 203.2   # profondità (8 pollici)
+REF_W = 304.8     # il layout è disegnato su queste misure e poi centrato
+REF_L = 203.2
+CASE_H = 76.2     # altezza dei fianchi (3 pollici)
+EDGE = 12.0       # distanza minima dai bordi: i fianchi piegati occupano lo spazio sotto
 
 # (nome, x, y, tipo, foro_mm o (w, h), etichetta, sotto-etichetta)
 # tipo: pot, enc, pad, tap, led, oled
 TOP = [
-    ("OLED",    54, 38, "oled", (57.0, 29.0), "", ""),
-    ("CLIP",    95, 28, "led",  8.0, "CLIP", ""),
-    ("SCENE",  128, 38, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
-    ("BEATLED",170, 21, "led",  8.0, "", ""),
-    ("TAP",    190, 40, "tap", 24.0, "TAP", "TEMPO"),
-    ("DEPTH",   40, 87, "pot",  7.5, "DEPTH", ""),
-    ("BEAT",    91, 87, "pot",  7.5, "BEAT", ""),
-    ("MIX",    142, 87, "pot",  7.5, "MIX", "DRY · WET"),
-    ("RELEASE",193, 87, "pot",  7.5, "RELEASE", "VINYL · ECHO · SPIN"),
-    ("PAD1",    32, 130, "pad", 30.0, "ROLL", "TIENI PREMUTO"),
-    ("PAD2",    72, 130, "pad", 30.0, "KICK", "X-PAD"),
-    ("PAD3",   112, 130, "pad", 30.0, "CLAP", "X-PAD"),
-    ("PAD4",   152, 130, "pad", 30.0, "HAT", "X-PAD"),
-    ("RELFX",  201, 130, "pad", 30.0, "RELEASE FX", ""),
+    ("OLED",    62, 46, "oled", (57.0, 29.0), "", ""),
+    ("CLIP",   112, 34, "led",  8.0, "CLIP", ""),
+    ("SCENE",  166, 48, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
+    ("BEATLED",228, 26, "led",  8.0, "", ""),
+    ("TAP",    252, 50, "tap", 24.0, "TAP", "TEMPO"),
+    ("DEPTH",   57, 110, "pot",  7.5, "DEPTH", ""),
+    ("BEAT",   121, 110, "pot",  7.5, "BEAT", ""),
+    ("MIX",    185, 110, "pot",  7.5, "MIX", "DRY · WET"),
+    ("RELEASE",249, 110, "pot",  7.5, "RELEASE", "VINYL · ECHO · SPIN"),
+    ("PAD1",    45, 162, "pad", 30.0, "ROLL", "TIENI PREMUTO"),
+    ("PAD2",    95, 162, "pad", 30.0, "KICK", "X-PAD"),
+    ("PAD3",   145, 162, "pad", 30.0, "CLAP", "X-PAD"),
+    ("PAD4",   195, 162, "pad", 30.0, "HAT", "X-PAD"),
+    ("RELFX",  260, 162, "pad", 30.0, "RELEASE FX", ""),
 ]
 
 # ---------------------------------------------------------------- pannello posteriore
-REAR_W = 254.0    # larghezza esterna del case
-REAR_H = 76.2     # altezza esterna sul retro
+REAR_W = 304.8    # larghezza esterna dello chassis
+REAR_H = 76.2     # altezza del fianco posteriore
 # visto da fuori; y dal bordo superiore
 REAR = [
-    ("USB",     28, 50, "usb",  (13.0, 7.0), "USB", "firmware"),
-    ("DC",      60, 58, "dc",    8.0, "12 V", "DA SEGNARE CON LA SCHEDA"),
-    ("MIDI",   100, 44, "din",  15.5, "MIDI IN", ""),
-    ("SENDL",  146, 44, "rca",   10.0, "L", ""),
-    ("SENDR",  168, 44, "rca",   10.0, "R", ""),
-    ("RETL",   203, 44, "rca",   10.0, "L", ""),
-    ("RETR",   225, 44, "rca",   10.0, "R", ""),
+    ("USB",     38, 46, "usb",  (13.0, 7.0), "USB", "firmware"),
+    ("DC",      72, 52, "dc",    8.0, "12 V", "DA SEGNARE CON LA SCHEDA"),
+    ("MIDI",   118, 40, "din",  15.5, "MIDI IN", ""),
+    ("SENDL",  170, 40, "rca",   10.0, "L", ""),
+    ("SENDR",  194, 40, "rca",   10.0, "R", ""),
+    ("RETL",   238, 40, "rca",   10.0, "L", ""),
+    ("RETR",   262, 40, "rca",   10.0, "R", ""),
 ]
-REAR_GROUPS = [("SEND IN  (dal mixer)", 157, 22), ("RETURN OUT  (al mixer)", 214, 22)]
+REAR_GROUPS = [("SEND IN  (dal mixer)", 182, 20), ("RETURN OUT  (al mixer)", 250, 20)]
 
 FONT = "DejaVu Sans, Arial, Helvetica, sans-serif"
 
@@ -195,11 +197,15 @@ def hole_desc(t, d):
     return f"Ø{d:g}"
 
 
-def template(title, W, H, items, note_lines):
-    ox, oy = (A4W - W) / 2, 22.0
-    o = svg_open(W, H, A4W, A4H, ox, oy, bg="#ffffff")
-    o.append(text(W / 2, -14, title, 4.2, weight="bold"))
-    o.append(text(W / 2, -8.5, "Stampa al 100% (scala reale, NON \"adatta alla pagina\"). Controlla la riga da 100 mm prima di usarla.", 2.8))
+def template(title, W, H, items, note_lines, page, x0, x1, part, nparts, overlap):
+    """Una pagina della dima: mostra solo la striscia x0..x1 del pezzo."""
+    pw, ph = page
+    ox, oy = (pw - (x1 - x0)) / 2 - x0, 24.0
+    o = svg_open(W, H, pw, ph, ox, oy, bg="#ffffff")
+    cx = (x0 + x1) / 2
+    o.append(text(cx, -16, f"{title} · foglio {part} di {nparts}", 4.0, weight="bold"))
+    o.append(text(cx, -10.5, "Stampa al 100% (scala reale, NON \"adatta alla pagina\"). Controlla la riga da 100 mm.", 2.6))
+    o.append(f'<clipPath id="c{part}"><rect x="{x0}" y="-3" width="{x1-x0}" height="{H+6}"/></clipPath><g clip-path="url(#c{part})">')
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="none" stroke="#000" stroke-width="0.25" stroke-dasharray="3 1.5"/>')
     for n, x, y, t, d, lab, sub in items:
         if isinstance(d, tuple):
@@ -218,14 +224,20 @@ def template(title, W, H, items, note_lines):
         name = lab or n
         o.append(text(x, y - r - 2.2, f"{name} {hole_desc(t, d)}", 2.3, "#c00"))
         o.append(text(x, y + r + 4.2, f"x{x:.1f} y{y:.1f}", 1.9, "#555"))
+    for xo in overlap:
+        if x0 < xo < x1:
+            o.append(f'<line x1="{xo}" y1="-3" x2="{xo}" y2="{H+3}" stroke="#06c" stroke-width="0.3" stroke-dasharray="1 1"/>')
+            o.append(text(xo, H + 6, "sovrapponi qui all'altro foglio", 2.2, "#06c"))
+    o.append("</g>")
     # riga di controllo 100 mm
-    by = H + 8
-    o.append(f'<line x1="0" y1="{by}" x2="100" y2="{by}" stroke="#000" stroke-width="0.3"/>')
+    by = H + 14
+    rx = x0 + 2
+    o.append(f'<line x1="{rx}" y1="{by}" x2="{rx+100}" y2="{by}" stroke="#000" stroke-width="0.3"/>')
     for i in range(0, 101, 10):
-        o.append(f'<line x1="{i}" y1="{by-2}" x2="{i}" y2="{by}" stroke="#000" stroke-width="0.25"/>')
-    o.append(text(50, by + 4, "100 mm", 2.6))
+        o.append(f'<line x1="{rx+i}" y1="{by-2}" x2="{rx+i}" y2="{by}" stroke="#000" stroke-width="0.25"/>')
+    o.append(text(rx + 50, by + 4, "100 mm", 2.6))
     for i, line in enumerate(note_lines):
-        o.append(text(W, by + i * 4, line, 2.4, "#333", "end"))
+        o.append(text(rx, by + 10 + i * 4, line, 2.4, "#333", "start"))
     o.append("</svg>")
     return "\n".join(o)
 
@@ -267,21 +279,29 @@ def main():
     files = {
         os.path.join(img, "pannello-superiore.svg"): render_top_view(),
         os.path.join(img, "pannello-posteriore.svg"): render_rear_view(),
-        os.path.join(fab, "dima-superiore.svg"): template(
-            "RMX PaT · dima pannello superiore (Hammond 1456KH3, coperchio inclinato)",
-            PANEL_W, PANEL_L, top,
-            ["Rettangolo tratteggiato = bordo del coperchio: allinealo al coperchio vero.",
-             "Pulsanti 24/30 mm: fresa a tazza o punta a gradini, poi lima.",
-             "Finestra OLED: 4 fori Ø3 negli angoli, poi traforo e lima."]),
-        os.path.join(fab, "dima-posteriore.svg"): template(
-            "RMX PaT · dima retro (visto da FUORI)",
-            REAR_W, REAR_H, REAR,
-            ["Bordo superiore tratteggiato = spigolo alto del retro.",
-             "Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.",
-             "MIDI: fori viti tratteggiati, controllali sulla presa comprata."]),
         os.path.join(fab, "pannello-superiore.dxf"): dxf(PANEL_W, PANEL_L, top),
         os.path.join(fab, "pannello-posteriore.dxf"): dxf(REAR_W, REAR_H, REAR),
     }
+    # dime 1:1 divise in due fogli A4 con una striscia in comune
+    top_notes = ["Rettangolo tratteggiato = bordo del piano: allinealo agli spigoli dello chassis.",
+                 "Pulsanti 24/30 mm: fresa a tazza o punta a gradini, poi lima.",
+                 "Finestra OLED: 4 fori Ø3 negli angoli, poi traforo e lima."]
+    rear_notes = ["Bordo superiore tratteggiato = spigolo alto del retro.",
+                  "Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.",
+                  "MIDI: fori viti tratteggiati, controllali sulla presa comprata."]
+    a, b = PANEL_W / 2 - 15, PANEL_W / 2 + 15
+    for i, (x0, x1) in enumerate(((0, b), (a, PANEL_W)), 1):
+        files[os.path.join(fab, f"dima-superiore-{i}.svg")] = template(
+            "RMX PaT · piano superiore (Hammond 1444-24)", PANEL_W, PANEL_L, top, top_notes,
+            (A4H, A4W), x0 - 3, x1 + 3, i, 2, (a, b))
+    a, b = REAR_W / 2 - 15, REAR_W / 2 + 15
+    for i, (x0, x1) in enumerate(((0, b), (a, REAR_W)), 1):
+        files[os.path.join(fab, f"dima-posteriore-{i}.svg")] = template(
+            "RMX PaT · retro visto da FUORI", REAR_W, REAR_H, REAR, rear_notes,
+            (A4W, A4H), x0 - 3, x1 + 3, i, 2, (a, b))
+    for old in ("dima-superiore.svg", "dima-posteriore.svg"):
+        if os.path.exists(os.path.join(fab, old)):
+            os.remove(os.path.join(fab, old))
     for path, content in files.items():
         with open(path, "w", encoding="utf-8") as f:
             f.write(content)
@@ -303,14 +323,11 @@ def check(top):
                 ok = False
         hx, hy = (a[4][0] / 2 + 2, a[4][1] / 2 + 2) if a[3] == "oled" else (ra, ra)
         m = min(a[1] - hx, PANEL_W - a[1] - hx, a[2] - hy, PANEL_L - a[2] - hy)
-        if m < 8:
+        if m < EDGE:
             print(f"ATTENZIONE: {a[0]} a {m:.1f} mm dal bordo")
             ok = False
-    # altezza interna sotto il pannello: 33 mm davanti, sale con 15 gradi
-    for n, x, y, t, d, lab, sub in top:
-        if t in ("pad", "tap"):
-            h = 33.0 - 1.6 + (PANEL_L - y) * math.sin(math.radians(15))
-            print(f"{n}: spazio sotto il pannello circa {h:.0f} mm")
+    # altezza interna: fianchi meno spessore del piano e della piastra di fondo
+    print(f"spazio sotto il pannello circa {CASE_H - 1.3 - 1.3:.0f} mm ovunque")
     print("controlli superati" if ok else "CONTROLLI NON SUPERATI")
 
 

@@ -6,7 +6,11 @@ const path = require('path');
 
 const root = path.join(__dirname, '..');
 const png = ['docs/img/pannello-superiore.svg', 'docs/img/pannello-posteriore.svg'];
-const pdf = ['fab/pannello/dima-superiore.svg', 'fab/pannello/dima-posteriore.svg'];
+// ogni dima è fatta di più fogli: dima-xxx-1.svg, dima-xxx-2.svg -> dima-xxx.pdf
+const pdf = {
+  'fab/pannello/dima-superiore.pdf': { files: ['fab/pannello/dima-superiore-1.svg', 'fab/pannello/dima-superiore-2.svg'], w: 210, h: 297 },
+  'fab/pannello/dima-posteriore.pdf': { files: ['fab/pannello/dima-posteriore-1.svg', 'fab/pannello/dima-posteriore-2.svg'], w: 297, h: 210 },
+};
 
 (async () => {
   const browser = await chromium.launch();
@@ -18,12 +22,11 @@ const pdf = ['fab/pannello/dima-superiore.svg', 'fab/pannello/dima-posteriore.sv
     await el.screenshot({ path: path.join(root, f.replace(/\.svg$/, '.png')) });
     console.log('scritto', f.replace(/\.svg$/, '.png'));
   }
-  for (const f of pdf) {
-    const svg = fs.readFileSync(path.join(root, f), 'utf8');
-    await page.setContent(`<html><head><style>@page{size:297mm 210mm;margin:0}body{margin:0}</style></head><body>${svg}</body></html>`);
-    const out = path.join(root, f.replace(/\.svg$/, '.pdf'));
-    await page.pdf({ path: out, width: '297mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
-    console.log('scritto', path.relative(root, out));
+  for (const [out, d] of Object.entries(pdf)) {
+    const body = d.files.map(f => `<div style="page-break-after:always;line-height:0">${fs.readFileSync(path.join(root, f), 'utf8')}</div>`).join('');
+    await page.setContent(`<html><head><style>@page{size:${d.w}mm ${d.h}mm;margin:0}body{margin:0}</style></head><body>${body}</body></html>`);
+    await page.pdf({ path: path.join(root, out), width: `${d.w}mm`, height: `${d.h}mm`, printBackground: true, preferCSSPageSize: true });
+    console.log('scritto', out);
   }
   await browser.close();
 })();

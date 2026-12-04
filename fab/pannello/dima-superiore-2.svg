@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210.0mm" height="297.0mm" viewBox="116.10000000000001 -24.0 210.0 297.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect x="116.10000000000001" y="-24.0" width="210.0" height="297.0" fill="#ffffff"/>
+<text x="221.10" y="-16.00" font-size="4.0" fill="#000" text-anchor="middle" font-weight="bold" letter-spacing="0">RMX PaT · piano superiore (Hammond 1444-24) · foglio 2 di 2</text>
+<text x="221.10" y="-10.50" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">Stampa al 100% (scala reale, NON "adatta alla pagina"). Controlla la riga da 100 mm.</text>
+<clipPath id="c2"><rect x="134.4" y="-3" width="173.4" height="209.2"/></clipPath><g clip-path="url(#c2)">
+<rect x="0" y="0" width="304.8" height="203.2" fill="none" stroke="#000" stroke-width="0.25" stroke-dasharray="3 1.5"/>
+<rect x="33.50" y="31.50" width="57.0" height="29.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="59.00" y1="46.00" x2="65.00" y2="46.00" stroke="#000" stroke-width="0.15"/><line x1="62.00" y1="43.00" x2="62.00" y2="49.00" stroke="#000" stroke-width="0.15"/>
+<text x="62.00" y="29.30" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">OLED 57×29</text>
+<text x="62.00" y="64.70" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x62.0 y46.0</text>
+<circle cx="112.00" cy="34.00" r="4.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="106.00" y1="34.00" x2="118.00" y2="34.00" stroke="#000" stroke-width="0.15"/><line x1="112.00" y1="28.00" x2="112.00" y2="40.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="112.00" cy="34.00" r="0.5" fill="#000"/>
+<text x="112.00" y="27.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">CLIP Ø8</text>
+<text x="112.00" y="42.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x112.0 y34.0</text>
+<circle cx="166.00" cy="48.00" r="3.75" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="160.25" y1="48.00" x2="171.75" y2="48.00" stroke="#000" stroke-width="0.15"/><line x1="166.00" y1="42.25" x2="166.00" y2="53.75" stroke="#000" stroke-width="0.15"/>
+<circle cx="166.00" cy="48.00" r="0.5" fill="#000"/>
+<text x="166.00" y="42.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">SCENE FX Ø7.5</text>
+<text x="166.00" y="55.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x166.0 y48.0</text>
+<circle cx="228.00" cy="26.00" r="4.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="222.00" y1="26.00" x2="234.00" y2="26.00" stroke="#000" stroke-width="0.15"/><line x1="228.00" y1="20.00" x2="228.00" y2="32.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="228.00" cy="26.00" r="0.5" fill="#000"/>
+<text x="228.00" y="19.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">BEATLED Ø8</text>
+<text x="228.00" y="34.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x228.0 y26.0</text>
+<circle cx="252.00" cy="50.00" r="12.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="238.00" y1="50.00" x2="266.00" y2="50.00" stroke="#000" stroke-width="0.15"/><line x1="252.00" y1="36.00" x2="252.00" y2="64.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="252.00" cy="50.00" r="0.5" fill="#000"/>
+<text x="252.00" y="35.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">TAP Ø24</text>
+<text x="252.00" y="66.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x252.0 y50.0</text>
+<circle cx="57.00" cy="110.00" r="3.75" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="51.25" y1="110.00" x2="62.75" y2="110.00" stroke="#000" stroke-width="0.15"/><line x1="57.00" y1="104.25" x2="57.00" y2="115.75" stroke="#000" stroke-width="0.15"/>
+<circle cx="57.00" cy="110.00" r="0.5" fill="#000"/>
+<text x="57.00" y="104.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">DEPTH Ø7.5</text>
+<text x="57.00" y="117.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x57.0 y110.0</text>
+<circle cx="121.00" cy="110.00" r="3.75" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="115.25" y1="110.00" x2="126.75" y2="110.00" stroke="#000" stroke-width="0.15"/><line x1="121.00" y1="104.25" x2="121.00" y2="115.75" stroke="#000" stroke-width="0.15"/>
+<circle cx="121.00" cy="110.00" r="0.5" fill="#000"/>
+<text x="121.00" y="104.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">BEAT Ø7.5</text>
+<text x="121.00" y="117.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x121.0 y110.0</text>
+<circle cx="185.00" cy="110.00" r="3.75" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="179.25" y1="110.00" x2="190.75" y2="110.00" stroke="#000" stroke-width="0.15"/><line x1="185.00" y1="104.25" x2="185.00" y2="115.75" stroke="#000" stroke-width="0.15"/>
+<circle cx="185.00" cy="110.00" r="0.5" fill="#000"/>
+<text x="185.00" y="104.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">MIX Ø7.5</text>
+<text x="185.00" y="117.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x185.0 y110.0</text>
+<circle cx="249.00" cy="110.00" r="3.75" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="243.25" y1="110.00" x2="254.75" y2="110.00" stroke="#000" stroke-width="0.15"/><line x1="249.00" y1="104.25" x2="249.00" y2="115.75" stroke="#000" stroke-width="0.15"/>
+<circle cx="249.00" cy="110.00" r="0.5" fill="#000"/>
+<text x="249.00" y="104.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">RELEASE Ø7.5</text>
+<text x="249.00" y="117.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x249.0 y110.0</text>
+<circle cx="45.00" cy="162.00" r="15.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="28.00" y1="162.00" x2="62.00" y2="162.00" stroke="#000" stroke-width="0.15"/><line x1="45.00" y1="145.00" x2="45.00" y2="179.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="45.00" cy="162.00" r="0.5" fill="#000"/>
+<text x="45.00" y="144.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">ROLL Ø30</text>
+<text x="45.00" y="181.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x45.0 y162.0</text>
+<circle cx="95.00" cy="162.00" r="15.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="78.00" y1="162.00" x2="112.00" y2="162.00" stroke="#000" stroke-width="0.15"/><line x1="95.00" y1="145.00" x2="95.00" y2="179.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="95.00" cy="162.00" r="0.5" fill="#000"/>
+<text x="95.00" y="144.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">KICK Ø30</text>
+<text x="95.00" y="181.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x95.0 y162.0</text>
+<circle cx="145.00" cy="162.00" r="15.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="128.00" y1="162.00" x2="162.00" y2="162.00" stroke="#000" stroke-width="0.15"/><line x1="145.00" y1="145.00" x2="145.00" y2="179.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="145.00" cy="162.00" r="0.5" fill="#000"/>
+<text x="145.00" y="144.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">CLAP Ø30</text>
+<text x="145.00" y="181.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x145.0 y162.0</text>
+<circle cx="195.00" cy="162.00" r="15.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="178.00" y1="162.00" x2="212.00" y2="162.00" stroke="#000" stroke-width="0.15"/><line x1="195.00" y1="145.00" x2="195.00" y2="179.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="195.00" cy="162.00" r="0.5" fill="#000"/>
+<text x="195.00" y="144.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">HAT Ø30</text>
+<text x="195.00" y="181.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x195.0 y162.0</text>
+<circle cx="260.00" cy="162.00" r="15.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="243.00" y1="162.00" x2="277.00" y2="162.00" stroke="#000" stroke-width="0.15"/><line x1="260.00" y1="145.00" x2="260.00" y2="179.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="260.00" cy="162.00" r="0.5" fill="#000"/>
+<text x="260.00" y="144.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">RELEASE FX Ø30</text>
+<text x="260.00" y="181.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x260.0 y162.0</text>
+<line x1="137.4" y1="-3" x2="137.4" y2="206.2" stroke="#06c" stroke-width="0.3" stroke-dasharray="1 1"/>
+<text x="137.40" y="209.20" font-size="2.2" fill="#06c" text-anchor="middle" font-weight="normal" letter-spacing="0">sovrapponi qui all'altro foglio</text>
+<line x1="167.4" y1="-3" x2="167.4" y2="206.2" stroke="#06c" stroke-width="0.3" stroke-dasharray="1 1"/>
+<text x="167.40" y="209.20" font-size="2.2" fill="#06c" text-anchor="middle" font-weight="normal" letter-spacing="0">sovrapponi qui all'altro foglio</text>
+</g>
+<line x1="136.4" y1="217.2" x2="236.4" y2="217.2" stroke="#000" stroke-width="0.3"/>
+<line x1="136.4" y1="215.2" x2="136.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="146.4" y1="215.2" x2="146.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="156.4" y1="215.2" x2="156.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="166.4" y1="215.2" x2="166.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="176.4" y1="215.2" x2="176.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="186.4" y1="215.2" x2="186.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="196.4" y1="215.2" x2="196.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="206.4" y1="215.2" x2="206.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="216.4" y1="215.2" x2="216.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="226.4" y1="215.2" x2="226.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<line x1="236.4" y1="215.2" x2="236.4" y2="217.2" stroke="#000" stroke-width="0.25"/>
+<text x="186.40" y="221.20" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">100 mm</text>
+<text x="136.40" y="227.20" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Rettangolo tratteggiato = bordo del piano: allinealo agli spigoli dello chassis.</text>
+<text x="136.40" y="231.20" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Pulsanti 24/30 mm: fresa a tazza o punta a gradini, poi lima.</text>
+<text x="136.40" y="235.20" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Finestra OLED: 4 fori Ø3 negli angoli, poi traforo e lima.</text>
+</svg>
