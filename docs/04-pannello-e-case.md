@@ -126,11 +126,21 @@ Se preferisci non forare: i file DXF in [`fab/pannello/`](../fab/pannello) (fori
 
 Le scritte si possono avere senza stampa né serigrafia fatta in casa ordinando il pannello come **PCB nera da 1,6 mm con scritte bianche** (JLCPCB, PCBWay): costa pochi euro, ha i fori precisi e si appoggia sul coperchio, fissato dagli stessi dadi di manopole e prese. Il pannello da 250 × 190 mm sta sotto i limiti di JLCPCB e PCBWay. Copre anche la vernice blu.
 
+## Modello 3D
+
+[`docs/3d/effettiera-3d.html`](3d/effettiera-3d.html) è un modello 3D da ruotare nel browser (three.js): scatola, pannello in PCB con le scritte, pad, manopole, display e prese del retro. Posizioni e misure vengono da `tools/panel.py`, le stesse delle dime. Il pulsante *Apri* alza il coperchio e mostra la scheda base, la scheda di smistamento e il cavo flat; l'interno è indicativo, non quotato.
+
+![Modello 3D](img/effettiera-3d.png)
+
+![Modello 3D, coperchio alzato](img/effettiera-3d-aperta.png)
+
 ## Rigenerare i file
 
 ```bash
 python3 tools/panel.py        # SVG, DXF e controllo di distanze, margini e spazio sotto il pannello
 node tools/panel_render.js    # anteprime PNG e dime PDF 1:1 (serve Playwright)
+python3 tools/panel_3d.py     # modello 3D docs/3d/effettiera-3d.html
+node tools/panel_3d_render.js # anteprime PNG del modello 3D
 ```
 
 Le posizioni dei fori sono nella tabella `TOP` (pannello superiore) e `REAR` (retro) in cima a `tools/panel.py`.
