@@ -1,6 +1,6 @@
 # 04 · Pannello comandi e case
 
-Pannello comandi fatto solo con parti da catalogo (Amazon, Mouser) e un case in alluminio già pronto, così non serve la stampa 3D. Si fora con trapano e punta a gradini usando le dime 1:1 in [`fab/pannello/`](../fab/pannello).
+Pannello comandi fatto solo con parti da catalogo, tutte su Amazon, e un case in alluminio già pronto, così non serve la stampa 3D. Si fora con trapano e punta a gradini usando le dime 1:1 in [`fab/pannello/`](../fab/pannello).
 
 ![Pannello superiore](img/pannello-superiore.png)
 
@@ -26,7 +26,7 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 |---|---|---|---|---|
 | Pad ROLL, KICK, CLAP, HAT, RELEASE FX | Sanwa **OBSF-30** a scatto (arancione, 3 azzurri, rosso) | Ø 30 mm | 5 | Amazon ("Sanwa OBSF-30"), negozi arcade |
 | TAP | Sanwa **OBSF-24** bianco | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
-| Scene FX (ruota + premi) | Encoder con pulsante, 24 scatti, albero 6 mm a D lungo 20 mm, filetto M7: Bourns **PEC11R-4220F-S0024** o EC11 da pannello | Ø 7,5 mm | 1 | Mouser (codice produttore), Amazon ("encoder EC11 20mm pulsante") |
+| Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
 | Manopola Scene FX | Manopola alluminio Ø 35–40 mm per albero 6 mm | | 1 | Amazon |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
@@ -63,7 +63,7 @@ Note sui comandi:
 
 - **Scheda base** fissata al fondo nell'angolo dietro a destra, su 4 distanziali M3 da 10 mm, con il lato della presa 12 V (bordo destro della scheda) contro il retro. Tra scheda e pannello restano circa 70 mm, sotto il TAP e la manopola RELEASE.
 - **Comandi sul coperchio, elettronica sul fondo.** Pulsanti, manopole e display restano fissati al coperchio; la scheda base e quella di smistamento stanno sul fondo. Lascia i fili lunghi abbastanza (15–20 cm) da poter appoggiare il coperchio di fianco alla scatola quando la apri.
-- **Scheda di smistamento comandi** su millefori, fissata alla base sul lato sinistro: un connettore box IDC 2x20 (lo stesso della scheda) collegato a J101 con il cavo flat, le due resistenze dei LED e i fili verso i comandi. Il modo più comodo è un **kit "T-Cobbler" GPIO 40 pin con cavo flat** (Amazon, per Raspberry Pi) saldato su una millefori 7 × 9 cm: la numerazione dei pin del Pi è la stessa di J101, ignora solo le scritte GPIO stampate.
+- **Scheda di smistamento comandi** su millefori, fissata alla base sul lato sinistro: un pin header maschio 2x20 a passo 2,54 mm collegato a J101 con il cavo flat femmina-femmina, le due resistenze dei LED da 220 Ω e i fili verso i comandi, tutto su una millefori 7 × 9 cm. Il pin header non ha la guida come il connettore della scheda: segna il pin 1 con un pennarello sulla millefori e infila il cavo con il filo colorato (pin 1) da quel lato. Se nella confezione arrivano barrette a una fila, due barrette da 20 affiancate fanno lo stesso 2x20.
 - **Cavo flat**: sotto i 15 cm, come detto in [03-scheda-base.md](03-scheda-base.md), perché ci passano anche le linee della microSD.
 - **Cavi audio** dai connettori JST XH J201/J301 della scheda alle RCA: cavetto schermato, schermo collegato solo dal lato scheda.
 
@@ -90,31 +90,28 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 
 ## Lista della spesa
 
-Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
+Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md): **175,67 €** IVA inclusa (prezzi del 4 dicembre 2026), scatola compresa, esclusi scheda base e alimentatore. Non serve più un ordine Mouser per il pannello.
 
-| Cosa | Q.tà | Circa |
+| Cosa | Per | Prezzo |
 |---|---|---|
-| Scatola in alluminio 25 × 19 × 11 cm (Amazon) | 1 | 36,49 € |
-| Sanwa OBSF-30 (1 arancione, 3 azzurri, 1 rosso) | 5 | 15–20 € |
-| Sanwa OBSF-24 bianco | 1 | 3 € |
-| Encoder con pulsante PEC11R o EC11 | 1 | 3 € |
-| Potenziometri B10K lineari 16 mm (confezione) | 4 | 8 € |
-| Manopole (1 grande, 4 piccole) | 5 | 12 € |
-| LED 5 mm con portaLED cromati | 2 | 5 € |
-| OLED 2,42" SSD1309 | 1 | 10–15 € |
-| RCA da pannello isolate (confezione da 4) | 1 | 8 € |
-| Prolunga USB da pannello | 1 | 8 € |
-| Kit T-Cobbler 40 pin con cavo flat, millefori | 1 | 10 € |
-| Distanziali M3 in ottone (kit) | 1 | 10 € |
-| Cavetto schermato, capicorda faston 4,8 mm per i Sanwa, guaina | 1 set | 10 € |
-| Punta a gradini 4–32 mm (se non ce l'hai) | 1 | 15 € |
+| Scatola in alluminio 25 × 19 × 11 cm | Case | 36,49 € |
+| 6 Sanwa OBSF-30 blu | 5 pad + 1 di scorta | 25,95 € |
+| Sanwa OBSF-24 giallo | TAP | 2,60 € |
+| 10 encoder EC11 con pulsante | Scene FX | 11,99 € |
+| 10 potenziometri B10K con manopole | DEPTH, BEAT, MIX, RELEASE | 9,99 € |
+| Manopola alluminio 32 × 13 mm | Scene FX | 11,49 € |
+| OLED 2,42" SSD1309 I2C | Display | 15,99 € |
+| 10 portaLED cromati 5 mm | CLIP, BEAT | 5,72 € |
+| 120 resistenze 220 Ω 1% | LED CLIP e BEAT | 8,99 € |
+| 10 RCA da pannello isolate | SEND/RETURN | 9,19 € |
+| Cavo flat 40 poli femmina-femmina, 10 cm | J101 → smistamento | 8,99 € |
+| Pin header 2x20 maschio | Scheda di smistamento | 9,80 € |
+| Kit distanziali M3 in ottone | Scheda base e smistamento | 11,99 € |
+| 50 faston femmina isolati 4,8 mm | Contatti dei Sanwa | 6,49 € |
 
-Totale circa **150 €** IVA inclusa (Amazon 144,89 €, Mouser circa 6,80 €, cioè 5,60 € + IVA), esclusi scheda base e alimentatore. Il carrello Mouser del pannello va ordinato **insieme alla scheda base**: da solo non arriva ai 75 € della spedizione gratuita e pagheresti circa 25 € di spedizione.
+Non nel carrello, probabilmente li hai già: LED 5 mm rosso e verde, millefori 7 × 9 cm, cavetto schermato, guaina, punta a gradini 4–32 mm (circa 15 € se ti manca). La prolunga USB da pannello (circa 8 €) va scelta dopo aver visto il connettore del Daisy.
 
-## Carrelli pronti
-
-- **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: encoder, connettore box 2x20 e resistenze dei LED. Conviene unirlo al carrello della scheda per una sola spedizione.
-- **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), i prodotti scelti con i prezzi, scatola compresa. Il cavo flat femmina-femmina da 40 poli su Amazon si trova solo da 20 cm circa: va bene, ma se la microSD dà errori si abbassa il clock SD nel firmware.
+Le confezioni sono più grandi del necessario perché su Amazon i pezzi singoli costano quasi uguale: restano encoder, potenziometri e resistenze di scorta per il pannello definitivo.
 
 ## Come forare
 
