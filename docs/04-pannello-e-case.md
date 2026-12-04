@@ -12,11 +12,11 @@ Scatola piatta in alluminio naturale, **305 × 203 mm, alta 76 mm**. Il piano su
 
 | Pezzo | Codice | Prezzo indicativo (dicembre 2026) |
 |---|---|---|
-| Chassis 305 × 203 × 76 mm, alluminio 1,3 mm | Hammond **1444-24** | 30–35 $ (Mouser, DigiKey, TME) |
-| Piastra di fondo in alluminio | Hammond **1434-22** | 10–12 $ |
-| Viti 6-32 per la piastra (6 pezzi, non incluse) | Hammond **1421J6** | 1–2 $ |
+| Chassis 305 × 203 × 76 mm, alluminio 1,3 mm | Hammond **1444-24** (Mouser 546-1444-24) | 39,69 € + IVA |
+| Piastra di fondo in alluminio | Hammond **1434-22** (Mouser 546-1434-22) | 16,66 € + IVA |
+| 4 viti autofilettanti per la piastra (non incluse) | n. 6 o 3,5 mm, lunghe 6–10 mm, da ferramenta | 1–2 € |
 
-Costa più o meno come il case inclinato (prezzi da verificare su Mouser al momento dell'ordine), è più largo (305 mm, quasi come i 32 cm della RMX-1000) e alto ovunque 76 mm, quindi sotto il pannello c'è posto per tutto. È di alluminio grezzo: si può lasciare così, verniciare a spruzzo prima di forare, oppure coprire con il pannello in PCB nera descritto in fondo.
+Costa circa 8 € più del case inclinato (56,35 € contro 48,06 €, prezzi Mouser senza IVA del 4 dicembre 2026), ma è più largo (305 mm, quasi come i 32 cm della RMX-1000) e alto ovunque 76 mm, quindi sotto il pannello c'è posto per tutto. È di alluminio grezzo: si può lasciare così, verniciare a spruzzo prima di forare, oppure coprire con il pannello in PCB nera descritto in fondo.
 
 Esiste anche in versione più bassa, **1444-22** (alta 51 mm, stessa piastra 1434-22): entra lo stesso, ma la scheda base va messa sotto la fila alta dei comandi e non sotto i pad.
 
@@ -100,7 +100,7 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 
 | Cosa | Q.tà | Circa |
 |---|---|---|
-| Chassis Hammond 1444-24 + fondo 1434-22 + viti 1421J6 | 1 | 40–45 € |
+| Chassis Hammond 1444-24 + fondo 1434-22 (Mouser, IVA inclusa) | 1 | 69 € |
 | Sanwa OBSF-30 (1 arancione, 3 azzurri, 1 rosso) | 5 | 15–20 € |
 | Sanwa OBSF-24 bianco | 1 | 3 € |
 | Encoder con pulsante PEC11R o EC11 | 1 | 3 € |
@@ -147,7 +147,7 @@ Le posizioni dei fori sono nella tabella `TOP` (pannello superiore) e `REAR` (re
 
 ## Fonti
 
-- Hammond serie 1444 e piastre 1434 (misure, spessori, viti): [hammfg.com](https://www.hammfg.com/electronics/small-case/chassis/1444)
+- Hammond serie 1444 e piastre 1434 (misure, spessori; le viti Hammond 1421J6 costano 7,53 € su Mouser, meglio quelle da ferramenta): [hammfg.com](https://www.hammfg.com/electronics/small-case/chassis/1444)
 - Prezzi: [Octopart 1444-24](https://octopart.com/part/hammond/1444-24), [Octopart 1434-22](https://octopart.com/part/hammond/1434-22)
 - OLED 2,42": [Waveshare](https://www.waveshare.com/2.42inch-oled-module.htm), [OpenELAB](https://openelab.io/it/products/openelab-2-42-inch-oled)
 - Sanwa OBSF-30: [Paradise Arcade](https://paradisearcadeshop.com/collections/sanwa/products/sanwa-obsf-30-snap-in-button-blue), [The Pi Hut](https://thepihut.com/collections/raspberry-pi-arcade/products/official-sanwa-arcade-button)
