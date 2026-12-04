@@ -116,7 +116,7 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 | Cavetto schermato, capicorda faston 4,8 mm per i Sanwa, guaina | 1 set | 10 € |
 | Punta a gradini 4–32 mm (se non ce l'hai) | 1 | 15 € |
 
-Totale circa **155–170 €**, esclusi scheda base e alimentatore.
+Totale circa **200 €** IVA inclusa (Amazon 120 €, Mouser 77 €), esclusi scheda base e alimentatore. Ordinando Mouser insieme alla scheda base la spedizione è gratuita.
 
 ## Carrelli pronti
 
