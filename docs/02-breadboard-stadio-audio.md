@@ -62,7 +62,7 @@ Il Seed2 DFM vuole almeno 6,1 V su VIN (6,5 V nello schema di riferimento Rev5) 
 
 ## Breadboard: controlli e mappa dei pin
 
-Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare tutti i sottosistemi: 4 manopole, 1 encoder, 6 pulsanti, display, microSD, MIDI in e relay.
+Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare tutti i sottosistemi: 4 manopole, 1 encoder, 6 pulsanti, display, microSD e relay.
 
 | Segnale | Pad Seed2 DFM | Pin Seed classico | Collegato a |
 | --- | --- | --- | --- |
@@ -71,7 +71,6 @@ Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare 
 | Pulsante encoder (D9) | B1 | 10 | Conferma |
 | TAP (D10) | B4 | 11 | Pulsante tap tempo |
 | I2C1 SCL/SDA (D11, D12) | B7, B8 | 12, 13 | OLED SSD1306 128x64 (BPM, effetto, beat) |
-| USART1 RX (D14) | B5 | 15 | MIDI IN (DIN 5 pin con 6N138), per il MIDI clock |
 | AUDIO IN L/R | D1, D2 | 16, 17 | Stadio d'ingresso |
 | AUDIO VCOM | D3 | – | Riferimento del codec, solo condensatore verso AGND (da verificare) |
 | AUDIO OUT L−/L+/R+/R− | D4, D5, D6, D7 | 18, 19 (non differenziali) | Stadio d'uscita |
@@ -88,7 +87,7 @@ Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare 
 | VIN | A1, A2 | 39 | 12 V (sul DFM almeno 6,1 V, anche in breadboard) |
 | GND | A6–A10 | 20, 40 | Massa |
 
-Sul DFM i pad C4, C5, C6, C8 e C9 (sul Seed classico i pin 24, 25, 28, 29 e 30) reggono solo 3,3 V: manopole e pulsanti sempre su +3V3, con pull-up interni. Sul DFM restano liberi A11 (E4), D13 (B3), D27 (D10), D0 (D9) e D30–D32, per aggiunte future (secondo encoder, MIDI out sul TX di USART1).
+Sul DFM i pad C4, C5, C6, C8 e C9 (sul Seed classico i pin 24, 25, 28, 29 e 30) reggono solo 3,3 V: manopole e pulsanti sempre su +3V3, con pull-up interni. Sul DFM restano liberi A11 (E4), D13 (B3), D14 (B5), D27 (D10), D0 (D9) e D30–D32, per aggiunte future (secondo encoder, pad illuminati).
 
 Il Seed2 DFM ha i pad a passo 1,27 mm (footprint `DAISY_SEED2_DFM_PTH` in [kicad/lib/DaisyKiCad](../kicad/lib/DaisyKiCad)), quindi non entra direttamente in una breadboard. Per la fase breadboard serve una piccola schedina adattatrice da 1,27 a 2,54 mm, che può essere la prima PCB del progetto. Il Seed classico invece ha 40 pin a 2,54 mm.
 
@@ -104,7 +103,6 @@ Circa 110–150 € per breadboard e stadio audio su millefori. Prezzi stimati a
 | Pulsanti tattili 12 mm | 6 | 3 € |
 | OLED SSD1306 128x64 I2C | 1 | 8 € |
 | Breakout microSD passivo | 1 | 5 € |
-| MIDI IN: DIN 5 pin, 6N138, 220 Ω, 1N4148 | 1 set | 4 € |
 | NE5532 DIP-8 con zoccolo | 2 | 2 € |
 | Resistenze metal film 1% (47k, 10k, 100k, 1k, 100 Ω) | 1 set | 3 € |
 | Condensatori film 2,2 µF (WIMA MKS2) e C0G 100/47 pF | 4 + 4 | 6 € |

@@ -1,7 +1,4 @@
 Mouser Part Number,Manufacturer Part Number,Manufacturer,Quantity,Description,Customer Part Number
 652-PEC11R-4220F-S24,PEC11R-4220F-S0024,Bourns,2,"Encoder 24 scatti con pulsante, albero 6 mm a D da 20 mm (1 di scorta)",SCENE FX
 710-61204021621,61204021621,Würth Elektronik,1,"Connettore box IDC 2x20 diritto (scheda di smistamento comandi)",SMISTAMENTO
-859-6N138,6N138,Lite-On,1,"Fotoaccoppiatore per MIDI IN",MIDI
-603-MFR-25FBF52-220R,MFR-25FBF52-220R,YAGEO,10,"Resistenza 220 ohm 1% (LED CLIP e BEAT, MIDI IN)",LED MIDI
-603-MFR-25FBF52-1K,MFR-25FBF52-1K,YAGEO,5,"Resistenza 1k 1% (pull-up uscita 6N138 a 3,3 V)",MIDI
-512-1N4148,1N4148,onsemi,2,"Diodo di protezione ingresso MIDI",MIDI
+603-MFR-25FBF52-220R,MFR-25FBF52-220R,YAGEO,10,"Resistenza 220 ohm 1% (LED CLIP e BEAT)",LED

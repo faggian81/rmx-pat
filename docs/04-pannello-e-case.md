@@ -38,7 +38,7 @@ Note sui comandi:
 - **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre gli OBSF-30 stanno sui 30–33 mm. Nella scatola alta 110 mm lo spazio non è un problema.
 - **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: se il coperchio è più sottile (da misurare) entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
-- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano esattamente 5 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
+- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano 6 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
 - **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
   - Quasi tutti arrivano impostati in **SPI**: per l'I2C si spostano una o due resistenze da 0 Ω sul retro del modulo, come indicato dal venditore (le serigrafie cambiano da modello a modello). L'SPI non si può usare perché i suoi pin sono occupati dall'encoder.
   - Ha il pin **RES** da pilotare all'accensione: va su D13 (pin 25 di J101).
@@ -52,7 +52,6 @@ Note sui comandi:
 | Presa | Parte | Foro | Q.tà |
 |---|---|---|---|
 | SEND IN L/R, RETURN OUT L/R | RCA femmina da pannello **isolata** (con rondelle in plastica), dorata, filetto 3/8" | Ø 10 mm | 4 |
-| MIDI IN | DIN 5 poli femmina da pannello | Ø 15,5 mm + 2 viti | 1 |
 | 12 V | è la presa J901 della scheda, che sporge dal bordo | Ø 8 mm | – |
 | USB | prolunga USB da pannello con spina adatta al modulo Daisy | 13 × 7 mm (dipende dal modello) | 1 |
 
@@ -64,7 +63,7 @@ Note sui comandi:
 
 - **Scheda base** fissata al fondo nell'angolo dietro a destra, su 4 distanziali M3 da 10 mm, con il lato della presa 12 V (bordo destro della scheda) contro il retro. Tra scheda e pannello restano circa 70 mm, sotto il TAP e la manopola RELEASE.
 - **Comandi sul coperchio, elettronica sul fondo.** Pulsanti, manopole e display restano fissati al coperchio; la scheda base e quella di smistamento stanno sul fondo. Lascia i fili lunghi abbastanza (15–20 cm) da poter appoggiare il coperchio di fianco alla scatola quando la apri.
-- **Scheda di smistamento comandi** su millefori, fissata alla base sul lato sinistro: un connettore box IDC 2x20 (lo stesso della scheda) collegato a J101 con il cavo flat, le due resistenze dei LED, il circuito MIDI IN con il 6N138 e i fili verso i comandi. Il modo più comodo è un **kit "T-Cobbler" GPIO 40 pin con cavo flat** (Amazon, per Raspberry Pi) saldato su una millefori 7 × 9 cm: la numerazione dei pin del Pi è la stessa di J101, ignora solo le scritte GPIO stampate.
+- **Scheda di smistamento comandi** su millefori, fissata alla base sul lato sinistro: un connettore box IDC 2x20 (lo stesso della scheda) collegato a J101 con il cavo flat, le due resistenze dei LED e i fili verso i comandi. Il modo più comodo è un **kit "T-Cobbler" GPIO 40 pin con cavo flat** (Amazon, per Raspberry Pi) saldato su una millefori 7 × 9 cm: la numerazione dei pin del Pi è la stessa di J101, ignora solo le scritte GPIO stampate.
 - **Cavo flat**: sotto i 15 cm, come detto in [03-scheda-base.md](03-scheda-base.md), perché ci passano anche le linee della microSD.
 - **Cavi audio** dai connettori JST XH J201/J301 della scheda alle RCA: cavetto schermato, schermo collegato solo dal lato scheda.
 
@@ -75,7 +74,7 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 | Pin J101 | Segnale | Va a |
 |---|---|---|
 | 1 | +3.3VA | Estremo destro dei 4 potenziometri |
-| 2 | +3V3 | VCC del display OLED, pull-up del 6N138 |
+| 2 | +3V3 | VCC del display OLED |
 | 3 · 4 · 5 · 6 | A0 · A1 · A2 · A3 | Centrale di DEPTH · BEAT · MIX · RELEASE |
 | 7 · 8 · 9 · 10 | A4 · A5 · A6 · A7 | Pad ROLL · KICK · CLAP · HAT |
 | 13 | A8 | Pad RELEASE FX |
@@ -85,10 +84,9 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 | 19 | D9 | Pulsante dell'encoder |
 | 20 | D10 | TAP |
 | 23 · 24 | D11 · D12 | OLED SCL · SDA |
-| 26 | D14 | Uscita del 6N138 (MIDI IN) |
 | 11, 12, 21, 22, 31, 32, 40 | GND | Estremo sinistro dei potenziometri, comune di encoder e pulsanti, catodi dei LED, GND del display |
 | 25 | D13 | RES del display OLED |
-| 16, 27–30 | A11, D0, D27, D31, D32 | Liberi: pad illuminati o comandi futuri |
+| 16, 26–30 | A11, D14, D0, D27, D31, D32 | Liberi: pad illuminati o comandi futuri |
 
 ## Lista della spesa
 
@@ -105,18 +103,17 @@ Prezzi indicativi Amazon Italia e Mouser, da verificare al momento dell'ordine.
 | LED 5 mm con portaLED cromati | 2 | 5 € |
 | OLED 2,42" SSD1309 | 1 | 10–15 € |
 | RCA da pannello isolate (confezione da 4) | 1 | 8 € |
-| DIN 5 poli da pannello | 1 | 3 € |
 | Prolunga USB da pannello | 1 | 8 € |
 | Kit T-Cobbler 40 pin con cavo flat, millefori | 1 | 10 € |
 | Distanziali M3 in ottone (kit) | 1 | 10 € |
 | Cavetto schermato, capicorda faston 4,8 mm per i Sanwa, guaina | 1 set | 10 € |
 | Punta a gradini 4–32 mm (se non ce l'hai) | 1 | 15 € |
 
-Totale circa **165 €** IVA inclusa (Amazon 156,69 €, Mouser circa 8,60 €, cioè 7,03 € + IVA), esclusi scheda base e alimentatore. Il carrello Mouser del pannello va ordinato **insieme alla scheda base**: da solo non arriva ai 75 € della spedizione gratuita e pagheresti circa 25 € di spedizione.
+Totale circa **150 €** IVA inclusa (Amazon 144,89 €, Mouser circa 6,80 €, cioè 5,60 € + IVA), esclusi scheda base e alimentatore. Il carrello Mouser del pannello va ordinato **insieme alla scheda base**: da solo non arriva ai 75 € della spedizione gratuita e pagheresti circa 25 € di spedizione.
 
 ## Carrelli pronti
 
-- **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: encoder, connettore box 2x20 e componenti del MIDI IN. Conviene unirlo al carrello della scheda per una sola spedizione.
+- **Mouser:** [`fab/pannello/mouser-pannello.csv`](../fab/pannello/mouser-pannello.csv). Su mouser.it, *BOM Tool > Carica*, come per la scheda base: encoder, connettore box 2x20 e resistenze dei LED. Conviene unirlo al carrello della scheda per una sola spedizione.
 - **Amazon:** [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md), i prodotti scelti con i prezzi, scatola compresa. Il cavo flat femmina-femmina da 40 poli su Amazon si trova solo da 20 cm circa: va bene, ma se la microSD dà errori si abbassa il clock SD nel firmware.
 
 ## Come forare

@@ -13,13 +13,6 @@
 <circle cx="60.00" cy="72.00" r="0.5" fill="#000"/>
 <text x="60.00" y="65.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">12 V Ø8</text>
 <text x="60.00" y="80.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x60.0 y72.0</text>
-<circle cx="98.00" cy="55.00" r="7.75" fill="none" stroke="#000" stroke-width="0.25"/>
-<line x1="88.25" y1="55.00" x2="107.75" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="98.00" y1="45.25" x2="98.00" y2="64.75" stroke="#000" stroke-width="0.15"/>
-<circle cx="98.00" cy="55.00" r="0.5" fill="#000"/>
-<circle cx="85.50" cy="55.00" r="1.6" fill="none" stroke="#000" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>
-<circle cx="110.50" cy="55.00" r="1.6" fill="none" stroke="#000" stroke-width="0.2" stroke-dasharray="0.8 0.6"/>
-<text x="98.00" y="45.05" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">MIDI IN Ø15.5</text>
-<text x="98.00" y="66.95" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x98.0 y55.0</text>
 <circle cx="140.00" cy="55.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
 <line x1="133.00" y1="55.00" x2="147.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="140.00" y1="48.00" x2="140.00" y2="62.00" stroke="#000" stroke-width="0.15"/>
 <circle cx="140.00" cy="55.00" r="0.5" fill="#000"/>
@@ -56,5 +49,4 @@
 <text x="49.00" y="128.00" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">100 mm</text>
 <text x="-1.00" y="134.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Bordo superiore tratteggiato = spigolo alto del retro.</text>
 <text x="-1.00" y="138.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.</text>
-<text x="-1.00" y="142.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">MIDI: fori viti tratteggiati, controllali sulla presa comprata.</text>
 </svg>

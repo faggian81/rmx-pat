@@ -54,7 +54,6 @@ REAR_H = 110.0    # altezza del retro (da misurare)
 REAR = [
     ("USB",     30, 60, "usb",  (13.0, 7.0), "USB", "firmware"),
     ("DC",      60, 72, "dc",    8.0, "12 V", "DA SEGNARE CON LA SCHEDA"),
-    ("MIDI",    98, 55, "din",  15.5, "MIDI IN", ""),
     ("SENDL",  140, 55, "rca",   10.0, "L", ""),
     ("SENDR",  162, 55, "rca",   10.0, "R", ""),
     ("RETL",   200, 55, "rca",   10.0, "L", ""),
@@ -287,8 +286,7 @@ def main():
                  "Pulsanti 24/30 mm: fresa a tazza o punta a gradini, poi lima.",
                  "Finestra OLED: 4 fori Ø3 negli angoli, poi traforo e lima."]
     rear_notes = ["Bordo superiore tratteggiato = spigolo alto del retro.",
-                  "Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.",
-                  "MIDI: fori viti tratteggiati, controllali sulla presa comprata."]
+                  "Foro 12 V: segnalo appoggiando la scheda montata sui distanziali."]
     a, b = PANEL_W / 2 - 15, PANEL_W / 2 + 15
     for i, (x0, x1) in enumerate(((0, b), (a, PANEL_W)), 1):
         files[os.path.join(fab, f"dima-superiore-{i}.svg")] = template(
