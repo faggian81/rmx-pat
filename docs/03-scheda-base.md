@@ -1,6 +1,6 @@
 # 03 · Scheda base v0
 
-Prima PCB del progetto: porta il Daisy Seed2 DFM, lo stadio audio d'ingresso e d'uscita, il relè di bypass e l'alimentazione. I controlli (manopole, pulsanti, encoder, display, microSD) restano in breadboard e arrivano tramite un cavo flat a 40 poli. Lo scopo è provare suono, livelli e firmware prima di disegnare il pannello definitivo.
+Prima PCB del progetto: porta il Daisy Seed2 DFM, lo stadio audio d'ingresso e d'uscita, il relè di bypass e l'alimentazione. I controlli (manopole, pulsanti, encoder, display) restano in breadboard e arrivano tramite un cavo flat a 40 poli. Lo scopo è provare suono, livelli e firmware prima di disegnare il pannello definitivo.
 
 ![PCB v0, rame e serigrafia](img/pcb-v0-rame.png)
 
@@ -12,8 +12,8 @@ Prima PCB del progetto: porta il Daisy Seed2 DFM, lo stadio audio d'ingresso e d
 | Ingresso (FX SEND IN) | J201 JST XH 3 poli, U201 NE5532 | Invertente, guadagno −13,4 dB: 0 dBu dal mixer arriva a circa −15,6 dBFS, il codec va a fondo scala (1 Vrms) con +15,6 dBu |
 | Uscita (FX RETURN OUT) | J301 JST XH 3 poli, U301 NE5532 | Ricevitore differenziale sulle uscite bilanciate del codec, +13,4 dB: anello a guadagno unitario e fase conservata |
 | Bypass | K401 Omron G6K-2P (DPDT), Q401 TN0702N3, D401 | A riposo SEND passa diretto su RETURN (anche a scheda spenta). Il firmware eccita il relè con D26 (pad E3) |
-| Alimentazione | J901 presa 2,1 mm, D901 1N5819, U901 TRACO TMA 1212D, FB901/FB902 | 12 V in ingresso; ±12 V isolati per gli operazionali; VIN del Daisy dal 12 V |
-| Controlli | J101 box IDC 2x20 | Tutti i GPIO liberi verso la breadboard, con pull-up 47k sulle linee della microSD |
+| Alimentazione | J901 JST XH 2 poli verso la presa 12 V del retro, D901 1N5819, U901 TRACO TMA 1212D, FB901/FB902 | 12 V in ingresso; ±12 V isolati per gli operazionali; VIN del Daisy dal 12 V |
+| Controlli | J101 box IDC 2x20 | Tutti i GPIO liberi verso la breadboard o la scheda di smistamento |
 
 Scheda 100 × 100 mm, 2 strati, 4 fori M3, tutti componenti passanti. Piani di massa su entrambi i lati.
 
@@ -22,6 +22,8 @@ I connettori audio sono JST XH: dalla scheda partono due cavetti a 3 fili (L, R,
 ## Alimentatore
 
 Alimentatore da 12 V continui, **centrale positivo**, almeno 500 mA (consumo stimato 300 mA). Il diodo D901 protegge dall'inversione di polarità. Il VIN del Daisy riceve circa 11,6 V: il codec del Seed2 DFM ha bisogno di almeno 6,1 V su VIN, quindi **con la sola USB il Daisy si accende ma non suona**. Per il firmware va bene la USB, per l'audio serve il 12 V.
+
+La presa dell'alimentatore non è sulla scheda: è una **presa DC 5,5 × 2,1 mm da pannello** sul retro del case, collegata a J901 con due fili (pin 1 = +12 V, contrassegnato dal quadrato sulla serigrafia; pin 2 = massa). Così la spina entra sempre fino in fondo e la scheda può stare dove vuoi.
 
 ## Connettore J101 verso la breadboard
 
@@ -41,13 +43,13 @@ Pin 1 è segnato con il triangolo sulla serigrafia. Ogni 8 segnali c'è una copp
 | 19 | D9 | 20 | D10 |
 | 21 | GND | 22 | GND |
 | 23 | D11 (I2C SCL) | 24 | D12 (I2C SDA) |
-| 25 | D13 (USART1 TX) | 26 | D14 (USART1 RX, MIDI) |
+| 25 | D13 (RES display) | 26 | D14 (libero) |
 | 27 | D0 | 28 | D27 |
 | 29 | D31 | 30 | D32 |
 | 31 | GND | 32 | GND |
-| 33 | D1 (SD D3) | 34 | D2 (SD D2) |
-| 35 | D3 (SD D1) | 36 | D4 (SD D0) |
-| 37 | D5 (SD CMD) | 38 | D6 (SD CLK) |
+| 33 | D1 (libero) | 34 | D2 (libero) |
+| 35 | D3 (libero) | 36 | D4 (libero) |
+| 37 | D5 (libero) | 38 | D6 (libero) |
 | 39 | +3V3 | 40 | GND |
 
 Le funzioni dei singoli pin (quale manopola su quale ingresso) sono in [02-breadboard-stadio-audio.md](02-breadboard-stadio-audio.md). D26 non è sul connettore perché comanda il relè sulla scheda. D29 e D30 sono la USB del modulo.
@@ -58,7 +60,7 @@ Attenzione: i pad C4, C5, C6, C8 e C9 del DFM (D18, D17, D21, D23, D22) reggono 
 
 - **AUDIO VCOM (pad D3) non è collegato**, come da datasheet quando gli ingressi sono accoppiati in alternata.
 - **Livello d'uscita da misurare.** Il guadagno dell'uscita (R302, R304, R308, R310 da 47k) presume 0,5 Vrms per ciascun ramo bilanciato del codec a fondo scala. Se misuri 1 Vrms per ramo, cambia queste quattro resistenze in 22k per tornare a guadagno unitario.
-- **microSD sul cavo flat.** Le linee SDMMC passano dal cavo a 40 poli: tieni il cavo corto (sotto 15 cm) e, se la scheda SD dà errori, abbassa il clock SD nel firmware. Nella versione con il pannello il lettore andrà vicino al Daisy.
+- **Niente microSD** (scelta del 5 dicembre 2026). I campioni di KICK, CLAP e HAT stanno nella flash QSPI del Daisy e si caricano insieme al firmware. Le linee D1–D6, che prima erano della microSD, sono GPIO liberi senza pull-up: vanno bene per i LED dei pad illuminati (5 uscite) tramite un ULN2003.
 - **Zoccoli.** Il Daisy si innesta sulle 5 femmine 2x5 (Amphenol 20021311-00010T4LF, indicate dal datasheet: il modulo arriva con i maschi già montati). Gli NE5532 vanno su zoccolo, così si possono provare altri operazionali.
 - **MOSFET del relè.** Q401 è un TN0702N3 (Microchip), che conduce pieno già con 1–1,5 V sul gate. Il 2N7000 della prima versione ha una soglia che arriva a 3,0 V: con i 3,3 V del Daisy alcuni esemplari non riescono a eccitare il relè. Stessa piedinatura, stesso footprint.
 - **Sbroglio automatico.** Le piste sono fatte da Freerouting e chiuse dove serve da `tools/maze.py`. Per una scheda di prova va bene; nella v1 col pannello conviene rifinire a mano i percorsi audio.
@@ -66,8 +68,8 @@ Attenzione: i pad C4, C5, C6, C8 e C9 del DFM (D18, D17, D21, D23, D22) reggono 
 ## Controlli fatti
 
 - Netlist: guadagno dell'anello 0,00 dB con fase −0,7° (`tools/netlist.py`).
-- Schema e netlist coincidono: 69 componenti, 240 pin (`tools/verify_net.py`).
-- DRC (KiCad 7 e KiCad 10.0.8): 0 errori, 0 collegamenti mancanti. Restano solo avvisi: in KiCad 10 "l'impronta non corrisponde alla libreria" per i footprint passanti, perché la scheda è generata con le librerie di KiCad 7 (le piazzole sono le stesse, si possono ignorare), e 2 "serigrafia oltre il bordo" per la presa J901, che sporge apposta di 1,5 mm dal bordo.
+- Schema e netlist coincidono: 64 componenti, 230 pin (`tools/verify_net.py`).
+- DRC in KiCad 7.0.11 dopo la rigenerazione del 5 dicembre 2026 (senza microSD, J901 a 2 poli): 0 errori, 0 collegamenti mancanti, 0 via pendenti. In KiCad 10 restano solo gli avvisi "l'impronta non corrisponde alla libreria" per i footprint passanti, perché la scheda è generata con le librerie di KiCad 7 (le piazzole sono le stesse, si possono ignorare). Lo sbroglio usa Freerouting 2.0.1: con la 2.1.0 il file SES esce incompleto.
 - ERC in KiCad 10.0.8 (`kicad-cli sch erc`): la prima prova ha trovato due errori, entrambi corretti. I due pin 3V3_D del Daisy erano due uscite di alimentazione unite (ora il secondo è passivo). Il PWR_FLAG sulla massa era di troppo, perché la massa la fornisce già il pin Com del TMA 1212D. I simboli del TMA 1212D e del relè G6K-2, che in KiCad 10 non ci sono più, sono copiati in `kicad/rmx.kicad_sym`.
 
 ## File di produzione
@@ -84,7 +86,7 @@ Tutto in [`fab/`](../fab):
 
 Nel carrello Mouser ci sono le quantità per una scheda più qualche scorta sui passivi. I codici sono codici produttore: il BOM Tool di Mouser ti segnala eventuali righe non disponibili e propone alternative. Il passo dei condensatori è controllato sui datasheet: i ceramici TDK FG28 hanno passo 5 mm e corpo 4,0 × 2,5 mm. Il film da 2,2 µF è il TDK B32529D0225J000 (passo 5 mm, 7,8 × 7,8 × 13 mm, in produzione): il WIMA MKS2C042201K00KSSD della prima versione è fuori produzione. Il footprint è largo 8,5 mm, quindi va bene anche un WIMA MKS2 da 2,2 µF 63 V (7,2 × 7,2 mm) se lo trovi.
 
-Fuori dal carrello: il Daisy Seed2 DFM (daisy.audio), l'alimentatore 12 V, il cavo flat a 40 poli con due connettori IDC e un adattatore da breadboard a 40 poli.
+Fuori dal carrello: il Daisy Seed2 DFM (daisy.audio), l'alimentatore 12 V, la presa DC da pannello (nel carrello Amazon del pannello), il cavo flat a 40 poli con due connettori IDC e un adattatore da breadboard a 40 poli.
 
 ## Come rigenerare
 
@@ -94,7 +96,7 @@ Lo schema e la PCB si generano da `tools/netlist.py`, che è l'unica fonte. Non 
 FREEROUTING=/percorso/freerouting.jar JAVA=/percorso/java tools/build.sh
 ```
 
-Servono KiCad 7 o successivo (moduli Python `pcbnew` e `kicad-cli`), Java 21 o più recente e Freerouting 2.x. I file sono scritti in formato KiCad 7 e si aprono senza problemi in KiCad 10, che al salvataggio li converte al formato nuovo.
+Servono KiCad 7 o successivo (moduli Python `pcbnew` e `kicad-cli`), Java 21 o più recente e Freerouting 2.0.1 (la 2.1.0 scrive un SES incompleto). I file sono scritti in formato KiCad 7 e si aprono senza problemi in KiCad 10, che al salvataggio li converte al formato nuovo.
 
 | Script | Cosa fa |
 |---|---|

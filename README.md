@@ -15,7 +15,7 @@ Si collega in send/return al loop FX del mixer [rotary4-mixer](https://github.co
 | --- | --- |
 | Scene FX – Build Up | BPF Echo, Echo, Noise, Spiral Up, Reverb Up |
 | Scene FX – Break Down | HPF Echo, LPF Echo, Crush Echo, Spiral Down, Reverb Down |
-| X-Pad FX | Roll + campioni (Kick, Snare, Clap, Hi-Hat, altri da microSD) |
+| X-Pad FX | Roll + campioni Kick, Clap, Hat (nella flash del Daisy, niente microSD) |
 | Release FX | Vinyl Brake, Echo, Back Spin |
 | FX con manopola | Filter (HPF/LPF sulla stessa manopola), Flanger, Wah |
 | BPM | Tap tempo; rilevamento automatico in v2 (MIDI tolto il 4 dicembre 2026) |

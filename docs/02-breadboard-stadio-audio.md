@@ -62,11 +62,11 @@ Il Seed2 DFM vuole almeno 6,1 V su VIN (6,5 V nello schema di riferimento Rev5) 
 
 ## Breadboard: controlli e mappa dei pin
 
-Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare tutti i sottosistemi: 4 manopole, 1 encoder, 6 pulsanti, display, microSD e relay.
+Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare tutti i sottosistemi: 4 manopole, 1 encoder, 6 pulsanti, display e relay.
 
 | Segnale | Pad Seed2 DFM | Pin Seed classico | Collegato a |
 | --- | --- | --- | --- |
-| SDMMC1 (D1–D6) | E10, E9, E8, E7, E6, E5 | 2–7 | microSD (pull-up 47 kΩ come da datasheet DFM, tranne E5) |
+| D1–D6 | E10, E9, E8, E7, E6, E5 | 2–7 | Liberi: microSD tolta il 5/12/2026, campioni nella flash QSPI; possibili LED dei pad |
 | Encoder A/B (D7, D8) | B6, B2 | 8, 9 | Encoder con pulsante (scelta effetto, menu) |
 | Pulsante encoder (D9) | B1 | 10 | Conferma |
 | TAP (D10) | B4 | 11 | Pulsante tap tempo |
@@ -104,7 +104,6 @@ Circa 110–150 € per breadboard e stadio audio su millefori. Prezzi stimati a
 | Encoder con pulsante (Bourns PEC11R) | 1 | 3 € |
 | Pulsanti tattili 12 mm | 6 | 3 € |
 | OLED SSD1306 128x64 I2C | 1 | 8 € |
-| Breakout microSD passivo | 1 | 5 € |
 | NE5532 DIP-8 con zoccolo | 2 | 2 € |
 | Resistenze metal film 1% (47k, 10k, 100k, 1k, 100 Ω) | 1 set | 3 € |
 | Condensatori film 2,2 µF (WIMA MKS2) e C0G 100/47 pF | 4 + 4 | 6 € |

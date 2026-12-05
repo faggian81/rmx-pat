@@ -12,11 +12,11 @@ Mouser Part Number,Manufacturer Part Number,Manufacturer,Quantity,Description,Cu
 ,BL01RN1A1D2B,Murata,2,"Ferrite assiale 3,6x5 mm, 7 A",FB901 FB902
 ,61204021621,Würth Elektronik,1,"Connettore box IDC 2x20 passo 2,54 mm diritto",J101
 ,B3B-XH-A(LF)(SN),JST,2,Connettore XH 3 poli diritto,J201 J301
-,PJ-102AH,Same Sky,1,"Presa alimentazione 2,1 mm da circuito stampato",J901
+,B2B-XH-A(LF)(SN),JST,1,Connettore XH 2 poli diritto (12 V dalla presa del retro),J901
 ,G6K-2P DC12,Omron,1,Relè di segnale DPDT bobina 12 V (bypass),K401
 ,TN0702N3-G,Microchip,2,"MOSFET N logic level TO-92, soglia 0,5-1 V (pilota relè)",Q401
-,MFR-25FBF52-47K,YAGEO,13,"Resistenza film metallico 47k 1% 0,25 W",R101 R102 R103 R104 R105 R202 R206 R302 R304 R308 R310
 ,MFR-25FBF52-100K,YAGEO,7,"Resistenza film metallico 100k 1% 0,25 W",R201 R205 R306 R312 R402
+,MFR-25FBF52-47K,YAGEO,8,"Resistenza film metallico 47k 1% 0,25 W",R202 R206 R302 R304 R308 R310
 ,MFR-25FBF52-10K,YAGEO,8,"Resistenza film metallico 10k 1% 0,25 W",R203 R207 R301 R303 R307 R309
 ,MFR-25FBF52-1K,YAGEO,5,"Resistenza film metallico 1k 1% 0,25 W",R204 R208 R401
 ,MFR-25FBF52-100R,YAGEO,4,"Resistenza film metallico 100 ohm 1% 0,25 W",R305 R311
@@ -26,4 +26,5 @@ Mouser Part Number,Manufacturer Part Number,Manufacturer,Quantity,Description,Cu
 ,20021311-00010T4LF,Amphenol,5,"Femmina 2x5 passo 1,27 mm passante per il Daisy Seed2 DFM",U101
 ,110-83-308-41-001101,Preci-Dip,2,Zoccolo DIP-8 a tulipano per NE5532,U201 U301
 ,XHP-3,JST,2,Alloggiamento volante XH 3 poli (cavi send/return),J201 J301
-,SXH-001T-P0.6,JST,8,Contatto a crimpare XH 22-28 AWG,J201 J301
+,XHP-2,JST,1,Alloggiamento volante XH 2 poli (cavo 12 V),J901
+,SXH-001T-P0.6,JST,10,Contatto a crimpare XH 22-28 AWG,J201 J301 J901
