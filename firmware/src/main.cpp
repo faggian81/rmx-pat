@@ -2,7 +2,7 @@
 //
 // Cosa fa già:
 //  - legge tutti i comandi del pannello (7 manopole, 5 pad, encoder, TAP);
-//  - effetti a manopola FILTER (LPF/HPF), FLANGER (a tempo) e WAH, sempre attivi in serie;
+//  - effetti a manopola FILTER (LPF/HPF), FLANGER (a tempo) e CRUSH, sempre attivi in serie;
 //  - tap tempo con LED BEAT, LED CLIP sul picco d'ingresso;
 //  - display con BPM, Scene FX scelto ed effetti accesi;
 //  - relè di bypass eccitato solo quando l'audio gira, watchdog da 0,5 s.
@@ -38,7 +38,7 @@ enum Knob
     K_RELEASE,
     K_FILTER,
     K_FLANGER,
-    K_WAH,
+    K_CRUSH,
     K_COUNT
 };
 static const Pin kKnobPins[K_COUNT] = {pins::DEPTH,
@@ -47,7 +47,7 @@ static const Pin kKnobPins[K_COUNT] = {pins::DEPTH,
                                        pins::RELEASE,
                                        pins::FILTER,
                                        pins::FLANGER,
-                                       pins::WAH};
+                                       pins::CRUSH};
 AnalogControl knobs[K_COUNT];
 
 enum Pad
@@ -73,7 +73,7 @@ GPIO led_clip, led_beat, relay, oled_res;
 TapTempo  tempo;
 DjFilter  filter;
 DjFlanger flanger;
-DjWah     wah;
+DjCrush   crush;
 
 // Scene FX (come nel README): l'encoder sceglie, la pressione accende/spegne
 static const char* kScenes[] = {"BPF ECHO",
@@ -104,7 +104,7 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     filter.Set(knobs[K_FILTER].Value());
     // flanger: un giro di LFO ogni 2 battute
     flanger.Set(knobs[K_FLANGER].Value(), tempo.Bpm() / 120.f);
-    wah.Set(knobs[K_WAH].Value());
+    crush.Set(knobs[K_CRUSH].Value());
 
     for(size_t i = 0; i < size; i++)
     {
@@ -116,7 +116,7 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
 
         filter.Process(l, r);
         flanger.Process(l, r);
-        wah.Process(l, r);
+        crush.Process(l, r);
 
         out[0][i] = l;
         out[1][i] = r;
@@ -181,7 +181,7 @@ static void DrawDisplay()
     display.SetCursor(35, 40);
     display.WriteString(flanger.Active() ? "FLG" : "   ", Font_7x10, true);
     display.SetCursor(70, 40);
-    display.WriteString(wah.Active() ? "WAH" : "   ", Font_7x10, true);
+    display.WriteString(crush.Active() ? "CRU" : "   ", Font_7x10, true);
 
     // pad premuti (per il collaudo dei collegamenti)
     static const char* kPadNames[P_COUNT] = {"R", "K", "C", "H", "X"};
@@ -206,7 +206,7 @@ int main(void)
     tempo.Init(kSampleRate);
     filter.Init(kSampleRate);
     flanger.Init(kSampleRate);
-    wah.Init(kSampleRate);
+    crush.Init(kSampleRate);
 
     InitControls();
     InitDisplay();

@@ -10,7 +10,7 @@ Versione 0.1: lo scheletro su cui crescono gli effetti. Compila con libDaisy e D
 | Watchdog | Se il programma si blocca per più di 0,5 s il chip si riavvia e il relè ricade subito in bypass: il mixer non resta muto. |
 | FILTER | Manopola al centro (45–55 %) spento; a sinistra passa-basso da 15 kHz a 120 Hz, a destra passa-alto da 20 Hz a 6 kHz. |
 | FLANGER | Manopola a zero spento; girando aumentano profondità e feedback. L'oscillazione fa un giro ogni 2 battute. |
-| WAH | Manopola a zero spento; girando il passa-banda risonante sale da 350 Hz a 2,5 kHz. |
+| CRUSH | Manopola a zero spento; girando calano i bit (da 16 a 4) e la frequenza di campionamento (fino a circa 2 kHz). Ha preso il posto del WAH, troppo simile al FILTER. |
 | TAP | Media degli ultimi 4 tocchi, da 60 a 200 BPM. Ogni tocco rimette in fase la battuta. |
 | LED BEAT / CLIP | BEAT lampeggia a ogni battito; CLIP si accende 100 ms quando l'ingresso supera −1 dBFS. |
 | Display | BPM, Scene FX scelto con l'encoder (premi per ON/OFF, per ora solo sul display), effetti a manopola accesi e pad premuti, utile per collaudare i fili. |
@@ -38,6 +38,6 @@ Per caricare: collega la USB del Daisy, tieni premuto **BOOT**, premi e rilascia
 |---|---|
 | `src/pins.h` | Mappa dei pin, uguale alla tabella di J101 in `docs/03` e `docs/04` |
 | `src/main.cpp` | Avvio, callback audio, comandi, display |
-| `src/knob_fx.h` | FILTER, FLANGER e WAH |
+| `src/knob_fx.h` | FILTER, FLANGER e CRUSH |
 | `src/tempo.h` | Tap tempo e fase della battuta |
 | `src/watchdog.h` | Watchdog IWDG1 |

@@ -34,7 +34,7 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
 | FILTER, FLANGER, WAH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
-| Manopole FILTER, FLANGER, WAH e SCENE FX | **QUARKZMAN** Ø 26 × 15,5 mm, foro 6 mm con grano (confezione da 5); per le FX l'anello colorato è stampato sul pannello (azzurro, viola, arancione) | | 4 | Amazon, nel carrello |
+| Manopole FILTER, FLANGER, CRUSH e SCENE FX | **QUARKZMAN** Ø 26 × 15,5 mm, foro 6 mm con grano (confezione da 5); per le FX l'anello colorato è stampato sul pannello (azzurro, viola, arancione) | | 4 | Amazon, nel carrello |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
 | LED CLIP e BEAT | LED 5 mm rosso e verde con portaLED cromato | Ø 8 mm | 2 | Amazon ("portaled 5mm cromato") |
 | Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin (nel carrello il modello Hosyond giallo) | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
@@ -106,7 +106,7 @@ Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-panne
 | Sanwa OBSF-24 giallo | TAP | 2,60 € |
 | 10 encoder EC11 con pulsante | Scene FX | 11,99 € |
 | 10 potenziometri B10K con manopole | DEPTH, BEAT, MIX, RELEASE | 9,99 € |
-| 5 manopole QUARKZMAN 26 mm | FILTER, FLANGER, WAH, SCENE FX + 1 di scorta | 8,99 € |
+| 5 manopole QUARKZMAN 26 mm | FILTER, FLANGER, CRUSH, SCENE FX + 1 di scorta | 8,99 € |
 | OLED 2,42" SSD1309 I2C | Display | 15,99 € |
 | 10 portaLED cromati 5 mm | CLIP, BEAT | 5,72 € |
 | 120 resistenze 220 Ω 1% | LED CLIP e BEAT | 8,99 € |

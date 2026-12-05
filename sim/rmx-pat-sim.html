@@ -163,7 +163,7 @@ kbd { font-family: var(--f-legend); font-size: 12px; background: #222830; border
 <div class="wrap">
   <header>
     <h1>RMX PaT</h1>
-    <p>Simulatore del pannello, prototipo 0.2. Gli effetti suonano davvero nel browser.</p>
+    <p>Simulatore del pannello, prototipo 0.3. Gli effetti suonano davvero nel browser.</p>
   </header>
 
   <section class="device" aria-label="Pannello dell'effettiera">
@@ -195,7 +195,7 @@ kbd { font-family: var(--f-legend); font-size: 12px; background: #222830; border
     <div class="row-knobs big">
       <div class="ctl" id="k-filter"></div>
       <div class="ctl" id="k-flanger"></div>
-      <div class="ctl" id="k-wah"></div>
+      <div class="ctl" id="k-crush"></div>
     </div>
 
     <div class="row-pads">
@@ -254,7 +254,7 @@ kbd { font-family: var(--f-legend); font-size: 12px; background: #222830; border
         <li>BEAT ha 8 posizioni (da 1/16 a 4 battiti) e vale insieme per eco, Roll e ripetizione degli X-Pad.</li>
         <li>Il Roll è a tempo: il loop parte dall'ultimo punto della griglia (valore BEAT, al massimo 1 battito), recuperato dal buffer, quindi risponde subito e resta in battuta. Sui brani caricati la griglia dipende dal BPM stimato: se sbanda, ribattila con TAP sul primo tempo.</li>
         <li>I suoni X-Pad passano anch'essi dentro lo Scene FX. Qui sono sintetizzati; sul dispositivo stanno nella memoria flash del Daisy (niente microSD).</li>
-        <li>FILTER, FLANGER e WAH sono sempre in serie, dopo Scene FX e Release: FILTER spento al centro (sinistra LPF, destra HPF), FLANGER e WAH spenti a zero. Il flanger fa un giro ogni 2 battute. Stesse mappe del firmware 0.1.</li>
+        <li>FILTER, FLANGER e CRUSH sono sempre in serie, dopo Scene FX e Release: FILTER spento al centro (sinistra LPF, destra HPF), FLANGER e CRUSH spenti a zero. Il flanger fa un giro ogni 2 battute. Stesse mappe del firmware 0.1.</li>
         <li>RELEASE ha 3 posizioni (Vinyl Brake, Echo, Back Spin). Il pulsante spegne lo Scene FX, suona il Release per una durata legata a BEAT e poi riporta il brano.</li>
         <li>Il BPM del brano caricato è stimato in automatico; sul dispositivo arriva da TAP.</li>
       </ol>
@@ -339,11 +339,11 @@ class RmxDsp {
     this.hL = new Float32Array(this.HN); this.hR = new Float32Array(this.HN); this.hw = 0;
     this.DN = 1 << 18; this.dm = this.DN - 1;           // linea di ritardo eco, ~5 s
     this.dL = new Float32Array(this.DN); this.dR = new Float32Array(this.DN); this.dw = 0;
-    this.p = { depth: 0.5, beatSec: 0.5, mix: 1, on: false, type: 0, filter: 0.5, flanger: 0, wah: 0, bpm: 124 };
-    // effetti a manopola (come firmware/src/knob_fx.h): FILTER, FLANGER, WAH
-    this.kf = [new SVF(), new SVF()]; this.kw = [new SVF(), new SVF()];
+    this.p = { depth: 0.5, beatSec: 0.5, mix: 1, on: false, type: 0, filter: 0.5, flanger: 0, crush: 0, bpm: 124 };
+    // effetti a manopola (come firmware/src/knob_fx.h): FILTER, FLANGER, CRUSH
+    this.kf = [new SVF(), new SVF()]; this.kc = { h0: 0, h1: 0, c: 0 };
     this.FN = 2048; this.flL = new Float32Array(this.FN); this.flR = new Float32Array(this.FN); this.flw = 0; this.flPh = 0; this.flFbL = 0; this.flFbR = 0;
-    this.filterS = 0.5; this.flangerS = 0; this.wahS = 0;
+    this.filterS = 0.5; this.flangerS = 0; this.crushS = 0;
     this.depthS = 0.5; this.mixS = 1; this.onS = 0; this.timeS = 0.5;
     this.fbF = [new SVF(), new SVF()]; this.post = [new SVF(), new SVF()]; this.nzF = [new SVF(), new SVF()];
     this.rev = [new Reverb(sr, 0), new Reverb(sr, 23)];
@@ -397,16 +397,16 @@ class RmxDsp {
     const relA = 1 - Math.exp(-1 / (sr * 0.03));
     const rollLen = Math.max(64, Math.round(p.beatSec * sr));
     const F = 96;
-    // manopole FILTER / FLANGER / WAH (stesse mappe del firmware)
-    this.filterS += (p.filter - this.filterS) * a; this.flangerS += (p.flanger - this.flangerS) * a; this.wahS += (p.wah - this.wahS) * a;
+    // manopole FILTER / FLANGER / CRUSH (stesse mappe del firmware)
+    this.filterS += (p.filter - this.filterS) * a; this.flangerS += (p.flanger - this.flangerS) * a; this.crushS += (p.crush - this.crushS) * a;
     let kfMode = 0;
     const fk = this.filterS;
     if (fk < 0.45) { kfMode = 1; const fc = exp(120, 15000, fk / 0.45); this.kf[0].set(fc, 0.8, sr); this.kf[1].set(fc, 0.8, sr); }
     else if (fk > 0.55) { kfMode = 2; const fc = exp(20, 6000, (fk - 0.55) / 0.45); this.kf[0].set(fc, 0.8, sr); this.kf[1].set(fc, 0.8, sr); }
     const flA = p.flanger < 0.03 ? 0 : this.flangerS;
     const flDepth = 0.3 + 0.6 * flA, flFb = 0.2 + 0.6 * flA, flMix = 0.5 * Math.min(1, flA * 4), flHz = p.bpm / 120;
-    const wahMix = p.wah < 0.03 ? 0 : Math.min(1, (this.wahS - 0.03) * 8);
-    if (wahMix > 0) { const fc = exp(350, 2500, this.wahS); this.kw[0].set(fc, 3, sr); this.kw[1].set(fc, 3, sr); }
+    const crA = p.crush < 0.03 ? 0 : Math.max(0, (this.crushS - 0.03) / 0.97);
+    const crHold = 1 + Math.floor(24 * crA * crA), crQ = Math.pow(2, 15 - 11 * crA), crMix = Math.min(1, crA * 6);
     for (let j = 0; j < n; j++) {
       const inL = iL[j], inR = iR[j];
       this.hL[this.hw] = inL; this.hR[this.hw] = inR;
@@ -497,7 +497,7 @@ class RmxDsp {
         r.t += 1 / sr;
         if (!active && r.mix < 1e-4) { r.mode = 0; r.mix = 0; }
       }
-      // --- EFFETTI A MANOPOLA: FILTER -> FLANGER -> WAH ---
+      // --- EFFETTI A MANOPOLA: FILTER -> FLANGER -> CRUSH ---
       if (kfMode) { this.kf[0].run(yL); this.kf[1].run(yR); if (kfMode === 1) { yL = this.kf[0].lp; yR = this.kf[1].lp; } else { yL = this.kf[0].hp; yR = this.kf[1].hp; } }
       {
         this.flPh += flHz / sr; if (this.flPh >= 1) this.flPh -= 1;
@@ -508,8 +508,12 @@ class RmxDsp {
         this.flL[this.flw] = yL + wL * flFb; this.flR[this.flw] = yR + wR * flFb; this.flw = (this.flw + 1) & fm;
         if (flMix > 0) { yL = yL * (1 - flMix) + wL * flMix; yR = yR * (1 - flMix) + wR * flMix; }
       }
-      this.kw[0].run(yL); this.kw[1].run(yR);
-      if (wahMix > 0) { yL = yL * (1 - wahMix) + this.kw[0].bp * 2 * wahMix; yR = yR * (1 - wahMix) + this.kw[1].bp * 2 * wahMix; }
+      if (crA > 0) {
+        const kc = this.kc;
+        if (kc.c <= 0) { kc.h0 = Math.round(yL * crQ) / crQ; kc.h1 = Math.round(yR * crQ) / crQ; kc.c = crHold; }
+        kc.c--;
+        yL = yL * (1 - crMix) + kc.h0 * crMix; yR = yR * (1 - crMix) + kc.h1 * crMix;
+      }
       oL[j] = yL > 0.9 || yL < -0.9 ? Math.tanh(yL) : yL;
       oR[j] = yR > 0.9 || yR < -0.9 ? Math.tanh(yR) : yR;
     }
@@ -528,7 +532,7 @@ class RmxDsp {
   const $ = s => document.querySelector(s);
   const BEATS = [1 / 16, 1 / 8, 1 / 4, 1 / 2, 3 / 4, 1, 2, 4];
   const BEAT_LBL = ["1/16", "1/8", "1/4", "1/2", "3/4", "1", "2", "4"];
-  const st = { bpm: 124, depth: 0.5, beatIdx: 3, mix: 1, relIdx: 0, type: 0, on: false, playing: false, rolling: false, filter: 0.5, flanger: 0, wah: 0 };
+  const st = { bpm: 124, depth: 0.5, beatIdx: 3, mix: 1, relIdx: 0, type: 0, on: false, playing: false, rolling: false, filter: 0.5, flanger: 0, crush: 0 };
   let overlay = null; // {big, small, until, invert}
   const showOverlay = (big, small, ms = 900, invert = false) => { overlay = { big, small, until: performance.now() + ms, invert }; };
   const beatSec = () => BEATS[st.beatIdx] * 60 / st.bpm;
@@ -541,7 +545,7 @@ class RmxDsp {
   let demoBuffer = null, padBuffers = [];
 
   function sendParams() {
-    const o = { depth: st.depth, beatSec: beatSec(), mix: st.mix, on: st.on, type: st.type, filter: st.filter, flanger: st.flanger, wah: st.wah, bpm: st.bpm };
+    const o = { depth: st.depth, beatSec: beatSec(), mix: st.mix, on: st.on, type: st.type, filter: st.filter, flanger: st.flanger, crush: st.crush, bpm: st.bpm };
     if (node && node.port) node.port.postMessage({ set: o });
     else if (dsp) dsp.set(o);
   }
@@ -870,7 +874,7 @@ class RmxDsp {
   makeKnob($("#k-mix"), { label: "Mix", sub: "dry · wet", value: 1, fmt: v => Math.round(v * 100) + "%", onChange: v => { st.mix = v; sendParams(); } });
   makeKnob($("#k-filter"), { label: "Filter", sub: "LPF · HPF", value: 0.5, fmt: v => v < 0.45 ? "LPF " + Math.round((0.45 - v) / 0.45 * 100) + "%" : v > 0.55 ? "HPF " + Math.round((v - 0.55) / 0.45 * 100) + "%" : "spento", onChange: v => { st.filter = v; sendParams(); } });
   makeKnob($("#k-flanger"), { label: "Flanger", sub: "a tempo", value: 0, fmt: v => v < 0.03 ? "spento" : Math.round(v * 100) + "%", onChange: v => { st.flanger = v; sendParams(); } });
-  makeKnob($("#k-wah"), { label: "Wah", sub: "manuale", value: 0, fmt: v => v < 0.03 ? "spento" : Math.round(350 * Math.pow(2500 / 350, v)) + " Hz", onChange: v => { st.wah = v; sendParams(); } });
+  makeKnob($("#k-crush"), { label: "Crush", sub: "bit · campioni", value: 0, fmt: v => v < 0.03 ? "spento" : Math.round(15 - 11 * (v - 0.03) / 0.97 + 1) + " bit", onChange: v => { st.crush = v; sendParams(); } });
   makeKnob($("#k-release"), { label: "Release", sub: "tipo", value: 0, steps: 3, fmt: v => ["Brake", "Echo", "Spin"][Math.round(v * 2)], onChange: v => { st.relIdx = Math.round(v * 2); } });
 
   // ---------------- encoder ----------------

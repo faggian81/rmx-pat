@@ -14,7 +14,7 @@ constexpr Pin MIX     = seed::A2;  // J101.5
 constexpr Pin RELEASE = seed::A3;  // J101.6
 constexpr Pin FILTER  = seed::A9;  // J101.14
 constexpr Pin FLANGER = seed::A10; // J101.15
-constexpr Pin WAH     = seed::A11; // J101.16
+constexpr Pin CRUSH   = seed::A11; // J101.16
 
 // Pad (Sanwa, COM a massa, pull-up interno)
 constexpr Pin PAD_ROLL    = seed::D19; // A4, J101.7

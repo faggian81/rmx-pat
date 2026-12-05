@@ -1,4 +1,4 @@
-// Effetti a manopola: FILTER (HPF/LPF), FLANGER, WAH. Stereo, sempre in serie.
+// Effetti a manopola: FILTER (HPF/LPF), FLANGER, CRUSH. Stereo, sempre in serie.
 // Manopola a 0 (o al centro per FILTER) = effetto spento e segnale intatto.
 #pragma once
 #include <cmath>
@@ -107,42 +107,39 @@ class DjFlanger
     float            amount_ = 0.f;
 };
 
-// Wah manuale: la manopola sposta un passa-banda risonante da 350 Hz a 2,5 kHz.
-class DjWah
+// Bitcrusher: girando la manopola calano i bit (da 16 a 4) e la frequenza di campionamento
+// (da 48 kHz a circa 2 kHz, tenendo il campione). A zero spento.
+class DjCrush
 {
   public:
-    void Init(float sr)
-    {
-        for(auto& f : svf_)
-        {
-            f.Init(sr);
-            f.SetRes(0.7f);
-            f.SetDrive(0.f);
-        }
-    }
+    void Init(float sr) { (void)sr; }
 
     void Set(float knob)
     {
-        mix_ = knob < 0.03f ? 0.f : fminf(1.f, (knob - 0.03f) * 8.f);
-        float f = ExpMap(knob, 350.f, 2500.f);
-        for(auto& s : svf_)
-            s.SetFreq(f);
+        amount_ = knob < 0.03f ? 0.f : (knob - 0.03f) / 0.97f;
+        hold_   = 1 + (int)(24.f * amount_ * amount_);
+        levels_ = powf(2.f, 15.f - 11.f * amount_);
+        mix_    = fminf(1.f, amount_ * 6.f);
     }
 
     void Process(float& l, float& r)
     {
-        svf_[0].Process(l);
-        svf_[1].Process(r);
-        if(mix_ <= 0.f)
+        if(amount_ <= 0.f)
             return;
-        // passa-banda con un po' di guadagno per compensare il volume perso
-        l = l * (1.f - mix_) + svf_[0].Band() * 2.f * mix_;
-        r = r * (1.f - mix_) + svf_[1].Band() * 2.f * mix_;
+        if(count_ <= 0)
+        {
+            hl_    = roundf(l * levels_) / levels_;
+            hr_    = roundf(r * levels_) / levels_;
+            count_ = hold_;
+        }
+        count_--;
+        l = l * (1.f - mix_) + hl_ * mix_;
+        r = r * (1.f - mix_) + hr_ * mix_;
     }
 
-    bool Active() const { return mix_ > 0.f; }
+    bool Active() const { return amount_ > 0.f; }
 
   private:
-    daisysp::Svf svf_[2];
-    float        mix_ = 0.f;
+    float amount_ = 0.f, levels_ = 32768.f, mix_ = 0.f, hl_ = 0.f, hr_ = 0.f;
+    int   hold_ = 1, count_ = 0;
 };

@@ -9,7 +9,7 @@ Tutto il pannello si compra su amazon.it. Carrello aggiornato il 5 dicembre 2026
 | Sanwa OBSF-24 giallo (FabulousBOUTIK), 1 pezzo | TAP | 2,60 € |
 | [RUNCCI-YUN 10 encoder EC11 con pulsante e manopole](https://www.amazon.it/dp/B09SG3HF9N) | Scene FX | 11,99 € |
 | GTIWUNG 10 potenziometri B10K WH148 con manopole | DEPTH, BEAT, MIX, RELEASE | 9,99 € |
-| [QUARKZMAN 5 manopole 26 × 15,5 mm, foro 6 mm con grano](https://www.amazon.it/dp/B0CLRQ79CV) | FILTER, FLANGER, WAH, SCENE FX + 1 di scorta | 8,99 € |
+| [QUARKZMAN 5 manopole 26 × 15,5 mm, foro 6 mm con grano](https://www.amazon.it/dp/B0CLRQ79CV) | FILTER, FLANGER, CRUSH, SCENE FX + 1 di scorta | 8,99 € |
 | Hosyond OLED 2,42" SSD1309 I2C (giallo) | Display | 15,99 € |
 | 10 portaLED cromati 5 mm | CLIP, BEAT | 5,72 € |
 | PATIKIL 120 resistenze 220 Ω 1/4 W 1% | LED CLIP e BEAT | 8,99 € |
