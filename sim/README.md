@@ -12,6 +12,8 @@ Il blocco `<script id="dsp">` contiene il motore audio (`RmxDsp`): elabora un ca
 
 Seguono la mappa dei pin in [docs/02-breadboard-stadio-audio.md](../docs/02-breadboard-stadio-audio.md): OLED 128x64, encoder con pulsante (scelta Scene FX, push = ON/OFF), TAP, manopole DEPTH / BEAT / MIX / RELEASE, pad 1 = Roll, pad 2–4 = X-Pad, pulsante RELEASE FX.
 
+Dalla versione 0.2 ci sono anche le tre manopole grandi FILTER (LPF a sinistra, HPF a destra, spento al centro), FLANGER (a tempo, un giro ogni 2 battute) e WAH (passa-banda da 350 Hz a 2,5 kHz), con le stesse mappe di `firmware/src/knob_fx.h`. Il MIDI IN non c'è più.
+
 ## Decisioni
 
 - Scene FX acceso premendo l'encoder, senza tasto FX ON separato (confermato da Enrico).
