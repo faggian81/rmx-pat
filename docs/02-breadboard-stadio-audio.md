@@ -82,7 +82,7 @@ Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare 
 | PAD 1–4 (A4–A7) | C2, C3, C6, C9 | 26–29 | Pulsanti: Roll e 3 campioni X-Pad |
 | RELEASE FX (A8) | C8 | 30 | Pulsante che lancia il Release FX |
 | FILTER, FLANGER (A9, A10) | E1, E2 | 31, 32 | Manopole grandi: filtro HPF/LPF e flanger |
-| WAH (A11) | E4 | 35 | Manopola grande: wah |
+| CRUSH (A11) | E4 | 35 | Manopola grande: bitcrusher |
 | LED clip (D0) | D9 | 1 | LED rosso sul picco d'ingresso |
 | LED beat (D27) | D10 | 34 | LED a tempo |
 | Relay (D26) | E3 | 33 | Gate del MOSFET del relè |
