@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270.0mm" height="130.0mm" viewBox="-10 -10 270.0 130.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect x="-10" y="-10" width="270.0" height="130.0" fill="#ffffff"/>
+<rect x="0" y="0" width="250.0" height="110.0" rx="1.5" fill="#1d1f22" stroke="#000" stroke-width="0.6"/>
+<text x="151.00" y="38.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">SEND IN</text>
+<text x="211.00" y="38.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">RETURN OUT</text>
+<rect x="23.5" y="56.5" width="13.0" height="7.0" rx="1" fill="#000" stroke="#888" stroke-width="0.5"/>
+<text x="30.00" y="53.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">USB</text>
+<text x="30.00" y="69.00" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">firmware</text>
+<circle cx="60" cy="72" r="4.0" fill="#000" stroke="#888" stroke-width="0.5"/><circle cx="60" cy="72" r="1" fill="#888"/>
+<text x="60.00" y="65.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">12 V</text>
+<text x="60.00" y="81.00" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">centrale +</text>
+<circle cx="140" cy="55" r="7" fill="#c9a227"/><circle cx="140" cy="55" r="5" fill="#f2f2f2"/><circle cx="140" cy="55" r="1.6" fill="#333"/>
+<text x="140.00" y="66.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">L</text>
+<circle cx="162" cy="55" r="7" fill="#c9a227"/><circle cx="162" cy="55" r="5" fill="#ff453a"/><circle cx="162" cy="55" r="1.6" fill="#333"/>
+<text x="162.00" y="66.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">R</text>
+<circle cx="200" cy="55" r="7" fill="#c9a227"/><circle cx="200" cy="55" r="5" fill="#f2f2f2"/><circle cx="200" cy="55" r="1.6" fill="#333"/>
+<text x="200.00" y="66.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">L</text>
+<circle cx="222" cy="55" r="7" fill="#c9a227"/><circle cx="222" cy="55" r="5" fill="#ff453a"/><circle cx="222" cy="55" r="1.6" fill="#333"/>
+<text x="222.00" y="66.00" font-size="2.8" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">R</text>
+<text x="125.00" y="117.00" font-size="3.2" fill="#333" text-anchor="middle" font-weight="normal" letter-spacing="0">Retro visto da fuori 250 × 110 mm</text>
+</svg>

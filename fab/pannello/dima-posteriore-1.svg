@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297.0mm" height="210.0mm" viewBox="-23.5 -24.0 297.0 210.0" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+<rect x="-23.5" y="-24.0" width="297.0" height="210.0" fill="#ffffff"/>
+<text x="125.00" y="-16.00" font-size="4.0" fill="#000" text-anchor="middle" font-weight="bold" letter-spacing="0">RMX PaT · retro visto da FUORI</text>
+<text x="125.00" y="-10.50" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">Stampa al 100% (scala reale, NON "adatta alla pagina"). Controlla la riga da 100 mm.</text>
+<clipPath id="c1"><rect x="-3" y="-3" width="256.0" height="116.0"/></clipPath><g clip-path="url(#c1)">
+<rect x="0" y="0" width="250.0" height="110.0" fill="none" stroke="#000" stroke-width="0.25" stroke-dasharray="3 1.5"/>
+<rect x="23.50" y="56.50" width="13.0" height="7.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="27.00" y1="60.00" x2="33.00" y2="60.00" stroke="#000" stroke-width="0.15"/><line x1="30.00" y1="57.00" x2="30.00" y2="63.00" stroke="#000" stroke-width="0.15"/>
+<text x="30.00" y="54.30" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">USB 13×7</text>
+<text x="30.00" y="67.70" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x30.0 y60.0</text>
+<circle cx="60.00" cy="72.00" r="4.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="54.00" y1="72.00" x2="66.00" y2="72.00" stroke="#000" stroke-width="0.15"/><line x1="60.00" y1="66.00" x2="60.00" y2="78.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="60.00" cy="72.00" r="0.5" fill="#000"/>
+<text x="60.00" y="65.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">12 V Ø8</text>
+<text x="60.00" y="80.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x60.0 y72.0</text>
+<circle cx="140.00" cy="55.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="133.00" y1="55.00" x2="147.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="140.00" y1="48.00" x2="140.00" y2="62.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="140.00" cy="55.00" r="0.5" fill="#000"/>
+<text x="140.00" y="47.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø10</text>
+<text x="140.00" y="64.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x140.0 y55.0</text>
+<circle cx="162.00" cy="55.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="155.00" y1="55.00" x2="169.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="162.00" y1="48.00" x2="162.00" y2="62.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="162.00" cy="55.00" r="0.5" fill="#000"/>
+<text x="162.00" y="47.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø10</text>
+<text x="162.00" y="64.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x162.0 y55.0</text>
+<circle cx="200.00" cy="55.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="193.00" y1="55.00" x2="207.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="200.00" y1="48.00" x2="200.00" y2="62.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="200.00" cy="55.00" r="0.5" fill="#000"/>
+<text x="200.00" y="47.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">L Ø10</text>
+<text x="200.00" y="64.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x200.0 y55.0</text>
+<circle cx="222.00" cy="55.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="215.00" y1="55.00" x2="229.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="222.00" y1="48.00" x2="222.00" y2="62.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="222.00" cy="55.00" r="0.5" fill="#000"/>
+<text x="222.00" y="47.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">R Ø10</text>
+<text x="222.00" y="64.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x222.0 y55.0</text>
+</g>
+<line x1="-1" y1="124.0" x2="99" y2="124.0" stroke="#000" stroke-width="0.3"/>
+<line x1="-1" y1="122.0" x2="-1" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="9" y1="122.0" x2="9" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="19" y1="122.0" x2="19" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="29" y1="122.0" x2="29" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="39" y1="122.0" x2="39" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="49" y1="122.0" x2="49" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="59" y1="122.0" x2="59" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="69" y1="122.0" x2="69" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="79" y1="122.0" x2="79" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="89" y1="122.0" x2="89" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<line x1="99" y1="122.0" x2="99" y2="124.0" stroke="#000" stroke-width="0.25"/>
+<text x="49.00" y="128.00" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">100 mm</text>
+<text x="-1.00" y="134.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Bordo superiore tratteggiato = spigolo alto del retro.</text>
+<text x="-1.00" y="138.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.</text>
+</svg>
