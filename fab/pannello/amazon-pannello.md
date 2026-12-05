@@ -19,6 +19,8 @@ Tutto il pannello si compra su amazon.it. Carrello aggiornato il 4 dicembre 2026
 | YIXISI kit 140 distanziali M3 in ottone | Scheda base e smistamento | 11,99 € |
 | AUPROTEC 50 faston femmina isolati 4,8 mm | Contatti dei Sanwa | 6,49 € |
 
+Da aggiungere (5 dicembre 2026): presa DC-022B 5,5 × 2,1 mm da pannello (foro 8 mm) e un JST XH 2 poli con cavetto per J901, perché la presa 12 V non è più sulla scheda.
+
 Non nel carrello, probabilmente li hai già: LED 5 mm rosso e verde, millefori, cavetto schermato, punta a gradini. La prolunga USB da pannello va scelta dopo aver visto il connettore del Daisy.
 
 L'encoder EC11 ha 20 scatti e l'albero zigrinato: la manopola da 32 mm si stringe con il grano come su un albero tondo.
