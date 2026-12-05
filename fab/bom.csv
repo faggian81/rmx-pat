@@ -14,7 +14,7 @@ J101,1,1,Würth Elektronik,61204021621,,"Connettore box IDC 2x20 passo 2,54 mm d
 J201 J301,2,2,JST,B3B-XH-A(LF)(SN),,Connettore XH 3 poli diritto,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Mouser
 J901,1,1,Same Sky,PJ-102AH,,"Presa alimentazione 2,1 mm da circuito stampato",Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal,Mouser
 K401,1,1,Omron,G6K-2P DC12,,Relè di segnale DPDT bobina 12 V (bypass),Relay_THT:Relay_DPDT_Omron_G6K-2P,Mouser
-Q401,1,2,onsemi,2N7000,,MOSFET N TO-92 (pilota relè),Package_TO_SOT_THT:TO-92_Inline_Wide,Mouser
+Q401,1,2,Microchip,TN0702N3-G,,"MOSFET N logic level TO-92, soglia 0,5-1 V (pilota relè)",Package_TO_SOT_THT:TO-92_Inline_Wide,Mouser
 R101 R102 R103 R104 R105 R202 R206 R302 R304 R308 R310,11,13,YAGEO,MFR-25FBF52-47K,,"Resistenza film metallico 47k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
 R201 R205 R306 R312 R402,5,7,YAGEO,MFR-25FBF52-100K,,"Resistenza film metallico 100k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
 R203 R207 R301 R303 R307 R309,6,8,YAGEO,MFR-25FBF52-10K,,"Resistenza film metallico 10k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser

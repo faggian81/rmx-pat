@@ -179,7 +179,9 @@ part("K401", "rmx:G6K-2", "G6K-2P DC12", FP_RELAY,
      {"1": VDC, "8": "RLY_D", "3": "RET_L", "2": "SEND_L", "4": "WET_L",
       "6": "RET_R", "7": "SEND_R", "5": "WET_R"})
 part("D401", "Device:D", "1N4148", FP_D35, {"1": VDC, "2": "RLY_D"})
-part("Q401", "Transistor_FET:2N7000", "2N7000", FP_TO92, {"1": GND, "2": "RLY_G", "3": "RLY_D"})
+# TN0702N3 invece del 2N7000: soglia 0,5-1,0 V, conduce pieno con i 3,3 V del Daisy (il 2N7000 ha
+# soglia fino a 3,0 V e con certi esemplari non eccita il relè). Stessa piedinatura S-G-D in TO-92.
+part("Q401", "Transistor_FET:2N7000", "TN0702N3", FP_TO92, {"1": GND, "2": "RLY_G", "3": "RLY_D"})
 R(4, 1e3, "RELAY_CTL", "RLY_G")
 R(4, 100e3, "RLY_G", GND)
 

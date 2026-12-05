@@ -9,9 +9,9 @@ Prima PCB del progetto: porta il Daisy Seed2 DFM, lo stadio audio d'ingresso e d
 | Blocco | Componenti | Note |
 |---|---|---|
 | Daisy | U101 Seed2 DFM su 5 femmine 2x5 a passo 1,27 mm | USB del modulo sul bordo destro, raggiungibile per caricare il firmware |
-| Ingresso (FX SEND IN) | J201 JST XH 3 poli, U201 NE5532 | Invertente, guadagno −13,4 dB: +21 dBu dal mixer diventano circa 1 Vrms al codec |
+| Ingresso (FX SEND IN) | J201 JST XH 3 poli, U201 NE5532 | Invertente, guadagno −13,4 dB: 0 dBu dal mixer arriva a circa −15,6 dBFS, il codec va a fondo scala (1 Vrms) con +15,6 dBu |
 | Uscita (FX RETURN OUT) | J301 JST XH 3 poli, U301 NE5532 | Ricevitore differenziale sulle uscite bilanciate del codec, +13,4 dB: anello a guadagno unitario e fase conservata |
-| Bypass | K401 Omron G6K-2P (DPDT), Q401 2N7000, D401 | A riposo SEND passa diretto su RETURN (anche a scheda spenta). Il firmware eccita il relè con D26 (pad E3) |
+| Bypass | K401 Omron G6K-2P (DPDT), Q401 TN0702N3, D401 | A riposo SEND passa diretto su RETURN (anche a scheda spenta). Il firmware eccita il relè con D26 (pad E3) |
 | Alimentazione | J901 presa 2,1 mm, D901 1N5819, U901 TRACO TMA 1212D, FB901/FB902 | 12 V in ingresso; ±12 V isolati per gli operazionali; VIN del Daisy dal 12 V |
 | Controlli | J101 box IDC 2x20 | Tutti i GPIO liberi verso la breadboard, con pull-up 47k sulle linee della microSD |
 
@@ -60,6 +60,7 @@ Attenzione: i pad C4, C5, C6, C8 e C9 del DFM (D18, D17, D21, D23, D22) reggono 
 - **Livello d'uscita da misurare.** Il guadagno dell'uscita (R302, R304, R308, R310 da 47k) presume 0,5 Vrms per ciascun ramo bilanciato del codec a fondo scala. Se misuri 1 Vrms per ramo, cambia queste quattro resistenze in 22k per tornare a guadagno unitario.
 - **microSD sul cavo flat.** Le linee SDMMC passano dal cavo a 40 poli: tieni il cavo corto (sotto 15 cm) e, se la scheda SD dà errori, abbassa il clock SD nel firmware. Nella versione con il pannello il lettore andrà vicino al Daisy.
 - **Zoccoli.** Il Daisy si innesta sulle 5 femmine 2x5 (Amphenol 20021311-00010T4LF, indicate dal datasheet: il modulo arriva con i maschi già montati). Gli NE5532 vanno su zoccolo, così si possono provare altri operazionali.
+- **MOSFET del relè.** Q401 è un TN0702N3 (Microchip), che conduce pieno già con 1–1,5 V sul gate. Il 2N7000 della prima versione ha una soglia che arriva a 3,0 V: con i 3,3 V del Daisy alcuni esemplari non riescono a eccitare il relè. Stessa piedinatura, stesso footprint.
 - **Sbroglio automatico.** Le piste sono fatte da Freerouting e chiuse dove serve da `tools/maze.py`. Per una scheda di prova va bene; nella v1 col pannello conviene rifinire a mano i percorsi audio.
 
 ## Controlli fatti

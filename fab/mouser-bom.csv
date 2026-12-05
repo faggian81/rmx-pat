@@ -14,7 +14,7 @@ Mouser Part Number,Manufacturer Part Number,Manufacturer,Quantity,Description,Cu
 ,B3B-XH-A(LF)(SN),JST,2,Connettore XH 3 poli diritto,J201 J301
 ,PJ-102AH,Same Sky,1,"Presa alimentazione 2,1 mm da circuito stampato",J901
 ,G6K-2P DC12,Omron,1,Relè di segnale DPDT bobina 12 V (bypass),K401
-,2N7000,onsemi,2,MOSFET N TO-92 (pilota relè),Q401
+,TN0702N3-G,Microchip,2,"MOSFET N logic level TO-92, soglia 0,5-1 V (pilota relè)",Q401
 ,MFR-25FBF52-47K,YAGEO,13,"Resistenza film metallico 47k 1% 0,25 W",R101 R102 R103 R104 R105 R202 R206 R302 R304 R308 R310
 ,MFR-25FBF52-100K,YAGEO,7,"Resistenza film metallico 100k 1% 0,25 W",R201 R205 R306 R312 R402
 ,MFR-25FBF52-10K,YAGEO,8,"Resistenza film metallico 10k 1% 0,25 W",R203 R207 R301 R303 R307 R309

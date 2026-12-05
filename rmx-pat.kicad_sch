@@ -12459,7 +12459,7 @@
 			(at 937.26 43.815 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "2N7000"
+		(property "Value" "TN0702N3"
 			(at 937.26 45.72 0)
 			(effects (font (size 1.27 1.27)))
 		)

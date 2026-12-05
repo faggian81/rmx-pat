@@ -37,7 +37,7 @@ CATALOG = [
     (("FX RETURN OUT", ""), ("JST", "B3B-XH-A(LF)(SN)", "", "Connettore XH 3 poli diritto", 0)),
     (("12V DC", ""), ("Same Sky", "PJ-102AH", "", "Presa alimentazione 2,1 mm da circuito stampato", 0)),
     (("G6K-2P DC12", ""), ("Omron", "G6K-2P DC12", "", "Relè di segnale DPDT bobina 12 V (bypass)", 0)),
-    (("2N7000", ""), ("onsemi", "2N7000", "", "MOSFET N TO-92 (pilota relè)", 1)),
+    (("TN0702N3", ""), ("Microchip", "TN0702N3-G", "", "MOSFET N logic level TO-92, soglia 0,5-1 V (pilota relè)", 1)),
     (("NE5532", ""), ("Texas Instruments", "NE5532P", "595-NE5532P", "Doppio operazionale audio DIP-8", 0)),
     (("TMA 1212D", ""), ("TRACO Power", "TMA 1212D", "", "Convertitore DC/DC isolato 12 V -> +/-12 V 1 W", 0)),
 ]

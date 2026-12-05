@@ -30,7 +30,7 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | Comando | Parte consigliata | Foro | Q.tà | Dove |
 |---|---|---|---|---|
 | Pad ROLL, KICK, CLAP, HAT, RELEASE FX | Sanwa **OBSF-30** a scatto (arancione, 3 azzurri, rosso) | Ø 30 mm | 5 | Amazon ("Sanwa OBSF-30"), negozi arcade |
-| TAP | Sanwa **OBSF-24** bianco | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
+| TAP | Sanwa **OBSF-24** (nel carrello giallo) | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
 | Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
 | FILTER, FLANGER, WAH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
@@ -38,12 +38,12 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | Manopole FILTER, FLANGER, WAH | Manopola Ø 30–32 mm per albero 6 mm, con indice; anello colorato stampato sul pannello (azzurro, viola, arancione) | | 3 | Amazon, da aggiungere al carrello |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
 | LED CLIP e BEAT | LED 5 mm rosso e verde con portaLED cromato | Ø 8 mm | 2 | Amazon ("portaled 5mm cromato") |
-| Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin, bianco | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
+| Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin (nel carrello il modello Hosyond giallo) | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
 
 Note sui comandi:
 
 - **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre gli OBSF-30 stanno sui 30–33 mm. Nella scatola alta 110 mm lo spazio non è un problema.
-- **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: se il coperchio è più sottile (da misurare) entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
+- **Spessore pannello.** Gli OBSF a scatto si agganciano a pannelli **da 2 a 4 mm** ([Core Electronics](https://core-electronics.com.au/sanwa-obsf-30-grey-arcade-button.html)). Il coperchio in lamiera sarà probabilmente sui 1–1,2 mm (da misurare): così i pad ballano. La soluzione pulita è il pannello in PCB da 1,6 mm appoggiato sopra (vedi in fondo), che porta lo spessore a circa 2,6–2,8 mm; in alternativa una rondella in gomma da 1 mm da dietro o una goccia di colla a caldo.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
 - **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano 4 libere: D14, D31, D32 e una da liberare) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
 - **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
