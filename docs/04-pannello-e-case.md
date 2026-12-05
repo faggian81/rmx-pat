@@ -34,8 +34,7 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
 | FILTER, FLANGER, WAH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
-| Manopola Scene FX | Manopola alluminio Ø 32 mm per albero 6 mm | | 1 | Amazon |
-| Manopole FILTER, FLANGER, WAH | Manopola Ø 30–32 mm per albero 6 mm, con indice; anello colorato stampato sul pannello (azzurro, viola, arancione) | | 3 | Amazon, da aggiungere al carrello |
+| Manopole FILTER, FLANGER, WAH e SCENE FX | **QUARKZMAN** Ø 26 × 15,5 mm, foro 6 mm con grano (confezione da 5); per le FX l'anello colorato è stampato sul pannello (azzurro, viola, arancione) | | 4 | Amazon, nel carrello |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
 | LED CLIP e BEAT | LED 5 mm rosso e verde con portaLED cromato | Ø 8 mm | 2 | Amazon ("portaled 5mm cromato") |
 | Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin (nel carrello il modello Hosyond giallo) | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
@@ -98,7 +97,7 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 
 ## Lista della spesa
 
-Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md): **175,67 €** IVA inclusa (prezzi del 4 dicembre 2026), scatola compresa, esclusi scheda base e alimentatore. Non serve più un ordine Mouser per il pannello.
+Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md): **192,46 €** IVA inclusa, 15 articoli (prezzi del 5 dicembre 2026), scatola compresa, esclusi scheda base e alimentatore. Non serve più un ordine Mouser per il pannello.
 
 | Cosa | Per | Prezzo |
 |---|---|---|
@@ -107,7 +106,7 @@ Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-panne
 | Sanwa OBSF-24 giallo | TAP | 2,60 € |
 | 10 encoder EC11 con pulsante | Scene FX | 11,99 € |
 | 10 potenziometri B10K con manopole | DEPTH, BEAT, MIX, RELEASE | 9,99 € |
-| Manopola alluminio 32 × 13 mm | Scene FX | 11,49 € |
+| 5 manopole QUARKZMAN 26 mm | FILTER, FLANGER, WAH, SCENE FX + 1 di scorta | 8,99 € |
 | OLED 2,42" SSD1309 I2C | Display | 15,99 € |
 | 10 portaLED cromati 5 mm | CLIP, BEAT | 5,72 € |
 | 120 resistenze 220 Ω 1% | LED CLIP e BEAT | 8,99 € |
@@ -115,9 +114,10 @@ Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-panne
 | Cavo flat 40 poli femmina-femmina, 10 cm | J101 → smistamento | 8,99 € |
 | Pin header 2x20 maschio | Scheda di smistamento | 9,80 € |
 | Kit distanziali M3 in ottone | Scheda base e smistamento | 11,99 € |
-| 50 faston femmina isolati 4,8 mm | Contatti dei Sanwa | 6,49 € |
+| 10 prese DC 5,5 × 2,1 mm da pannello (tipo DC-022B) | 12 V sul retro, foro 8 mm | 6,79 € |
+| Kit JST XH con cavi pre-aggraffati | J901 (12 V) e cavi audio J201/J301 | 18,99 € |
 
-Da aggiungere al carrello: presa DC-022B da pannello (5,5 × 2,1 mm, circa 6 € per 5 pezzi) e un connettore JST XH a 2 poli con cavetto per J901.
+Non più nel carrello: i 50 faston femmina isolati da 4,8 mm per i contatti dei Sanwa (6,49 €). Servono ancora, se non li hai già.
 
 Non nel carrello, probabilmente li hai già: LED 5 mm rosso e verde, millefori 7 × 9 cm, cavetto schermato, guaina, punta a gradini 4–32 mm (circa 15 € se ti manca). La prolunga USB da pannello (circa 8 €) va scelta dopo aver visto il connettore del Daisy.
 
