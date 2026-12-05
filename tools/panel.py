@@ -29,23 +29,34 @@ CASE_H = 110.0    # altezza esterna (da misurare)
 EDGE = 12.0       # distanza minima dai bordi: i fianchi piegati occupano lo spazio sotto
 
 # (nome, x, y, tipo, foro_mm o (w, h), etichetta, sotto-etichetta)
-# tipo: pot, enc, pad, tap, led, oled
+# tipo: pot (manopola piccola), big (manopola grande), enc, pad, tap, led, oled
+# Layout a righe orizzontali (scelto da Enrico il 2026-12-05):
+#   riga alta     display, LED, MIX, TAP          | colonna destra: selettore SCENE FX
+#   riga centrale FILTER, FLANGER, WAH (grandi)   |                 DEPTH e BEAT
+#   riga bassa    pad ROLL, KICK, CLAP, HAT, RELEASE e RELEASE FX
 TOP = [
-    ("OLED",    48, 42, "oled", (57.0, 29.0), "", ""),
-    ("CLIP",    93, 31, "led",  8.0, "CLIP", ""),
-    ("SCENE",  140, 44, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
-    ("BEATLED",188, 22, "led",  8.0, "", ""),
-    ("TAP",    212, 46, "tap", 24.0, "TAP", "TEMPO"),
-    ("DEPTH",   44, 101, "pot",  7.5, "DEPTH", ""),
-    ("BEAT",    98, 101, "pot",  7.5, "BEAT", ""),
-    ("MIX",    152, 101, "pot",  7.5, "MIX", "DRY · WET"),
-    ("RELEASE",206, 101, "pot",  7.5, "RELEASE", "VINYL · ECHO · SPIN"),
-    ("PAD1",    35, 150, "pad", 30.0, "ROLL", "TIENI PREMUTO"),
-    ("PAD2",    75, 150, "pad", 30.0, "KICK", "X-PAD"),
-    ("PAD3",   115, 150, "pad", 30.0, "CLAP", "X-PAD"),
-    ("PAD4",   155, 150, "pad", 30.0, "HAT", "X-PAD"),
-    ("RELFX",  214, 150, "pad", 30.0, "RELEASE FX", ""),
+    ("OLED",    46, 38, "oled", (57.0, 29.0), "", ""),
+    ("CLIP",    90, 28, "led",  8.0, "CLIP", ""),
+    ("BEATLED", 90, 46, "led",  8.0, "BEAT", ""),
+    ("MIX",    122, 40, "pot",  7.5, "MIX", "DRY · WET"),
+    ("TAP",    160, 42, "tap", 24.0, "TAP", "TEMPO"),
+    ("SCENE",  214, 42, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
+    ("FILTER",  36, 98, "big",  7.5, "FILTER", "HPF · OFF · LPF"),
+    ("FLANGER", 86, 98, "big",  7.5, "FLANGER", ""),
+    ("WAH",    136, 98, "big",  7.5, "WAH", ""),
+    ("DEPTH",  198, 100, "pot",  7.5, "DEPTH", ""),
+    ("BEAT",   227, 100, "pot",  7.5, "BEAT", ""),
+    ("PAD1",    30, 150, "pad", 30.0, "ROLL", "TIENI PREMUTO"),
+    ("PAD2",    68, 150, "pad", 30.0, "KICK", "X-PAD"),
+    ("PAD3",   106, 150, "pad", 30.0, "CLAP", "X-PAD"),
+    ("PAD4",   144, 150, "pad", 30.0, "HAT", "X-PAD"),
+    ("RELEASE",181, 150, "pot",  7.5, "RELEASE", "VINYL · ECHO · SPIN"),
+    ("RELFX",  217, 150, "pad", 30.0, "RELEASE FX", ""),
 ]
+# cornice stampata sul pannello attorno al selettore degli effetti: (x, y, w, h)
+TOP_FRAMES = [(184, 15, 60, 107)]
+# colore dell'anello delle manopole grandi
+BIG_COLORS = {"FILTER": "#4fc3f7", "FLANGER": "#bf8cff", "WAH": "#ff9f0a"}
 
 # ---------------------------------------------------------------- pannello posteriore
 REAR_W = 250.0    # larghezza del retro (da misurare)
@@ -99,6 +110,9 @@ def render_top_view():
     o.append(f'<rect x="0" y="0" width="{W}" height="{L}" rx="2" fill="#1d1f22" stroke="#000" stroke-width="0.6"/>')
     o.append(text(12, 9, "RMX", 6, "#fff", "start", "bold") + text(29.5, 9, "PaT", 6, "#4fc3f7", "start", "bold"))
     o.append(text(W - 12, 9, "REMIX STATION · DAISY", 2.6, "#888", "end", ls=0.4))
+    dx, dy = (PANEL_W - REF_W) / 2, (PANEL_L - REF_L) / 2
+    for fx, fy, fw, fh in TOP_FRAMES:
+        o.append(f'<rect x="{fx+dx}" y="{fy+dy}" width="{fw}" height="{fh}" rx="3" fill="none" stroke="#4fc3f7" stroke-opacity="0.55" stroke-width="0.4"/>')
     for n, x, y, t, d, lab, sub in items:
         if t == "oled":
             w, h = d
@@ -110,10 +124,7 @@ def render_top_view():
         elif t == "led":
             col = "#ff3b30" if n == "CLIP" else "#34c759"
             o.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#9a9a9a"/><circle cx="{x}" cy="{y}" r="2.6" fill="{col}"/>')
-            if lab:
-                o.append(text(x, y + 8, lab, 2.6, "#ccc", weight="bold"))
-            else:
-                o.append(text(x - 6, y + 1, "BEAT", 2.6, "#ccc", "end", "bold"))
+            o.append(text(x + 6, y + 1, lab, 2.6, "#ccc", "start", "bold"))
         elif t == "enc":
             o.append(f'<circle cx="{x}" cy="{y}" r="16" fill="#2c2f33" stroke="#555" stroke-width="0.4"/>')
             for i in range(24):
@@ -124,6 +135,18 @@ def render_top_view():
             o.append(f'<line x1="{x}" y1="{y-13}" x2="{x}" y2="{y-8}" stroke="#4fc3f7" stroke-width="1.2"/>')
             o.append(text(x, y + 25, lab, 2.8, "#fff", weight="bold"))
             o.append(text(x, y + 28.5, sub, 1.9, "#aaa"))
+        elif t == "big":
+            col = BIG_COLORS.get(n, "#fff")
+            for i in range(11):
+                a = math.radians(135 + 27 * i)
+                o.append(f'<line x1="{x+19*math.cos(a):.2f}" y1="{y+19*math.sin(a):.2f}" '
+                         f'x2="{x+21.5*math.cos(a):.2f}" y2="{y+21.5*math.sin(a):.2f}" stroke="#888" stroke-width="0.45"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="16" fill="#2c2f33" stroke="{col}" stroke-width="0.8"/>')
+            o.append(f'<circle cx="{x}" cy="{y}" r="13.5" fill="#3a3e43"/>')
+            o.append(f'<line x1="{x}" y1="{y-13.5}" x2="{x}" y2="{y-8}" stroke="{col}" stroke-width="1.4"/>')
+            o.append(text(x, y + 27, lab, 3.2, "#fff", weight="bold"))
+            if sub:
+                o.append(text(x, y + 30.5, sub, 1.9, "#aaa"))
         elif t == "pot":
             for i in range(11):
                 a = math.radians(135 + 27 * i)
@@ -142,7 +165,7 @@ def render_top_view():
             o.append(f'<circle cx="{x}" cy="{y}" r="{r-3:.2f}" fill="#fff" fill-opacity="0.12"/>')
             if t == "tap":
                 o.append(text(x, y + 1.2, lab, 3.4, "#111", weight="bold"))
-                o.append(text(x - r - 4, y + 1, sub, 2.4, "#aaa", "end"))
+                o.append(text(x, y + r + 5.5, sub, 2.2, "#aaa"))
             else:
                 o.append(text(x, y + r + 6, lab, 2.8, "#fff", weight="bold"))
                 if sub:
@@ -309,7 +332,7 @@ def main():
 
 def check(top):
     """Controlli: distanza tra i fori, margini dal bordo, profondità sotto il pannello."""
-    ext = {"pot": 11, "enc": 22, "pad": 17, "tap": 14, "led": 4.5, "oled": 0}
+    ext = {"pot": 11, "big": 17, "enc": 22, "pad": 17, "tap": 14, "led": 4.5, "oled": 0}
     ok = True
     for i, a in enumerate(top):
         ra = ext[a[3]] if a[3] != "oled" else max(a[4]) / 2 + 2

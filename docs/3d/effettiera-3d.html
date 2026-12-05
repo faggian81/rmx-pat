@@ -47,7 +47,7 @@ header p{margin:0;color:var(--mute);font-size:14px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-const D = {"W": 250.0, "L": 190.0, "H": 110.0, "rearW": 250.0, "rearH": 110.0, "top": [{"n": "OLED", "x": 48.0, "y": 42.0, "t": "oled", "d": [57.0, 29.0], "lab": "", "sub": ""}, {"n": "CLIP", "x": 93.0, "y": 31.0, "t": "led", "d": 8.0, "lab": "CLIP", "sub": ""}, {"n": "SCENE", "x": 140.0, "y": 44.0, "t": "enc", "d": 7.5, "lab": "SCENE FX", "sub": "ruota · premi ON/OFF"}, {"n": "BEATLED", "x": 188.0, "y": 22.0, "t": "led", "d": 8.0, "lab": "", "sub": ""}, {"n": "TAP", "x": 212.0, "y": 46.0, "t": "tap", "d": 24.0, "lab": "TAP", "sub": "TEMPO"}, {"n": "DEPTH", "x": 44.0, "y": 101.0, "t": "pot", "d": 7.5, "lab": "DEPTH", "sub": ""}, {"n": "BEAT", "x": 98.0, "y": 101.0, "t": "pot", "d": 7.5, "lab": "BEAT", "sub": ""}, {"n": "MIX", "x": 152.0, "y": 101.0, "t": "pot", "d": 7.5, "lab": "MIX", "sub": "DRY · WET"}, {"n": "RELEASE", "x": 206.0, "y": 101.0, "t": "pot", "d": 7.5, "lab": "RELEASE", "sub": "VINYL · ECHO · SPIN"}, {"n": "PAD1", "x": 35.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "ROLL", "sub": "TIENI PREMUTO"}, {"n": "PAD2", "x": 75.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "KICK", "sub": "X-PAD"}, {"n": "PAD3", "x": 115.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "CLAP", "sub": "X-PAD"}, {"n": "PAD4", "x": 155.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "HAT", "sub": "X-PAD"}, {"n": "RELFX", "x": 214.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "RELEASE FX", "sub": ""}], "rear": [{"n": "USB", "x": 30, "y": 60, "t": "usb", "d": [13.0, 7.0], "lab": "USB", "sub": "firmware"}, {"n": "DC", "x": 60, "y": 72, "t": "dc", "d": 8.0, "lab": "12 V", "sub": "DA SEGNARE CON LA SCHEDA"}, {"n": "SENDL", "x": 140, "y": 55, "t": "rca", "d": 10.0, "lab": "L", "sub": ""}, {"n": "SENDR", "x": 162, "y": 55, "t": "rca", "d": 10.0, "lab": "R", "sub": ""}, {"n": "RETL", "x": 200, "y": 55, "t": "rca", "d": 10.0, "lab": "L", "sub": ""}, {"n": "RETR", "x": 222, "y": 55, "t": "rca", "d": 10.0, "lab": "R", "sub": ""}], "groups": [["SEND IN", 151, 38], ["RETURN OUT", 211, 38]]};
+const D = {"W": 250.0, "L": 190.0, "H": 110.0, "rearW": 250.0, "rearH": 110.0, "top": [{"n": "OLED", "x": 46.0, "y": 38.0, "t": "oled", "d": [57.0, 29.0], "lab": "", "sub": ""}, {"n": "CLIP", "x": 90.0, "y": 28.0, "t": "led", "d": 8.0, "lab": "CLIP", "sub": ""}, {"n": "BEATLED", "x": 90.0, "y": 46.0, "t": "led", "d": 8.0, "lab": "BEAT", "sub": ""}, {"n": "MIX", "x": 122.0, "y": 40.0, "t": "pot", "d": 7.5, "lab": "MIX", "sub": "DRY · WET"}, {"n": "TAP", "x": 160.0, "y": 42.0, "t": "tap", "d": 24.0, "lab": "TAP", "sub": "TEMPO"}, {"n": "SCENE", "x": 214.0, "y": 42.0, "t": "enc", "d": 7.5, "lab": "SCENE FX", "sub": "ruota · premi ON/OFF"}, {"n": "FILTER", "x": 36.0, "y": 98.0, "t": "big", "d": 7.5, "lab": "FILTER", "sub": "HPF · OFF · LPF"}, {"n": "FLANGER", "x": 86.0, "y": 98.0, "t": "big", "d": 7.5, "lab": "FLANGER", "sub": ""}, {"n": "WAH", "x": 136.0, "y": 98.0, "t": "big", "d": 7.5, "lab": "WAH", "sub": ""}, {"n": "DEPTH", "x": 198.0, "y": 100.0, "t": "pot", "d": 7.5, "lab": "DEPTH", "sub": ""}, {"n": "BEAT", "x": 227.0, "y": 100.0, "t": "pot", "d": 7.5, "lab": "BEAT", "sub": ""}, {"n": "PAD1", "x": 30.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "ROLL", "sub": "TIENI PREMUTO"}, {"n": "PAD2", "x": 68.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "KICK", "sub": "X-PAD"}, {"n": "PAD3", "x": 106.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "CLAP", "sub": "X-PAD"}, {"n": "PAD4", "x": 144.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "HAT", "sub": "X-PAD"}, {"n": "RELEASE", "x": 181.0, "y": 150.0, "t": "pot", "d": 7.5, "lab": "RELEASE", "sub": "VINYL · ECHO · SPIN"}, {"n": "RELFX", "x": 217.0, "y": 150.0, "t": "pad", "d": 30.0, "lab": "RELEASE FX", "sub": ""}], "rear": [{"n": "USB", "x": 30, "y": 60, "t": "usb", "d": [13.0, 7.0], "lab": "USB", "sub": "firmware"}, {"n": "DC", "x": 60, "y": 72, "t": "dc", "d": 8.0, "lab": "12 V", "sub": "DA SEGNARE CON LA SCHEDA"}, {"n": "SENDL", "x": 140, "y": 55, "t": "rca", "d": 10.0, "lab": "L", "sub": ""}, {"n": "SENDR", "x": 162, "y": 55, "t": "rca", "d": 10.0, "lab": "R", "sub": ""}, {"n": "RETL", "x": 200, "y": 55, "t": "rca", "d": 10.0, "lab": "L", "sub": ""}, {"n": "RETR", "x": 222, "y": 55, "t": "rca", "d": 10.0, "lab": "R", "sub": ""}], "groups": [["SEND IN", 151, 38], ["RETURN OUT", 211, 38]], "frames": [[184.0, 15.0, 60, 107]], "colors": {"FILTER": "#4fc3f7", "FLANGER": "#bf8cff", "WAH": "#ff9f0a"}};
 const W = D.W, L = D.L, H = D.H, FEET = 4, T = 1.2, PCB = 1.6;
 const view = document.getElementById('view');
 document.getElementById('facts').textContent =
@@ -132,9 +132,21 @@ const topTex = canvasTex(W, L, g => {
   label(g, 'PaT', 30, 10, 6.4, '#4fc3f7', 'left');
   label(g, 'REMIX STATION · DAISY', W - 12, 10, 2.6, '#8a8f96', 'right', '400');
   g.lineCap = 'round';
+  g.strokeStyle = 'rgba(79,195,247,.55)'; g.lineWidth = 0.4;
+  for (const [fx, fy, fw, fh] of D.frames) { g.beginPath(); g.roundRect ? g.roundRect(fx, fy, fw, fh, 3) : g.rect(fx, fy, fw, fh); g.stroke(); }
   for (const it of D.top) {
     const {x, y, t, d, lab, sub} = it;
-    if (t === 'pot') {
+    if (t === 'big') {
+      g.strokeStyle = '#8a8f96'; g.lineWidth = 0.45;
+      for (let i = 0; i < 11; i++) {
+        const a = (135 + 27 * i) * Math.PI / 180;
+        g.beginPath(); g.moveTo(x + 19 * Math.cos(a), y + 19 * Math.sin(a)); g.lineTo(x + 21.5 * Math.cos(a), y + 21.5 * Math.sin(a)); g.stroke();
+      }
+      g.strokeStyle = D.colors[it.n] || '#fff'; g.lineWidth = 0.6;
+      g.beginPath(); g.arc(x, y, 17.2, 0, 2 * Math.PI); g.stroke();
+      label(g, lab, x, y + 27, 3.2, '#fff');
+      if (sub) label(g, sub, x, y + 30.5, 1.9, '#a5abb2', 'center', '400');
+    } else if (t === 'pot') {
       g.strokeStyle = '#8a8f96'; g.lineWidth = 0.35;
       for (let i = 0; i < 11; i++) {
         const a = (135 + 27 * i) * Math.PI / 180;
@@ -151,13 +163,12 @@ const topTex = canvasTex(W, L, g => {
       label(g, lab, x, y + 25, 2.8, '#fff');
       label(g, sub, x, y + 28.5, 1.9, '#a5abb2', 'center', '400');
     } else if (t === 'led') {
-      if (lab) label(g, lab, x, y + 8, 2.6, '#cfd3d8'); else label(g, 'BEAT', x - 6, y + 1, 2.6, '#cfd3d8', 'right');
+      label(g, lab, x + 6, y + 1, 2.6, '#cfd3d8', 'left');
     } else if (t === 'pad') {
       label(g, lab, x, y + d / 2 + 6, 2.8, '#fff');
       if (sub) label(g, sub, x, y + d / 2 + 9.5, 1.9, '#a5abb2', 'center', '400');
     } else if (t === 'tap') {
-      label(g, lab, x, y + d / 2 + 6, 2.8, '#fff');
-      label(g, sub, x - d / 2 - 4, y + 1, 2.4, '#a5abb2', 'right', '400');
+      label(g, sub, x, y + d / 2 + 5.5, 2.2, '#a5abb2', 'center', '400');
     }
   }
 });
@@ -222,6 +233,16 @@ for (const it of D.top) {
     const k = cyl(7.6, 15, black, x, 2 + 7.5, z, ctl, 30);
     const line = box(0.9, 0.3, 6, M(0xffffff), 0, 7.6, -3.4, k); line.rotation.y = 0;
     k.rotation.y = Math.PI / 4;
+    cyl(8.5, 8, alu, x, -T - 4, z, under, 32);
+    box(10, 6, 2, green, x, -T - 11, z + 7, under);
+  } else if (t === 'big') {
+    const col = new THREE.Color(D.colors[it.n] || '#ffffff');
+    cyl(5, 1.6, chrome, x, 0.8, z, ctl, 6);
+    const k = cyl(15, 16, knobAlu, x, 2 + 8, z, ctl, 64);
+    cyl(16, 2, knobAlu, 0, -7, 0, k, 64);
+    cyl(13.6, 0.5, M(0x34373c, {metalness: 0.3, roughness: 0.55}), 0, 8.1, 0, k, 64);
+    box(1.6, 0.6, 7, new THREE.MeshStandardMaterial({color: col, emissive: col, emissiveIntensity: 0.35}), 0, 8.2, -9.5, k);
+    k.rotation.y = it.n === 'FILTER' ? 0 : it.n === 'FLANGER' ? 0.9 : -0.7;
     cyl(8.5, 8, alu, x, -T - 4, z, under, 32);
     box(10, 6, 2, green, x, -T - 11, z + 7, under);
   } else if (t === 'enc') {

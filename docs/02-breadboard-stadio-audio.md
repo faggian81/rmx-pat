@@ -81,13 +81,15 @@ Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare 
 | RELEASE (A3) | C4 | 25 | Manopola: scelta Release FX |
 | PAD 1–4 (A4–A7) | C2, C3, C6, C9 | 26–29 | Pulsanti: Roll e 3 campioni X-Pad |
 | RELEASE FX (A8) | C8 | 30 | Pulsante che lancia il Release FX |
-| LED clip (A9) | E1 | 31 | LED rosso sul picco d'ingresso |
-| LED beat (A10) | E2 | 32 | LED a tempo |
+| FILTER, FLANGER (A9, A10) | E1, E2 | 31, 32 | Manopole grandi: filtro HPF/LPF e flanger |
+| WAH (A11) | E4 | 35 | Manopola grande: wah |
+| LED clip (D0) | D9 | 1 | LED rosso sul picco d'ingresso |
+| LED beat (D27) | D10 | 34 | LED a tempo |
 | Relay (D26) | E3 | 33 | Gate del 2N7002 |
 | VIN | A1, A2 | 39 | 12 V (sul DFM almeno 6,1 V, anche in breadboard) |
 | GND | A6–A10 | 20, 40 | Massa |
 
-Sul DFM i pad C4, C5, C6, C8 e C9 (sul Seed classico i pin 24, 25, 28, 29 e 30) reggono solo 3,3 V: manopole e pulsanti sempre su +3V3, con pull-up interni. Sul DFM restano liberi A11 (E4), D13 (B3), D14 (B5), D27 (D10), D0 (D9) e D30–D32, per aggiunte future (secondo encoder, pad illuminati).
+Sul DFM i pad C4, C5, C6, C8 e C9 (sul Seed classico i pin 24, 25, 28, 29 e 30) reggono solo 3,3 V: manopole e pulsanti sempre su +3V3, con pull-up interni. Sul DFM restano liberi D14 (B5) e D30–D32, per aggiunte future; D13 (B3) va al RES del display da 2,42" del pannello.
 
 Il Seed2 DFM ha i pad a passo 1,27 mm (footprint `DAISY_SEED2_DFM_PTH` in [kicad/lib/DaisyKiCad](../kicad/lib/DaisyKiCad)), quindi non entra direttamente in una breadboard. Per la fase breadboard serve una piccola schedina adattatrice da 1,27 a 2,54 mm, che può essere la prima PCB del progetto. Il Seed classico invece ha 40 pin a 2,54 mm.
 

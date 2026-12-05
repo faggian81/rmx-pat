@@ -132,9 +132,21 @@ const topTex = canvasTex(W, L, g => {
   label(g, 'PaT', 30, 10, 6.4, '#4fc3f7', 'left');
   label(g, 'REMIX STATION · DAISY', W - 12, 10, 2.6, '#8a8f96', 'right', '400');
   g.lineCap = 'round';
+  g.strokeStyle = 'rgba(79,195,247,.55)'; g.lineWidth = 0.4;
+  for (const [fx, fy, fw, fh] of D.frames) { g.beginPath(); g.roundRect ? g.roundRect(fx, fy, fw, fh, 3) : g.rect(fx, fy, fw, fh); g.stroke(); }
   for (const it of D.top) {
     const {x, y, t, d, lab, sub} = it;
-    if (t === 'pot') {
+    if (t === 'big') {
+      g.strokeStyle = '#8a8f96'; g.lineWidth = 0.45;
+      for (let i = 0; i < 11; i++) {
+        const a = (135 + 27 * i) * Math.PI / 180;
+        g.beginPath(); g.moveTo(x + 19 * Math.cos(a), y + 19 * Math.sin(a)); g.lineTo(x + 21.5 * Math.cos(a), y + 21.5 * Math.sin(a)); g.stroke();
+      }
+      g.strokeStyle = D.colors[it.n] || '#fff'; g.lineWidth = 0.6;
+      g.beginPath(); g.arc(x, y, 17.2, 0, 2 * Math.PI); g.stroke();
+      label(g, lab, x, y + 27, 3.2, '#fff');
+      if (sub) label(g, sub, x, y + 30.5, 1.9, '#a5abb2', 'center', '400');
+    } else if (t === 'pot') {
       g.strokeStyle = '#8a8f96'; g.lineWidth = 0.35;
       for (let i = 0; i < 11; i++) {
         const a = (135 + 27 * i) * Math.PI / 180;
@@ -151,13 +163,12 @@ const topTex = canvasTex(W, L, g => {
       label(g, lab, x, y + 25, 2.8, '#fff');
       label(g, sub, x, y + 28.5, 1.9, '#a5abb2', 'center', '400');
     } else if (t === 'led') {
-      if (lab) label(g, lab, x, y + 8, 2.6, '#cfd3d8'); else label(g, 'BEAT', x - 6, y + 1, 2.6, '#cfd3d8', 'right');
+      label(g, lab, x + 6, y + 1, 2.6, '#cfd3d8', 'left');
     } else if (t === 'pad') {
       label(g, lab, x, y + d / 2 + 6, 2.8, '#fff');
       if (sub) label(g, sub, x, y + d / 2 + 9.5, 1.9, '#a5abb2', 'center', '400');
     } else if (t === 'tap') {
-      label(g, lab, x, y + d / 2 + 6, 2.8, '#fff');
-      label(g, sub, x - d / 2 - 4, y + 1, 2.4, '#a5abb2', 'right', '400');
+      label(g, sub, x, y + d / 2 + 5.5, 2.2, '#a5abb2', 'center', '400');
     }
   }
 });
@@ -222,6 +233,16 @@ for (const it of D.top) {
     const k = cyl(7.6, 15, black, x, 2 + 7.5, z, ctl, 30);
     const line = box(0.9, 0.3, 6, M(0xffffff), 0, 7.6, -3.4, k); line.rotation.y = 0;
     k.rotation.y = Math.PI / 4;
+    cyl(8.5, 8, alu, x, -T - 4, z, under, 32);
+    box(10, 6, 2, green, x, -T - 11, z + 7, under);
+  } else if (t === 'big') {
+    const col = new THREE.Color(D.colors[it.n] || '#ffffff');
+    cyl(5, 1.6, chrome, x, 0.8, z, ctl, 6);
+    const k = cyl(15, 16, knobAlu, x, 2 + 8, z, ctl, 64);
+    cyl(16, 2, knobAlu, 0, -7, 0, k, 64);
+    cyl(13.6, 0.5, M(0x34373c, {metalness: 0.3, roughness: 0.55}), 0, 8.1, 0, k, 64);
+    box(1.6, 0.6, 7, new THREE.MeshStandardMaterial({color: col, emissive: col, emissiveIntensity: 0.35}), 0, 8.2, -9.5, k);
+    k.rotation.y = it.n === 'FILTER' ? 0 : it.n === 'FLANGER' ? 0.9 : -0.7;
     cyl(8.5, 8, alu, x, -T - 4, z, under, 32);
     box(10, 6, 2, green, x, -T - 11, z + 7, under);
   } else if (t === 'enc') {

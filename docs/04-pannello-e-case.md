@@ -4,7 +4,12 @@ Pannello comandi fatto solo con parti da catalogo, tutte su Amazon, e un case in
 
 ![Pannello superiore](img/pannello-superiore.png)
 
-La disposizione è quella del simulatore: display, encoder Scene FX e TAP in alto, le quattro manopole al centro, i pad X-Pad e Release FX davanti a te.
+Il layout è a righe orizzontali, con il selettore degli effetti a destra (scelta di Enrico del 5 dicembre 2026):
+
+- **riga alta:** display, LED CLIP e BEAT, MIX e TAP;
+- **riga centrale:** tre manopole grandi per gli effetti principali, **FILTER** (HPF a sinistra, LPF a destra, spento al centro), **FLANGER** e **WAH**;
+- **riga bassa, davanti a te:** i pad ROLL, KICK, CLAP e HAT, la manopola RELEASE e il pad RELEASE FX;
+- **colonna destra, dentro una cornice:** l'encoder SCENE FX che sceglie l'effetto, con sotto DEPTH e BEAT che lo regolano.
 
 ## Case: scatola in alluminio da Amazon, 25 × 19 × 11 cm
 
@@ -28,7 +33,9 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | TAP | Sanwa **OBSF-24** bianco | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
 | Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
-| Manopola Scene FX | Manopola alluminio Ø 35–40 mm per albero 6 mm | | 1 | Amazon |
+| FILTER, FLANGER, WAH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
+| Manopola Scene FX | Manopola alluminio Ø 32 mm per albero 6 mm | | 1 | Amazon |
+| Manopole FILTER, FLANGER, WAH | Manopola Ø 30–32 mm per albero 6 mm, con indice; anello colorato stampato sul pannello (azzurro, viola, arancione) | | 3 | Amazon, da aggiungere al carrello |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
 | LED CLIP e BEAT | LED 5 mm rosso e verde con portaLED cromato | Ø 8 mm | 2 | Amazon ("portaled 5mm cromato") |
 | Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin, bianco | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
@@ -38,7 +45,7 @@ Note sui comandi:
 - **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre gli OBSF-30 stanno sui 30–33 mm. Nella scatola alta 110 mm lo spazio non è un problema.
 - **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: se il coperchio è più sottile (da misurare) entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
-- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano 6 libere) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
+- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano 4 libere: D14, D31, D32 e una da liberare) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
 - **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
   - Quasi tutti arrivano impostati in **SPI**: per l'I2C si spostano una o due resistenze da 0 Ω sul retro del modulo, come indicato dal venditore (le serigrafie cambiano da modello a modello). L'SPI non si può usare perché i suoi pin sono occupati dall'encoder.
   - Ha il pin **RES** da pilotare all'accensione: va su D13 (pin 25 di J101).
@@ -73,20 +80,21 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 
 | Pin J101 | Segnale | Va a |
 |---|---|---|
-| 1 | +3.3VA | Estremo destro dei 4 potenziometri |
+| 1 | +3.3VA | Estremo destro dei 7 potenziometri |
 | 2 | +3V3 | VCC del display OLED |
 | 3 · 4 · 5 · 6 | A0 · A1 · A2 · A3 | Centrale di DEPTH · BEAT · MIX · RELEASE |
 | 7 · 8 · 9 · 10 | A4 · A5 · A6 · A7 | Pad ROLL · KICK · CLAP · HAT |
 | 13 | A8 | Pad RELEASE FX |
-| 14 | A9 | LED CLIP (anodo, tramite 220 Ω) |
-| 15 | A10 | LED BEAT (anodo, tramite 220 Ω) |
+| 14 · 15 · 16 | A9 · A10 · A11 | Centrale di FILTER · FLANGER · WAH |
 | 17 · 18 | D7 · D8 | Encoder A · B |
 | 19 | D9 | Pulsante dell'encoder |
 | 20 | D10 | TAP |
 | 23 · 24 | D11 · D12 | OLED SCL · SDA |
 | 11, 12, 21, 22, 31, 32, 40 | GND | Estremo sinistro dei potenziometri, comune di encoder e pulsanti, catodi dei LED, GND del display |
 | 25 | D13 | RES del display OLED |
-| 16, 26–30 | A11, D14, D0, D27, D31, D32 | Liberi: pad illuminati o comandi futuri |
+| 27 | D0 | LED CLIP (anodo, tramite 220 Ω) |
+| 28 | D27 | LED BEAT (anodo, tramite 220 Ω) |
+| 26, 29, 30 | D14, D31, D32 | Liberi: comandi futuri |
 
 ## Lista della spesa
 

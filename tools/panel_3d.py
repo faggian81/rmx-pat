@@ -23,6 +23,8 @@ def main():
         "top": [dict(zip(keys, it)) for it in panel.shift_top()],
         "rear": [dict(zip(keys, it)) for it in panel.REAR],
         "groups": panel.REAR_GROUPS,
+        "frames": [(fx + (panel.PANEL_W - panel.REF_W) / 2, fy + (panel.PANEL_L - panel.REF_L) / 2, fw, fh) for fx, fy, fw, fh in panel.TOP_FRAMES],
+        "colors": panel.BIG_COLORS,
     }
     with open(os.path.join(ROOT, "tools", "panel_3d.html"), encoding="utf-8") as f:
         html = f.read()
