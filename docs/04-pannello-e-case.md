@@ -7,7 +7,7 @@ Pannello comandi fatto solo con parti da catalogo, tutte su Amazon, e un case in
 Il layout è a righe orizzontali, con il selettore degli effetti a destra (scelta di Enrico del 5 dicembre 2026):
 
 - **riga alta:** display, LED CLIP e BEAT, MIX e TAP;
-- **riga centrale:** tre manopole grandi per gli effetti principali, **FILTER** (HPF a sinistra, LPF a destra, spento al centro), **FLANGER** e **WAH**;
+- **riga centrale:** tre manopole grandi per gli effetti principali, **FILTER** (HPF a sinistra, LPF a destra, spento al centro), **FLANGER** e **CRUSH** (bitcrusher: riduce bit e frequenza di campionamento, tutto a sinistra è spento);
 - **riga bassa, davanti a te:** i pad ROLL, KICK, CLAP e HAT, la manopola RELEASE e il pad RELEASE FX;
 - **colonna destra, dentro una cornice:** l'encoder SCENE FX che sceglie l'effetto, con sotto DEPTH e BEAT che lo regolano.
 
@@ -33,7 +33,7 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | TAP | Sanwa **OBSF-24** bianco | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
 | Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
-| FILTER, FLANGER, WAH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
+| FILTER, FLANGER, CRUSH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
 | Manopola Scene FX | Manopola alluminio Ø 32 mm per albero 6 mm | | 1 | Amazon |
 | Manopole FILTER, FLANGER, WAH | Manopola Ø 30–32 mm per albero 6 mm, con indice; anello colorato stampato sul pannello (azzurro, viola, arancione) | | 3 | Amazon, da aggiungere al carrello |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
@@ -85,7 +85,7 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 | 3 · 4 · 5 · 6 | A0 · A1 · A2 · A3 | Centrale di DEPTH · BEAT · MIX · RELEASE |
 | 7 · 8 · 9 · 10 | A4 · A5 · A6 · A7 | Pad ROLL · KICK · CLAP · HAT |
 | 13 | A8 | Pad RELEASE FX |
-| 14 · 15 · 16 | A9 · A10 · A11 | Centrale di FILTER · FLANGER · WAH |
+| 14 · 15 · 16 | A9 · A10 · A11 | Centrale di FILTER · FLANGER · CRUSH |
 | 17 · 18 | D7 · D8 | Encoder A · B |
 | 19 | D9 | Pulsante dell'encoder |
 | 20 | D10 | TAP |

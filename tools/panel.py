@@ -32,7 +32,7 @@ EDGE = 12.0       # distanza minima dai bordi: i fianchi piegati occupano lo spa
 # tipo: pot (manopola piccola), big (manopola grande), enc, pad, tap, led, oled
 # Layout a righe orizzontali (scelto da Enrico il 2026-12-05):
 #   riga alta     display, LED, MIX, TAP          | colonna destra: selettore SCENE FX
-#   riga centrale FILTER, FLANGER, WAH (grandi)   |                 DEPTH e BEAT
+#   riga centrale FILTER, FLANGER, CRUSH (grandi)   |                 DEPTH e BEAT
 #   riga bassa    pad ROLL, KICK, CLAP, HAT, RELEASE e RELEASE FX
 TOP = [
     ("OLED",    46, 38, "oled", (57.0, 29.0), "", ""),
@@ -43,7 +43,7 @@ TOP = [
     ("SCENE",  214, 42, "enc",  7.5, "SCENE FX", "ruota · premi ON/OFF"),
     ("FILTER",  36, 98, "big",  7.5, "FILTER", "HPF · OFF · LPF"),
     ("FLANGER", 86, 98, "big",  7.5, "FLANGER", ""),
-    ("WAH",    136, 98, "big",  7.5, "WAH", ""),
+    ("CRUSH",  136, 98, "big",  7.5, "CRUSH", "BIT · RATE"),
     ("DEPTH",  198, 100, "pot",  7.5, "DEPTH", ""),
     ("BEAT",   227, 100, "pot",  7.5, "BEAT", ""),
     ("PAD1",    30, 150, "pad", 30.0, "ROLL", "TIENI PREMUTO"),
@@ -56,7 +56,7 @@ TOP = [
 # cornice stampata sul pannello attorno al selettore degli effetti: (x, y, w, h)
 TOP_FRAMES = [(184, 15, 60, 107)]
 # colore dell'anello delle manopole grandi
-BIG_COLORS = {"FILTER": "#4fc3f7", "FLANGER": "#bf8cff", "WAH": "#ff9f0a"}
+BIG_COLORS = {"FILTER": "#4fc3f7", "FLANGER": "#bf8cff", "CRUSH": "#ff9f0a"}
 
 # ---------------------------------------------------------------- pannello posteriore
 REAR_W = 250.0    # larghezza del retro (da misurare)

@@ -107,7 +107,8 @@
 <circle cx="136.0" cy="98.0" r="16" fill="#2c2f33" stroke="#ff9f0a" stroke-width="0.8"/>
 <circle cx="136.0" cy="98.0" r="13.5" fill="#3a3e43"/>
 <line x1="136.0" y1="84.5" x2="136.0" y2="90.0" stroke="#ff9f0a" stroke-width="1.4"/>
-<text x="136.00" y="125.00" font-size="3.2" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">WAH</text>
+<text x="136.00" y="125.00" font-size="3.2" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">CRUSH</text>
+<text x="136.00" y="128.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">BIT · RATE</text>
 <line x1="188.81" y1="109.19" x2="187.39" y2="110.61" stroke="#888" stroke-width="0.35"/>
 <line x1="185.64" y1="104.02" x2="183.73" y2="104.64" stroke="#888" stroke-width="0.35"/>
 <line x1="185.16" y1="97.97" x2="183.18" y2="97.65" stroke="#888" stroke-width="0.35"/>
