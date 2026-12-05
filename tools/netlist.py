@@ -29,9 +29,9 @@ FP_FB = "Inductor_THT:L_Axial_L5.0mm_D3.6mm_P10.00mm_Horizontal_Murata_BL01RN1A2
 FP_LED = "LED_THT:LED_D3.0mm"
 FP_HOLE = "MountingHole:MountingHole_3.2mm_M3"
 FP_XH3 = "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+FP_XH2 = "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 FP_DCDC = "Converter_DCDC:Converter_DCDC_TRACO_TMA-05xxD_12xxD_Dual_THT"
 FP_RELAY = "Relay_THT:Relay_DPDT_Omron_G6K-2P"
-FP_JACK = "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal"
 FP_DAISY = "rmx:DAISY_SEED2_DFM_PTH"
 FP_IDC = "Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical"
 
@@ -134,12 +134,12 @@ IDC = ["+3.3VA", "+3V3",
        "GND", "GND",
        "D11", "D12", "D13", "D14", "D0", "D27", "D31", "D32",        # I2C1, USART1 (MIDI), liberi
        "GND", "GND",
-       "D1", "D2", "D3", "D4", "D5", "D6",                           # microSD (SDMMC1)
+       "D1", "D2", "D3", "D4", "D5", "D6",                           # liberi (pad illuminati): niente microSD
        "+3V3", "GND"]
 part("J101", "Connector_Generic:Conn_02x20_Odd_Even", "BREADBOARD 2x20", FP_IDC,
      {str(i + 1): n for i, n in enumerate(IDC)})
-for d in ("D1", "D2", "D3", "D4", "D5"):           # pull-up 47k sulla microSD, non sul clock (D6/E5)
-    R(1, 47e3, d, V3D)
+# Niente microSD (scelta di Enrico, 5/12/2026): i campioni X-Pad stanno nella flash QSPI del Daisy,
+# quindi niente pull-up su D1-D6, che restano GPIO liberi (a riposo non devono accendere nulla).
 C(1, 100e-9, V3D, GND)
 C(1, 100e-9, V3A, GND)
 
@@ -179,13 +179,17 @@ part("K401", "rmx:G6K-2", "G6K-2P DC12", FP_RELAY,
      {"1": VDC, "8": "RLY_D", "3": "RET_L", "2": "SEND_L", "4": "WET_L",
       "6": "RET_R", "7": "SEND_R", "5": "WET_R"})
 part("D401", "Device:D", "1N4148", FP_D35, {"1": VDC, "2": "RLY_D"})
-part("Q401", "Transistor_FET:2N7000", "2N7000", FP_TO92, {"1": GND, "2": "RLY_G", "3": "RLY_D"})
+# TN0702N3 invece del 2N7000: soglia 0,5-1,0 V, conduce pieno con i 3,3 V del Daisy (il 2N7000 ha
+# soglia fino a 3,0 V e con certi esemplari non eccita il relè). Stessa piedinatura S-G-D in TO-92.
+part("Q401", "Transistor_FET:2N7000", "TN0702N3", FP_TO92, {"1": GND, "2": "RLY_G", "3": "RLY_D"})
 R(4, 1e3, "RELAY_CTL", "RLY_G")
 R(4, 100e3, "RLY_G", GND)
 
 # --- 9: alimentazione ----------------------------------------------------------------------
 block("Alimentazione")
-part("J901", "Connector:Barrel_Jack", "12V DC", FP_JACK, {"1": "VJACK", "2": GND})
+# 12 V da una presa DC da pannello sul retro, collegata con due fili a J901 (pin 1 = +12 V):
+# la scheda può stare ovunque nel case e la spina entra sempre fino in fondo.
+part("J901", "Connector_Generic:Conn_01x02", "12V IN", FP_XH2, {"1": "VJACK", "2": GND})
 part("D901", "Device:D_Schottky", "1N5819", FP_D41, {"1": VDC, "2": "VJACK"})
 CP(9, 100e-6, VDC, GND, FP_CP8)
 C(9, 100e-9, VDC, GND)

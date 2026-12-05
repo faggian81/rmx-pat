@@ -35,9 +35,9 @@ CATALOG = [
     (("BREADBOARD 2x20", ""), ("Würth Elektronik", "61204021621", "", "Connettore box IDC 2x20 passo 2,54 mm diritto", 0)),
     (("FX SEND IN", ""), ("JST", "B3B-XH-A(LF)(SN)", "", "Connettore XH 3 poli diritto", 0)),
     (("FX RETURN OUT", ""), ("JST", "B3B-XH-A(LF)(SN)", "", "Connettore XH 3 poli diritto", 0)),
-    (("12V DC", ""), ("Same Sky", "PJ-102AH", "", "Presa alimentazione 2,1 mm da circuito stampato", 0)),
+    (("12V IN", ""), ("JST", "B2B-XH-A(LF)(SN)", "", "Connettore XH 2 poli diritto (12 V dalla presa del retro)", 0)),
     (("G6K-2P DC12", ""), ("Omron", "G6K-2P DC12", "", "Relè di segnale DPDT bobina 12 V (bypass)", 0)),
-    (("2N7000", ""), ("onsemi", "2N7000", "", "MOSFET N TO-92 (pilota relè)", 1)),
+    (("TN0702N3", ""), ("Microchip", "TN0702N3-G", "", "MOSFET N logic level TO-92, soglia 0,5-1 V (pilota relè)", 1)),
     (("NE5532", ""), ("Texas Instruments", "NE5532P", "595-NE5532P", "Doppio operazionale audio DIP-8", 0)),
     (("TMA 1212D", ""), ("TRACO Power", "TMA 1212D", "", "Convertitore DC/DC isolato 12 V -> +/-12 V 1 W", 0)),
 ]
@@ -47,7 +47,8 @@ EXTRA = [
     ("Amphenol", "20021311-00010T4LF", "", "Femmina 2x5 passo 1,27 mm passante per il Daisy Seed2 DFM", "U101", 5),
     ("Preci-Dip", "110-83-308-41-001101", "", "Zoccolo DIP-8 a tulipano per NE5532", "U201 U301", 2),
     ("JST", "XHP-3", "", "Alloggiamento volante XH 3 poli (cavi send/return)", "J201 J301", 2),
-    ("JST", "SXH-001T-P0.6", "", "Contatto a crimpare XH 22-28 AWG", "J201 J301", 8),
+    ("JST", "XHP-2", "", "Alloggiamento volante XH 2 poli (cavo 12 V)", "J901", 1),
+    ("JST", "SXH-001T-P0.6", "", "Contatto a crimpare XH 22-28 AWG", "J201 J301 J901", 10),
 ]
 NOT_MOUSER = [("Electrosmith", "Daisy Seed2 DFM", "daisy.audio", "Modulo audio con STM32H7 e codec", "U101", 1)]
 

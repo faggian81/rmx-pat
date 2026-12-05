@@ -51,7 +51,7 @@ Con ±12 V l'NE5532 d'uscita arriva oltre +20 dBu, quindi il collo di bottiglia 
 Nel rotary4 il RETURN sostituisce il master, quindi se l'effettiera è spenta o si blocca il master tace finché non spegni FX ON. Il relay evita questo caso.
 
 - **Relay:** DPDT di segnale (Panasonic TQ2-5V o Omron G6K-2F-Y 5 V) che collega L e R del SEND direttamente al RETURN quando non è alimentato. Il firmware lo eccita solo dopo l'avvio, quando l'audio è pronto.
-- **Pilotaggio:** MOSFET 2N7002 dal pin D26 del Daisy, diodo 1N4148 sulla bobina, bobina a 5 V.
+- **Pilotaggio:** MOSFET logic level dal pin D26 del Daisy (sulla scheda base è un TN0702N3: il 2N7000/2N7002 ha soglia fino a 3 V e con 3,3 V non è affidabile), diodo 1N4148 sulla bobina.
 - **Watchdog:** se il firmware si pianta, il watchdog dell'STM32 lo riavvia e il relay ricade in bypass durante il riavvio.
 - **Alimentatore:** 12 V DC esterno, 1 A, jack DC e diodo contro l'inversione di polarità.
 - **Daisy:** VIN accetta da 4 a 17 V, quindi prende i 12 V direttamente.
@@ -62,11 +62,11 @@ Il Seed2 DFM vuole almeno 6,1 V su VIN (6,5 V nello schema di riferimento Rev5) 
 
 ## Breadboard: controlli e mappa dei pin
 
-Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare tutti i sottosistemi: 4 manopole, 1 encoder, 6 pulsanti, display, microSD e relay.
+Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare tutti i sottosistemi: 4 manopole, 1 encoder, 6 pulsanti, display e relay.
 
 | Segnale | Pad Seed2 DFM | Pin Seed classico | Collegato a |
 | --- | --- | --- | --- |
-| SDMMC1 (D1–D6) | E10, E9, E8, E7, E6, E5 | 2–7 | microSD (pull-up 47 kΩ come da datasheet DFM, tranne E5) |
+| D1–D6 | E10, E9, E8, E7, E6, E5 | 2–7 | Liberi: microSD tolta il 5/12/2026, campioni nella flash QSPI; possibili LED dei pad |
 | Encoder A/B (D7, D8) | B6, B2 | 8, 9 | Encoder con pulsante (scelta effetto, menu) |
 | Pulsante encoder (D9) | B1 | 10 | Conferma |
 | TAP (D10) | B4 | 11 | Pulsante tap tempo |
@@ -85,7 +85,7 @@ Il minimo per suonare i primi effetti (Echo a tempo, Roll, tap tempo) e provare 
 | CRUSH (A11) | E4 | 35 | Manopola grande: bitcrusher |
 | LED clip (D0) | D9 | 1 | LED rosso sul picco d'ingresso |
 | LED beat (D27) | D10 | 34 | LED a tempo |
-| Relay (D26) | E3 | 33 | Gate del 2N7002 |
+| Relay (D26) | E3 | 33 | Gate del MOSFET del relè |
 | VIN | A1, A2 | 39 | 12 V (sul DFM almeno 6,1 V, anche in breadboard) |
 | GND | A6–A10 | 20, 40 | Massa |
 
@@ -104,11 +104,10 @@ Circa 110–150 € per breadboard e stadio audio su millefori. Prezzi stimati a
 | Encoder con pulsante (Bourns PEC11R) | 1 | 3 € |
 | Pulsanti tattili 12 mm | 6 | 3 € |
 | OLED SSD1306 128x64 I2C | 1 | 8 € |
-| Breakout microSD passivo | 1 | 5 € |
 | NE5532 DIP-8 con zoccolo | 2 | 2 € |
 | Resistenze metal film 1% (47k, 10k, 100k, 1k, 100 Ω) | 1 set | 3 € |
 | Condensatori film 2,2 µF (WIMA MKS2) e C0G 100/47 pF | 4 + 4 | 6 € |
-| Relay TQ2-5V o G6K-2F-Y, 2N7002, 1N4148 | 1 set | 6 € |
+| Relay TQ2-5V o G6K-2F-Y, TN0702N3, 1N4148 | 1 set | 6 € |
 | RCA da pannello | 4 | 8 € |
 | DC-DC Traco TMR 3-1222, jack DC, 7805, condensatori | 1 set | 25 € |
 | Alimentatore 12 V 1 A | 1 | 10 € |

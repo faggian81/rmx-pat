@@ -9,7 +9,8 @@
 
 Disposizione (scheda 100 x 100 mm, origine in alto a sinistra):
   - Daisy Seed2 DFM in alto a destra, lato USB sul bordo destro;
-  - jack 12 V sul bordo destro sotto il Daisy, alimentazione sotto il Daisy;
+  - connettore 12 V (XH 2 poli, verso la presa del retro) sul bordo destro sotto il Daisy;
+    alimentazione sotto il Daisy;
   - connettori XH di FX SEND IN e FX RETURN OUT sul bordo sinistro, stadio audio e relay a sinistra;
   - connettore IDC 2x20 verso la breadboard sul bordo inferiore.
 """
@@ -326,9 +327,7 @@ def fix_at(fps, ref, rot, left=None, right=None, top=None, bottom=None):
 
 def fixed_parts(fps):
     fix_at(fps, "U101", 0, right=W - 0.2, top=6.0)                 # USB sul bordo destro
-    # jack: l'apertura (estremo del cortile lontano dai piedini) verso il bordo destro
-    jack = max((0, 90, 180, 270), key=lambda r: Shape(fps["J901"], r).x1)
-    fix_at(fps, "J901", jack, right=W + 1.5, top=44.5)
+    fix_at(fps, "J901", 270, right=W - 1.0, top=44.5)              # 12 V dalla presa del retro
     fix_at(fps, "J101", 90, left=(W - (Shape(fps["J101"], 90).x1 - Shape(fps["J101"], 90).x0 - 2 * GAP)) / 2,
            bottom=H - 1.5)
     fix_at(fps, "J201", 90, left=1.0, top=8.0)
@@ -368,7 +367,7 @@ def load_fp(fpid):
 
 
 # Uscite tracciate a mano prima di Freerouting. Le piazzole centrali della fila alta del
-# gruppo E del DFM (E6-E8, linee microSD) restano chiuse se lasciate al router: escono verso
+# gruppo E del DFM (E6-E8, D3-D5) restano chiuse se lasciate al router: escono verso
 # il bordo su corsie a 1,2 mm e corrono a sinistra fino a un via, tutte allineate a x = E6 - 6,5 mm.
 # piazzola: (salita in mm, corsa a sinistra in mm)
 ESCAPES = {("U101", "E6"): (1.2, 6.5), ("U101", "E7"): (2.4, 7.77), ("U101", "E8"): (3.6, 9.04)}
@@ -632,12 +631,27 @@ def patch_open(board):
         print(f"  {name}: chiuso a labirinto con {n} piste e via")
 
 
+def remove_single_layer_vias(board):
+    """Toglie i via che toccano piste di un solo strato (es. le uscite pre-tracciate che il router
+    ha poi proseguito sullo stesso lato): non servono e il DRC li segnala come pendenti."""
+    tracks = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+    gone = 0
+    for v in [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]:
+        pos, net = v.GetPosition(), v.GetNetCode()
+        layers = {t.GetLayer() for t in tracks if t.GetNetCode() == net and pos in (t.GetStart(), t.GetEnd())}
+        if len(layers) == 1:
+            board.Remove(v)
+            gone += 1
+    return gone
+
+
 def route():
     board = pcbnew.LoadBoard(PCB)
     n = import_ses(board, SES)
     print(f"SES importato: {n} piste e via")
     patch_open(board)
     print(f"spezzoni rimossi: {remove_dangling(board)}")
+    print(f"via inutili rimossi: {remove_single_layer_vias(board)}")
     pcbnew.SaveBoard(PCB, board)
 
 

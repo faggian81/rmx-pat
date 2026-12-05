@@ -77,7 +77,7 @@
 <circle cx="36.0" cy="98.0" r="13.5" fill="#3a3e43"/>
 <line x1="36.0" y1="84.5" x2="36.0" y2="90.0" stroke="#4fc3f7" stroke-width="1.4"/>
 <text x="36.00" y="125.00" font-size="3.2" fill="#fff" text-anchor="middle" font-weight="bold" letter-spacing="0">FILTER</text>
-<text x="36.00" y="128.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">HPF · OFF · LPF</text>
+<text x="36.00" y="128.50" font-size="1.9" fill="#aaa" text-anchor="middle" font-weight="normal" letter-spacing="0">LPF · OFF · HPF</text>
 <line x1="72.56" y1="111.44" x2="70.80" y2="113.20" stroke="#888" stroke-width="0.45"/>
 <line x1="67.93" y1="103.87" x2="65.55" y2="104.64" stroke="#888" stroke-width="0.45"/>
 <line x1="67.23" y1="95.03" x2="64.76" y2="94.64" stroke="#888" stroke-width="0.45"/>

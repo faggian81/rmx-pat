@@ -8,11 +8,11 @@
 <line x1="27.00" y1="60.00" x2="33.00" y2="60.00" stroke="#000" stroke-width="0.15"/><line x1="30.00" y1="57.00" x2="30.00" y2="63.00" stroke="#000" stroke-width="0.15"/>
 <text x="30.00" y="54.30" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">USB 13×7</text>
 <text x="30.00" y="67.70" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x30.0 y60.0</text>
-<circle cx="60.00" cy="72.00" r="4.00" fill="none" stroke="#000" stroke-width="0.25"/>
-<line x1="54.00" y1="72.00" x2="66.00" y2="72.00" stroke="#000" stroke-width="0.15"/><line x1="60.00" y1="66.00" x2="60.00" y2="78.00" stroke="#000" stroke-width="0.15"/>
-<circle cx="60.00" cy="72.00" r="0.5" fill="#000"/>
-<text x="60.00" y="65.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">12 V Ø8</text>
-<text x="60.00" y="80.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x60.0 y72.0</text>
+<circle cx="80.00" cy="55.00" r="4.00" fill="none" stroke="#000" stroke-width="0.25"/>
+<line x1="74.00" y1="55.00" x2="86.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="80.00" y1="49.00" x2="80.00" y2="61.00" stroke="#000" stroke-width="0.15"/>
+<circle cx="80.00" cy="55.00" r="0.5" fill="#000"/>
+<text x="80.00" y="48.80" font-size="2.3" fill="#c00" text-anchor="middle" font-weight="normal" letter-spacing="0">12 V Ø8</text>
+<text x="80.00" y="63.20" font-size="1.9" fill="#555" text-anchor="middle" font-weight="normal" letter-spacing="0">x80.0 y55.0</text>
 <circle cx="140.00" cy="55.00" r="5.00" fill="none" stroke="#000" stroke-width="0.25"/>
 <line x1="133.00" y1="55.00" x2="147.00" y2="55.00" stroke="#000" stroke-width="0.15"/><line x1="140.00" y1="48.00" x2="140.00" y2="62.00" stroke="#000" stroke-width="0.15"/>
 <circle cx="140.00" cy="55.00" r="0.5" fill="#000"/>
@@ -48,5 +48,5 @@
 <line x1="99" y1="122.0" x2="99" y2="124.0" stroke="#000" stroke-width="0.25"/>
 <text x="49.00" y="128.00" font-size="2.6" fill="#000" text-anchor="middle" font-weight="normal" letter-spacing="0">100 mm</text>
 <text x="-1.00" y="134.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Bordo superiore tratteggiato = spigolo alto del retro.</text>
-<text x="-1.00" y="138.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Foro 12 V: segnalo appoggiando la scheda montata sui distanziali.</text>
+<text x="-1.00" y="138.00" font-size="2.4" fill="#333" text-anchor="start" font-weight="normal" letter-spacing="0">Foro 12 V da 8 mm: presa DC da pannello (DC-022B), collegata a J901 con due fili.</text>
 </svg>

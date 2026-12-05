@@ -12,11 +12,11 @@ D902,1,1,Kingbright,WP710A10GD,,LED verde 3 mm (alimentazione),LED_THT:LED_D3.0m
 FB901 FB902,2,2,Murata,BL01RN1A1D2B,,"Ferrite assiale 3,6x5 mm, 7 A",Inductor_THT:L_Axial_L5.0mm_D3.6mm_P10.00mm_Horizontal_Murata_BL01RN1A2A2,Mouser
 J101,1,1,Würth Elektronik,61204021621,,"Connettore box IDC 2x20 passo 2,54 mm diritto",Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical,Mouser
 J201 J301,2,2,JST,B3B-XH-A(LF)(SN),,Connettore XH 3 poli diritto,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,Mouser
-J901,1,1,Same Sky,PJ-102AH,,"Presa alimentazione 2,1 mm da circuito stampato",Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal,Mouser
+J901,1,1,JST,B2B-XH-A(LF)(SN),,Connettore XH 2 poli diritto (12 V dalla presa del retro),Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Mouser
 K401,1,1,Omron,G6K-2P DC12,,Relè di segnale DPDT bobina 12 V (bypass),Relay_THT:Relay_DPDT_Omron_G6K-2P,Mouser
-Q401,1,2,onsemi,2N7000,,MOSFET N TO-92 (pilota relè),Package_TO_SOT_THT:TO-92_Inline_Wide,Mouser
-R101 R102 R103 R104 R105 R202 R206 R302 R304 R308 R310,11,13,YAGEO,MFR-25FBF52-47K,,"Resistenza film metallico 47k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+Q401,1,2,Microchip,TN0702N3-G,,"MOSFET N logic level TO-92, soglia 0,5-1 V (pilota relè)",Package_TO_SOT_THT:TO-92_Inline_Wide,Mouser
 R201 R205 R306 R312 R402,5,7,YAGEO,MFR-25FBF52-100K,,"Resistenza film metallico 100k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
+R202 R206 R302 R304 R308 R310,6,8,YAGEO,MFR-25FBF52-47K,,"Resistenza film metallico 47k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
 R203 R207 R301 R303 R307 R309,6,8,YAGEO,MFR-25FBF52-10K,,"Resistenza film metallico 10k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
 R204 R208 R401,3,5,YAGEO,MFR-25FBF52-1K,,"Resistenza film metallico 1k 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
 R305 R311,2,4,YAGEO,MFR-25FBF52-100R,,"Resistenza film metallico 100 ohm 1% 0,25 W",Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Mouser
@@ -26,5 +26,6 @@ U901,1,1,TRACO Power,TMA 1212D,,Convertitore DC/DC isolato 12 V -> +/-12 V 1 W,C
 U101,5,5,Amphenol,20021311-00010T4LF,,"Femmina 2x5 passo 1,27 mm passante per il Daisy Seed2 DFM",,Mouser
 U201 U301,2,2,Preci-Dip,110-83-308-41-001101,,Zoccolo DIP-8 a tulipano per NE5532,,Mouser
 J201 J301,2,2,JST,XHP-3,,Alloggiamento volante XH 3 poli (cavi send/return),,Mouser
-J201 J301,8,8,JST,SXH-001T-P0.6,,Contatto a crimpare XH 22-28 AWG,,Mouser
+J901,1,1,JST,XHP-2,,Alloggiamento volante XH 2 poli (cavo 12 V),,Mouser
+J201 J301 J901,10,10,JST,SXH-001T-P0.6,,Contatto a crimpare XH 22-28 AWG,,Mouser
 U101,1,1,Electrosmith,Daisy Seed2 DFM,,Modulo audio con STM32H7 e codec,rmx:DAISY_SEED2_DFM_PTH,daisy.audio

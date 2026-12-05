@@ -7,7 +7,7 @@ Pannello comandi fatto solo con parti da catalogo, tutte su Amazon, e un case in
 Il layout è a righe orizzontali, con il selettore degli effetti a destra (scelta di Enrico del 5 dicembre 2026):
 
 - **riga alta:** display, LED CLIP e BEAT, MIX e TAP;
-- **riga centrale:** tre manopole grandi per gli effetti principali, **FILTER** (HPF a sinistra, LPF a destra, spento al centro), **FLANGER** e **CRUSH** (bitcrusher: riduce bit e frequenza di campionamento, tutto a sinistra è spento);
+- **riga centrale:** tre manopole grandi per gli effetti principali, **FILTER** (LPF a sinistra, HPF a destra, spento al centro, come sui mixer Pioneer), **FLANGER** e **CRUSH** (bitcrusher: riduce bit e frequenza di campionamento, a zero, tutto a sinistra, è spento);
 - **riga bassa, davanti a te:** i pad ROLL, KICK, CLAP e HAT, la manopola RELEASE e il pad RELEASE FX;
 - **colonna destra, dentro una cornice:** l'encoder SCENE FX che sceglie l'effetto, con sotto DEPTH e BEAT che lo regolano.
 
@@ -30,22 +30,21 @@ Il venditore non dà un disegno quotato, solo le misure esterne 25 × 19 × 11 c
 | Comando | Parte consigliata | Foro | Q.tà | Dove |
 |---|---|---|---|---|
 | Pad ROLL, KICK, CLAP, HAT, RELEASE FX | Sanwa **OBSF-30** a scatto (arancione, 3 azzurri, rosso) | Ø 30 mm | 5 | Amazon ("Sanwa OBSF-30"), negozi arcade |
-| TAP | Sanwa **OBSF-24** bianco | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
+| TAP | Sanwa **OBSF-24** (nel carrello giallo) | Ø 24 mm | 1 | Amazon ("Sanwa OBSF-24") |
 | Scene FX (ruota + premi) | Encoder **EC11** con pulsante, 20 scatti, albero zigrinato 6 mm lungo 20 mm, filetto M7 (confezione da 10, gli altri sono di scorta) | Ø 7,5 mm | 1 | Amazon ("encoder EC11 20mm pulsante") |
 | DEPTH, BEAT, MIX, RELEASE | Potenziometro 16 mm **B10K lineare**, albero 6 mm, filetto M7 | Ø 7,5 mm | 4 | Amazon ("potenziometro B10K 16mm") |
 | FILTER, FLANGER, CRUSH | Stesso potenziometro B10K lineare (la confezione da 10 basta per tutti e 7) | Ø 7,5 mm | 3 | già nel carrello |
-| Manopola Scene FX | Manopola alluminio Ø 32 mm per albero 6 mm | | 1 | Amazon |
-| Manopole FILTER, FLANGER, WAH | Manopola Ø 30–32 mm per albero 6 mm, con indice; anello colorato stampato sul pannello (azzurro, viola, arancione) | | 3 | Amazon, da aggiungere al carrello |
+| Manopole FILTER, FLANGER, CRUSH e SCENE FX | **QUARKZMAN** Ø 26 × 15,5 mm, foro 6 mm con grano (confezione da 5); per le FX l'anello colorato è stampato sul pannello (azzurro, viola, arancione) | | 4 | Amazon, nel carrello |
 | Manopole piccole | Manopola Ø 20 mm per albero 6 mm, con indice | | 4 | Amazon |
 | LED CLIP e BEAT | LED 5 mm rosso e verde con portaLED cromato | Ø 8 mm | 2 | Amazon ("portaled 5mm cromato") |
-| Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin, bianco | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
+| Display | OLED **2,42"** SSD1309 128×64, I2C/SPI, 7 pin (nel carrello il modello Hosyond giallo) | finestra 57 × 29 mm | 1 | Amazon, AliExpress, Waveshare ("OLED 2.42 SSD1309") |
 
 Note sui comandi:
 
 - **Sanwa invece dei pulsanti arcade generici.** Gli OBSF hanno corsa corta e sono silenziosi, vicini ai pad delle effettiere. Quelli generici da 30 mm hanno il microinterruttore più lungo (fino a 40 mm sotto il pannello), mentre gli OBSF-30 stanno sui 30–33 mm. Nella scatola alta 110 mm lo spazio non è un problema.
-- **Spessore pannello.** Gli OBSF a scatto sono dichiarati per pannelli da 2 a 5 mm: se il coperchio è più sottile (da misurare) entrano ma possono avere un po' di gioco. Se ballano, una goccia di colla a caldo o una rondella in gomma da dietro risolve.
+- **Spessore pannello.** Gli OBSF a scatto si agganciano a pannelli **da 2 a 4 mm** ([Core Electronics](https://core-electronics.com.au/sanwa-obsf-30-grey-arcade-button.html)). Il coperchio in lamiera sarà probabilmente sui 1–1,2 mm (da misurare): così i pad ballano. La soluzione pulita è il pannello in PCB da 1,6 mm appoggiato sopra (vedi in fondo), che porta lo spessore a circa 2,6–2,8 mm; in alternativa una rondella in gomma da 1 mm da dietro o una goccia di colla a caldo.
 - **Potenziometri:** il dentino antirotazione si spezza con una pinza, oppure fai un foro da 3 mm a 7,8 mm dal centro.
-- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite (sul connettore ne restano 4 libere: D14, D31, D32 e una da liberare) e un ULN2003 per pilotarli. Per la prima versione meglio quelli normali: i fori sono gli stessi.
+- **Pad illuminati** (come sulla RMX): possibili più avanti con i pulsanti arcade a LED. Servono 5 uscite: senza la microSD sul connettore sono liberi D1–D6 (pin 33–38), più D14, D31 e D32. Un ULN2003 sulla scheda di smistamento li pilota. Per la prima versione meglio quelli normali: i fori sono gli stessi.
 - **Display da 2,42".** Stessi 128 × 64 punti del modello da 0,96", ma con una superficie circa 6 volte più grande (55 × 27,5 mm): BPM e nome dell'effetto si leggono da lontano, come sulla RMX. Costa circa 10–15 € contro i 5–6 € del piccolo. Il controller SSD1309 accetta gli stessi comandi dell'SSD1306, quindi il firmware cambia poco. Da sapere:
   - Quasi tutti arrivano impostati in **SPI**: per l'I2C si spostano una o due resistenze da 0 Ω sul retro del modulo, come indicato dal venditore (le serigrafie cambiano da modello a modello). L'SPI non si può usare perché i suoi pin sono occupati dall'encoder.
   - Ha il pin **RES** da pilotare all'accensione: va su D13 (pin 25 di J101).
@@ -59,19 +58,19 @@ Note sui comandi:
 | Presa | Parte | Foro | Q.tà |
 |---|---|---|---|
 | SEND IN L/R, RETURN OUT L/R | RCA femmina da pannello **isolata** (con rondelle in plastica), dorata, filetto 3/8" | Ø 10 mm | 4 |
-| 12 V | è la presa J901 della scheda, che sporge dal bordo | Ø 8 mm | – |
+| 12 V | presa DC 5,5 × 2,1 mm da pannello **DC-022B**, corpo in plastica, collegata a J901 con due fili | Ø 8 mm | 1 |
 | USB | prolunga USB da pannello con spina adatta al modulo Daisy | 13 × 7 mm (dipende dal modello) | 1 |
 
-- **RCA isolate**: la massa audio non deve toccare il case in quattro punti diversi, altrimenti rischi un anello di massa con il mixer. Il case va a massa **in un solo punto**: un capocorda sotto il distanziale della scheda più vicino alla presa 12 V.
-- **Foro 12 V**: dipende da dove monti la scheda e dai distanziali, quindi la dima ne indica solo la posizione di massima. Monta la scheda, appoggiala al retro e segna il centro della presa.
+- **RCA isolate**: la massa audio non deve toccare il case in quattro punti diversi, altrimenti rischi un anello di massa con il mixer. Il case va a massa **in un solo punto**: un capocorda sotto il distanziale della scheda più vicino a J901. La DC-022B ha il corpo in plastica, quindi non tocca il case.
+- **Presa 12 V**: è da pannello, quindi il foro ha una posizione fissa sulla dima e non dipende da dove monti la scheda. Due fili (rosso al centrale, nero alla massa) vanno al connettore XH J901 della scheda: rosso sul pin 1, quello con la piazzola quadrata. Prima di chiudere, controlla con il tester che il centrale della presa arrivi al pin 1.
 - **USB**: controlla che connettore ha il tuo modulo prima di comprare la prolunga. Se preferisci, si può anche lasciare dentro e aprire il coperchio per caricare il firmware.
 
 ## Dentro il case
 
-- **Scheda base** fissata al fondo nell'angolo dietro a destra, su 4 distanziali M3 da 10 mm, con il lato della presa 12 V (bordo destro della scheda) contro il retro. Tra scheda e pannello restano circa 70 mm, sotto il TAP e la manopola RELEASE.
+- **Scheda base** fissata al fondo nell'angolo dietro a destra, su 4 distanziali M3 da 10 mm, con il bordo destro della scheda (USB del Daisy e J901) verso il retro. Tra scheda e pannello restano circa 70 mm, sotto il TAP e la manopola RELEASE.
 - **Comandi sul coperchio, elettronica sul fondo.** Pulsanti, manopole e display restano fissati al coperchio; la scheda base e quella di smistamento stanno sul fondo. Lascia i fili lunghi abbastanza (15–20 cm) da poter appoggiare il coperchio di fianco alla scatola quando la apri.
 - **Scheda di smistamento comandi** su millefori, fissata alla base sul lato sinistro: un pin header maschio 2x20 a passo 2,54 mm collegato a J101 con il cavo flat femmina-femmina, le due resistenze dei LED da 220 Ω e i fili verso i comandi, tutto su una millefori 7 × 9 cm. Il pin header non ha la guida come il connettore della scheda: segna il pin 1 con un pennarello sulla millefori e infila il cavo con il filo colorato (pin 1) da quel lato. Se nella confezione arrivano barrette a una fila, due barrette da 20 affiancate fanno lo stesso 2x20.
-- **Cavo flat**: sotto i 15 cm, come detto in [03-scheda-base.md](03-scheda-base.md), perché ci passano anche le linee della microSD.
+- **Cavo flat**: sotto i 15 cm, come detto in [03-scheda-base.md](03-scheda-base.md). La microSD non c'è più (i campioni stanno nella memoria del Daisy), quindi il cavo porta solo segnali lenti.
 - **Cavi audio** dai connettori JST XH J201/J301 della scheda alle RCA: cavetto schermato, schermo collegato solo dal lato scheda.
 
 ### Collegamenti dal connettore J101
@@ -98,7 +97,7 @@ Pulsanti ed encoder chiudono verso massa (il firmware attiva i pull-up interni).
 
 ## Lista della spesa
 
-Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md): **175,67 €** IVA inclusa (prezzi del 4 dicembre 2026), scatola compresa, esclusi scheda base e alimentatore. Non serve più un ordine Mouser per il pannello.
+Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-pannello.md`](../fab/pannello/amazon-pannello.md): **192,46 €** IVA inclusa, 15 articoli (prezzi del 5 dicembre 2026), scatola compresa, esclusi scheda base e alimentatore. Non serve più un ordine Mouser per il pannello.
 
 | Cosa | Per | Prezzo |
 |---|---|---|
@@ -107,7 +106,7 @@ Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-panne
 | Sanwa OBSF-24 giallo | TAP | 2,60 € |
 | 10 encoder EC11 con pulsante | Scene FX | 11,99 € |
 | 10 potenziometri B10K con manopole | DEPTH, BEAT, MIX, RELEASE | 9,99 € |
-| Manopola alluminio 32 × 13 mm | Scene FX | 11,49 € |
+| 5 manopole QUARKZMAN 26 mm | FILTER, FLANGER, CRUSH, SCENE FX + 1 di scorta | 8,99 € |
 | OLED 2,42" SSD1309 I2C | Display | 15,99 € |
 | 10 portaLED cromati 5 mm | CLIP, BEAT | 5,72 € |
 | 120 resistenze 220 Ω 1% | LED CLIP e BEAT | 8,99 € |
@@ -115,7 +114,10 @@ Tutto è su Amazon Italia, nel carrello descritto in [`fab/pannello/amazon-panne
 | Cavo flat 40 poli femmina-femmina, 10 cm | J101 → smistamento | 8,99 € |
 | Pin header 2x20 maschio | Scheda di smistamento | 9,80 € |
 | Kit distanziali M3 in ottone | Scheda base e smistamento | 11,99 € |
-| 50 faston femmina isolati 4,8 mm | Contatti dei Sanwa | 6,49 € |
+| 10 prese DC 5,5 × 2,1 mm da pannello (tipo DC-022B) | 12 V sul retro, foro 8 mm | 6,79 € |
+| Kit JST XH con cavi pre-aggraffati | J901 (12 V) e cavi audio J201/J301 | 18,99 € |
+
+Non più nel carrello: i 50 faston femmina isolati da 4,8 mm per i contatti dei Sanwa (6,49 €). Servono ancora, se non li hai già.
 
 Non nel carrello, probabilmente li hai già: LED 5 mm rosso e verde, millefori 7 × 9 cm, cavetto schermato, guaina, punta a gradini 4–32 mm (circa 15 € se ti manca). La prolunga USB da pannello (circa 8 €) va scelta dopo aver visto il connettore del Daisy.
 
